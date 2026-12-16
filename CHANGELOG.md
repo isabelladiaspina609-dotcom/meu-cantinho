@@ -1,0 +1,80 @@
+# Changelog — Meu Cantinho (assistente pessoal)
+
+## [1.6.0] — 2026-12-16
+### Adicionado
+- **Sincronização entre aparelhos (opcional):** login com e-mail e senha e envio automático dos dados para uma conta Supabase pessoal. Anotou no celular, aparece no computador.
+- Funciona offline: as mudanças ficam pendentes e são enviadas quando a internet volta. Ao reabrir o app, ele busca o que foi mudado em outro aparelho.
+- Cartão "Sincronização" em Configurações (sincronizar agora e sair da conta). Os dados do aparelho nunca são apagados ao sair.
+- Opção "Usar só neste aparelho" na tela de login. Sem preencher a configuração, tudo continua local como antes.
+- `sincronizacao.sql` (tabela com segurança por usuária), `COMO-CONFIGURAR.md` (passo a passo com Supabase e GitHub Pages), `index.html` (atalho para publicar no GitHub Pages) e `.gitignore` (impede subir backups com dados pessoais).
+
+## [1.5.0] — 2026-12-16
+### Adicionado
+- **Versão de celular com cara de app:** barra de abas fixa embaixo (Início, Beleza, Saúde, Dinheiro, Mais) e menu "Mais" que sobe da parte de baixo com as outras telas.
+- Topo compacto, abas internas que rolam para o lado e ficam fixas, cartões e botões maiores para o toque, e campos com fonte de 16 px (o celular não dá zoom ao digitar).
+- Atalhos rápidos do Início em carrossel horizontal.
+- Respeita a área segura de celulares com notch e pode ser adicionada à tela inicial.
+
+### Corrigido
+- Telas que ficavam mais largas que o celular (Dinheiro e Dieta) agora cabem na tela.
+
+## [1.4.1] — 2026-12-16
+### Alterado
+- "Saúde & Enxaqueca" virou **Saúde diária**, pensada para qualquer pessoa. O sintoma acompanhado (padrão: dor de cabeça) tem nome editável em Configurações e pode ser desligado, escondendo os episódios e as pistas.
+
+### Adicionado
+- Campos de **humor** e **energia** (1 a 5) no "Como foi o meu dia".
+
+## [1.4.0] — 2026-12-16
+### Adicionado
+- **Saúde & Enxaqueca ✚:** diário do dia (sono, estresse, água, cafeína, refeição pulada, tela, sol, álcool, TPM, cheiro forte, intensidade da dor), registro de crises com horário e intensidade, e **pistas** que comparam dias com dor e sem dor para sugerir possíveis gatilhos.
+- **Remédios 💊:** botão "Tomei agora", horário da última dose com "há quanto tempo", registro de horário esquecido e histórico.
+- **Filmes & Lugares ✦:** duas listas com check, com contador de feitos.
+- **Ciclo:** campo "terminou em", duração de cada menstruação, duração média e aviso de menstruação em andamento.
+- **Início:** cartões "Último remédio" e "Na minha lista".
+
+### Corrigido
+- Datas passaram a usar o horário local. Antes, depois das 21h o app registrava o dia seguinte (gastos, ciclo, agenda).
+
+## [1.3.0] — 2026-12-16
+### Adicionado
+- **Novo visual:** menu lateral rosé com laço, saudação "Olá, {nome}!", fonte serifada e cartões translúcidos.
+- **Painel Início:** resumo do dia (% da rotina: água, skincare manhã/noite, dieta), próximo cuidado capilar, calendário do mês, gastos do mês com limite e metas.
+- **Cronograma capilar:** cuidados com intervalo em dias, botão "Fiz hoje" e cálculo do próximo.
+- **Minhas Metas:** metas do mês com checklist.
+- **Configurações:** nome e limite mensal de gastos.
+
+### Alterado
+- Abas reorganizadas em grupos (Beleza & Autocuidado, Alimentação, Financeiro, Organização, Meu Diário), com abas internas.
+- Backup agora inclui metas, cronograma capilar, perfil e dieta do dia.
+
+## [1.2.0] — 2026-12-16
+### Adicionado
+- **Backup 💾:** botões para baixar todos os dados num arquivo e restaurá-los em outro aparelho.
+- Aviso no topo da página mostrando se o salvamento automático está funcionando.
+
+### Alterado
+- Uso 100% pessoal: os dados ficam somente neste computador, sem conta, sem publicação e sem nenhuma ligação com a empresa.
+
+## [1.1.1] — 2026-12-16
+### Corrigido
+- Agenda: a palavra "amanhã" não fica mais grudada no nome do compromisso.
+- Gastos: produtos de beleza (batom, esmalte, shampoo…) agora vão para a categoria Beleza.
+- O salvamento não trava mais se o navegador bloquear o armazenamento.
+
+## [1.1.0] — 2026-12-16
+### Adicionado
+- **Visual feminino:** tema rosa e lilás, cantos arredondados, título "Meu Cantinho" e emojis.
+- **Ciclo 🌸:** salva as datas da menstruação e mostra dia do ciclo, fase, próxima menstruação e janela fértil estimada (média dos seus ciclos).
+- **Beleza ✨:** rotina de skincare de manhã e de noite (checklist que zera a cada dia, com passos editáveis) e contador de copos de água.
+- **Notas 📝:** bloco de notas em post-its coloridos, salvos automaticamente.
+- **Desejos 🛍️:** lista de desejos com valor opcional e total que falta comprar.
+
+## [1.0.0] — 2026-12-16
+Primeira versão.
+
+### Adicionado
+- **Gastos:** anote em texto livre ("coxinha 8,50") e a categoria é escolhida automaticamente; total do mês, resumo por categoria, troca de categoria e exclusão.
+- **Dieta:** plano semanal editável (6 refeições x 7 dias) com campo de trocas, cartão "Hoje eu como…" e envio da imagem do Canva para consulta.
+- **Agenda:** compromissos em texto livre ("seg 11h-12 almoço") organizados em visão semanal, com destaque para o dia de hoje.
+- Dados guardados somente no navegador do usuário (sem envio para a internet).
