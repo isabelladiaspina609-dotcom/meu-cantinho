@@ -1,0 +1,6 @@
+# NUNCA subir dados pessoais para o GitHub
+*backup*.json
+meu-cantinho-backup-*.json
+*.sql.bak
+.env
+.claude/

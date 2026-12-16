@@ -1,5 +1,15 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [1.7.0] — 2026-12-16
+### Adicionado (Configurações)
+- **Conta e acesso:** botão que abre o painel do Supabase direto na lista de usuários (para cadastrar quem pode entrar) e **troca de senha** dentro do app.
+- **Privacidade e meus dados:** texto explicando onde os dados ficam e botão **Apagar todos os meus dados** (aparelho e nuvem), com dupla confirmação.
+- **Sobre o app:** mostra a versão e verifica se há **atualização**, com botão "Atualizar agora".
+
+## [1.6.1] — 2026-12-16
+### Alterado
+- Login **somente por convite**: o botão "Criar conta" saiu da tela de entrada. Quem pode acessar é cadastrado no painel do Supabase, e o cadastro aberto fica desligado.
+
 ## [1.6.0] — 2026-12-16
 ### Adicionado
 - **Sincronização entre aparelhos (opcional):** login com e-mail e senha e envio automático dos dados para uma conta Supabase pessoal. Anotou no celular, aparece no computador.
