@@ -1,5 +1,19 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [2.0.0] — 2026-12-16
+### Adicionado: níveis de acesso e convites
+- **Dois níveis:** *super admin* (uma só pessoa) e *usuária*. O banco de dados garante que só existe uma super admin.
+- **Cadastro só com código de convite.** O porteiro roda no servidor (Supabase): sem código válido, a conta não é criada. Códigos têm limite de usos e validade, e a tela de login ganhou "Criar conta" com campo de código. O botão "Usar só neste aparelho" saiu da versão online.
+- **Aba Administração** (só super admin): gerar e desativar convites, ver as pessoas e desativar/reativar o acesso, verificar e aplicar atualização do sistema.
+- **Duas configurações:** *Configurações* (para todas: perfil, minha conta, privacidade, backup) e *Administração* (só super admin).
+- **Bloqueio:** conta sem perfil ou desativada vê uma tela de acesso negado e o app não abre. Sem internet, vale o último nível de acesso confirmado neste aparelho.
+- Dados pessoais continuam privados: nem a super admin lê os dados das outras pessoas (LGPD).
+- `sincronizacao.sql` reescrito (perfis, convites, regras de acesso) e validado em Postgres de teste: 33 verificações passaram.
+
+### Alterado
+- Atualização do sistema saiu das Configurações comuns e foi para Administração.
+- `COMO-CONFIGURAR.md` reescrito: níveis de acesso, convites e primeiro acesso.
+
 ## [1.8.0] — 2026-12-16
 ### Alterado (celular)
 - **Menu lateral:** a barra de abas de baixo foi substituída por um menu lateral (gaveta), igual ao do computador. Abre pelo botão ☰ ou deslizando o dedo da borda esquerda, e fecha ao tocar fora ou deslizar para trás. O topo mostra o nome da tela atual.
