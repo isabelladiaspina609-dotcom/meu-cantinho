@@ -1,5 +1,17 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [1.8.0] — 2026-12-16
+### Alterado (celular)
+- **Menu lateral:** a barra de abas de baixo foi substituída por um menu lateral (gaveta), igual ao do computador. Abre pelo botão ☰ ou deslizando o dedo da borda esquerda, e fecha ao tocar fora ou deslizar para trás. O topo mostra o nome da tela atual.
+- **Tela inicial enxuta:** no celular mostra só Resumo do dia, Último remédio, Gastos do mês e Metas. No computador continua completa.
+
+## [1.7.1] — 2026-12-16
+### Alterado
+- **Celular igual ao computador:** fundo mais clarinho, cartões mais brancos, laço de volta no topo e caixinhas redondas cor-de-rosa (também no computador).
+
+### Corrigido
+- Calendário do Início ficava espremido no celular, com os números grudados.
+
 ## [1.7.0] — 2026-12-16
 ### Adicionado (Configurações)
 - **Conta e acesso:** botão que abre o painel do Supabase direto na lista de usuários (para cadastrar quem pode entrar) e **troca de senha** dentro do app.
