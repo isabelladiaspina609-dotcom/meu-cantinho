@@ -1,5 +1,14 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [6.3.0] — 2026-12-17
+### Diário com senha
+- Em **Configurações → Diário com senha** você protege **Meu diário, Memórias, Mural de memórias, Pequenas coisas e Cartas ao futuro**. O conteúdo é embaralhado (AES-GCM, chave derivada da senha com PBKDF2) **no seu aparelho**, antes de ir para a nuvem: quem administra o servidor vê só texto ilegível. A senha não é enviada nem guardada.
+- Com o diário trancado, essas telas pedem a senha; as outras abas funcionam como sempre. Tranca sozinho depois de **15 minutos parado** e pelo botão **Trancar agora**. Dá para **trocar a senha** e **desativar** a proteção. **Esqueci a senha** apaga o diário protegido (com confirmação digitando APAGAR) para recomeçar.
+- O backup guarda o diário protegido **embaralhado**. Registros do diário protegido não entram nos Favoritos (o título ficaria em texto aberto).
+- Aviso claro na tela: se a senha for esquecida, ninguém consegue recuperar o diário.
+### Nome
+- **Caixinhas** agora se chama **Cofrinho dos sonhos** no menu, na busca e na Ajuda. Os dados e a tela continuam os mesmos.
+
 ## [6.2.0] — 2026-12-17
 ### Novidades (tudo em Início, sem mudar nenhuma aba que já existia)
 - **Visão geral**: cartões com gastos do mês, metas, caixinhas, compromissos, autocuidado, água e dieta do dia, leitura e datas, mais **destaques** do dia (limite, meta quase lá, backup atrasado).
