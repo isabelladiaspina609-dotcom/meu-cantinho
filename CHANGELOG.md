@@ -1,5 +1,16 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.5.0] — 2026-12-17
+### Novo cronograma semanal (substitui a Agenda semanal)
+- **Cronograma que se repete toda semana**, como os que os psicólogos pedem: grade de horários com cada compromisso do tamanho da sua duração, em **3 visões**: **Semana** (grade), **Dia** (um dia por vez, padrão no celular) e **Lista**.
+- Os compromissos já cadastrados continuam (nenhum dado foi alterado). Adicionar continua do jeito natural ("seg 11h-12 almoço"). Toque num compromisso para apagar.
+- **Cores por categoria** escolhidas pela palavra: Pessoal, Saúde, Trabalho, Beleza e Refeição. Hoje fica destacado, com a linha do horário atual.
+- **Compromissos sobrepostos** ficam lado a lado.
+### Horários das refeições do nutricionista
+- O leitor de PDF agora também **lê o horário de cada refeição** ("Café da manhã - 07h00", "09:30 - Lanche da manhã", "Almoço (12h30)", "Ceia 21h30"…).
+- Os horários aparecem na tabela da Dieta, no "Hoje eu como…" e no **cronograma**, como blocos de refeição (tracejados) com o prato do dia. Dá para **editar cada horário** em Sugestões do nutricionista, e desligar as refeições no cronograma.
+- Nova informação sincronizada junto de `dieta_sug` (campo `h`).
+
 ## [4.4.3] — 2026-12-17
 ### Foto de fundo só na tela inicial
 - A **foto de fundo** (a cena padrão ou a foto escolhida pela pessoa) aparece **somente no Início**. Nas outras abas vale a **cor do tema** escolhido, com cartões normais, como antes. Vale também no celular.

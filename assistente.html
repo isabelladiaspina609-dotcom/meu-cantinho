@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.4.3">
+<meta name="app-version" content="4.5.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -598,6 +598,46 @@
     body.com-fundo:not([data-tela=inicio]){background:linear-gradient(180deg,var(--m1) 0%,var(--m2) 50%,var(--m3) 100%)!important}
     body.com-fundo:not([data-tela=inicio]) .hero{background:none}
   }
+
+  /* ===== cronograma semanal ===== */
+  .cr-top{justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .cr-seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--accent2)}
+  .cr-seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+  .cr-seg button.on{background:var(--accent);color:#fff}
+  .cr-leg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .cr-leg .chip{font-size:12px;padding:3px 10px;border-radius:999px;border:0.5px solid}
+  .cr-ref{font-size:12.5px;color:var(--muted);margin-left:6px;display:flex;align-items:center;gap:6px}
+  .crg{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr))}
+  .crh{text-align:center;padding:4px 0;font-size:12px;color:var(--muted)}
+  .crh b{display:block;margin:2px auto 0;min-width:28px;padding:3px 0;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink)}
+  .crh.hoje b{background:var(--accent);color:#fff}
+  .crg-ad{margin-bottom:6px}.crad{margin:0 2px 2px;padding:2px 6px;border-radius:6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .crt{font-size:11px;color:var(--muted);text-align:right;padding-right:6px;box-sizing:border-box;position:relative;top:-7px}
+  .crg-b{border-top:0.5px solid var(--line)}
+  .crc{position:relative;border-left:0.5px solid var(--line)}
+  .crc.hoje{background:var(--accent2)}
+  .crhl{border-top:0.5px solid var(--line);box-sizing:border-box}
+  .crev{position:absolute;border-radius:7px;padding:3px 5px;overflow:hidden;font-size:11px;line-height:1.3;cursor:pointer;box-sizing:border-box}
+  .crev b{display:block;font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crev small{display:block;opacity:.85}
+  .crev.ref{border-style:dashed}
+  .crnow{position:absolute;left:0;right:0;height:0;border-top:2px solid #e5546f;z-index:2}
+  .crs{display:flex;gap:6px;justify-content:space-between;margin-bottom:10px}
+  .crs button{flex:1;border:0.5px solid var(--line);background:transparent;border-radius:14px;padding:6px 0;font:inherit;color:var(--ink);cursor:pointer}
+  .crs button small{display:block;font-size:11px;color:var(--muted)}.crs button b{font-weight:500;font-size:15px}
+  .crs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}.crs button.on small{color:#fff}
+  .crs button.hoje:not(.on){border-color:var(--accent)}
+  .crd{margin:14px 0 6px;font-size:15px}
+  .crl{display:flex;gap:10px;margin-bottom:8px;cursor:pointer}
+  .crl-h{width:52px;flex:none;font-size:12px;color:var(--muted);padding-top:8px}
+  .crl-c{flex:1;border-radius:12px;padding:8px 12px}
+  .crl-c b{display:block;font-weight:500;font-size:14.5px}.crl-c small{display:block;font-size:12px}
+  .ds-l input[type=time]{width:100%;box-sizing:border-box}
+  @media(max-width:1000px){.crg{overflow-x:auto}}
+
+  .crev.ref{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:1px 6px}
+  .crev.ref b{display:inline;font-size:11.5px}
+  .crev.ref small{display:inline;font-size:11px}
 </style>
 </head>
 <body data-tela="inicio">
@@ -799,7 +839,9 @@
       <button class="btn ghost" id="ds-sem">Preencher a semana (só os vazios)</button>
     </div>
     <div class="msg" id="ds-msg"></div>
-    <div class="hint" style="margin:6px 0">Lista do que o nutri liberou, por refeição (um item por linha). Você pode editar à vontade:</div>
+    <div class="hint" style="margin:10px 0 6px">Horário de cada refeição (o app preenche sozinho quando o PDF traz os horários):</div>
+    <div class="ds-grid" id="ds-horas"></div>
+    <div class="hint" style="margin:12px 0 6px">Lista do que o nutri liberou, por refeição (um item por linha). Você pode editar à vontade:</div>
     <div class="ds-grid" id="ds-listas"></div>
   </div>
   <div class="card">
@@ -817,15 +859,16 @@
 <!-- ========== AGENDA ========== -->
 <section id="agenda">
   <div class="card">
-    <h2>Adicionar compromisso</h2>
-    <div class="row">
-      <input id="a-in" class="big" placeholder="Ex.: seg 11h-12 almoço   ·   qua 15h consulta dentista   ·   amanhã 9h-10h30 reunião">
+    <div class="row cr-top"><div><h2>Meu cronograma semanal</h2><div class="hint" style="margin:2px 0 0">Sua rotina, que se repete toda semana.</div></div>
+      <div class="cr-seg" id="cr-seg"><button data-v="semana">Semana</button><button data-v="dia">Dia</button><button data-v="lista">Lista</button></div></div>
+    <div class="row" style="margin-top:12px">
+      <input id="a-in" class="big" placeholder="Ex.: seg 11h-12 almoço   ·   qua 15h dentista   ·   amanhã 9h-10h30 reunião">
       <button class="btn" id="a-add">Adicionar</button>
     </div>
     <div class="msg" id="a-msg"></div>
-    <div class="hint">Use o dia (seg, ter, qua, qui, sex, sáb, dom, hoje, amanhã), o horário e o nome.</div>
+    <div class="cr-leg" id="cr-leg"></div>
   </div>
-  <div class="week" id="a-week"></div>
+  <div class="card" id="cr-corpo"></div>
 </section>
 
 <!-- ========== CICLO ========== -->
@@ -1223,6 +1266,7 @@ function showSec(id,g){
   $('#subnav').innerHTML=subs.length>1?subs.map(([sid,l])=>`<button data-s="${sid}" class="${sid===id?'on':''}">${l}</button>`).join(''):'';
   document.querySelectorAll('#subnav button').forEach(b=>b.onclick=()=>showSec(b.dataset.s,g));
   if(id==='inicio')renderInicio();
+  if(id==='agenda')renderAgenda();
   if(id==='admin')renderAdmin();
   if(id.startsWith('mod:'))abrirModulo(id.slice(4));
   scrollTo(0,0);
@@ -1317,6 +1361,7 @@ let dieta=load('dieta',{});
 let dietaSug=load('dieta_sug',null);
 if(!dietaSug||!Array.isArray(dietaSug.m))dietaSug={m:[[],[],[],[],[],[]]};
 dietaSug.m=REF.map((_,i)=>Array.isArray(dietaSug.m[i])?dietaSug.m[i]:[]);
+dietaSug.h=REF.map((_,i)=>Array.isArray(dietaSug.h)&&typeof dietaSug.h[i]==='string'?dietaSug.h[i]:'');   /* horário de cada refeição, ex.: 07:30 */
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const escD=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 /* sugestão do dia: roda pela lista do nutri, sem repetir em dias seguidos; troca = outro item da mesma lista */
@@ -1329,7 +1374,7 @@ function renderDieta(){
   const hj=new Date().getDay();
   let h='<tr><th>Refeição</th>'+ORDEM.map(d=>`<th class="${d===hj?'today':''}">${DIAS[d]}${d===hj?' (hoje)':''}</th>`).join('')+'</tr>';
   REF.forEach((r,i)=>{
-    h+=`<tr><th>${r}</th>`+ORDEM.map(d=>{
+    h+=`<tr><th>${r}${dietaSug.h[i]?`<br><small>${dietaSug.h[i]}</small>`:''}</th>`+ORDEM.map(d=>{
       const c=dieta[d+'_'+i]||{};
       return `<td class="${d===hj?'today':''}"><textarea class="${c.auto?'auto':''}" title="${c.auto?'Sugestão a partir da lista do nutricionista':''}" data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><input class="sub" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…" value="${(c.s||'').replace(/"/g,'&quot;')}"></td>`}).join('')+'</tr>';
   });
@@ -1341,17 +1386,19 @@ function renderDieta(){
 }
 function renderHojeDieta(){
   const hj=new Date().getDay();
-  const itens=REF.map((r,i)=>{const c=dieta[hj+'_'+i]||{};if(c.t)return {r,c,sug:!!c.auto};const s=sugerir(hj,i);return s?{r,c:s,sug:true}:null}).filter(Boolean);
+  const itens=REF.map((r,i)=>{const c=dieta[hj+'_'+i]||{};if(c.t)return {r,i,c,sug:!!c.auto};const s=sugerir(hj,i);return s?{r,i,c:s,sug:true}:null}).filter(Boolean);
   const tem=itens.some(x=>x.sug);
-  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}:</b> ${escD(x.c.t)}${x.sug?' <span class="sug-tag">💡 sugestão</span>':''}${x.c.s?`<small>↔ Pode trocar por: ${escD(x.c.s)}</small>`:''}</div>`).join('')
+  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}${dietaSug.h[x.i]?' · '+dietaSug.h[x.i]:''}:</b> ${escD(x.c.t)}${x.sug?' <span class="sug-tag">💡 sugestão</span>':''}${x.c.s?`<small>↔ Pode trocar por: ${escD(x.c.s)}</small>`:''}</div>`).join('')
    +(tem?'<div class="hint" style="margin-top:8px">💡 Sugestões montadas só com o que o seu nutricionista passou. Para fixar, use “Sugerir os pratos de hoje”.</div>':'')
    ||'<div class="hint">Preencha o plano abaixo, ou cole as sugestões do nutricionista, e o cardápio de hoje aparece aqui.</div>';
 }
 /* ---- sugestões do nutricionista: colar texto -> organizar por refeição e dia ---- */
 const DIA_NOMES={domingo:0,dom:0,segunda:1,seg:1,terca:2,ter:2,quarta:3,qua:3,quinta:4,qui:4,sexta:5,sex:5,sabado:6,sab:6};
 const REF_PADROES=[[/^refeicao\s*1\b/,0],[/^refeicao\s*2\b/,1],[/^refeicao\s*3\b/,2],[/^refeicao\s*4\b/,3],[/^refeicao\s*5\b/,4],[/^refeicao\s*6\b/,5],[/^(pre.?treino|pos.?treino)\b/,3],[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
+const fmtHora=(hh,mm)=>{hh=+hh;mm=mm?+mm:0;return hh>23||mm>59?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const horaNoTexto=s=>{const m=String(s).match(/(?:^|[^\d])(\d{1,2})\s*(?:h|:|hs)\s*(\d{2})?(?!\d)/i);return m?fmtHora(m[1],m[2]):''};
 function parseCardapio(texto){
-  const pool=REF.map(()=>[]),dias={};let dia=null,ref=null,lidas=0;
+  const pool=REF.map(()=>[]),dias={},horas=REF.map(()=>'');let dia=null,ref=null,lidas=0;
   const add=(txt,alt)=>{
     const partes=txt.split(/\s+ou\s+/i).map(x=>x.replace(/^[\s,;.]+|[\s,;.]+$/g,'')).filter(Boolean);if(!partes.length)return;
     lidas++;
@@ -1361,13 +1408,17 @@ function parseCardapio(texto){
     c.t=(c.t?c.t+'; ':'')+partes[0];if(partes.length>1)c.s=(c.s?c.s+'; ':'')+partes.slice(1).join('; ');
   };
   String(texto||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(linha=>{
-    const limpa=linha.replace(/^(?:[\s\-–—•*·▪●○✓✔►>→]+|\d{1,2}[.)]\s+)+/,'').trim();if(!limpa)return;
+    let limpa=linha.replace(/^(?:[\s\-–—•*·▪●○✓✔►>→]+|\d{1,2}[.)]\s+)+/,'').trim();if(!limpa)return;
+    let horaLinha='';
+    const lead=limpa.match(/^(\d{1,2})\s*(?:h|:)\s*(\d{2})?\s*(?:hs|h)?\s*[-–—:]*\s*(.+)$/i);   /* "07:00 - Café da manhã" */
+    if(lead&&REF_PADROES.some(([re])=>re.test(nz(lead[3])))){horaLinha=fmtHora(lead[1],lead[2]);limpa=lead[3].trim()}
     const n=nz(limpa),soDia=n.replace(/-?feira/,'').replace(/[:.\s-]+$/,'');
     if(/^(todos os dias|todo dia|diario|qualquer dia|sugestoes|opcoes)$/.test(soDia)){dia=null;ref=null;return}
     if(Object.prototype.hasOwnProperty.call(DIA_NOMES,soDia)){dia=DIA_NOMES[soDia];ref=null;return}
     const mp=REF_PADROES.find(([re])=>re.test(n));
     if(mp){
       ref=mp[1];
+      const th=horaLinha||horaNoTexto(limpa);if(th)horas[ref]=th;
       const m=limpa.match(/^[^:\-–—]*[:\-–—]\s*(.+)$/);   /* "Almoço: arroz e feijão" */
       if(m&&nz(m[1]).length>1&&!/^\d{1,2}\s*(h|hs|horas|:)?\s*\d{0,2}\s*(h|hs|min)?$/.test(nz(m[1]).trim()))add(m[1].trim());
       return;
@@ -1375,9 +1426,12 @@ function parseCardapio(texto){
     if(ref==null)return;                      /* texto solto, sem refeição: ignora */
     add(/^ou\s/i.test(limpa)?limpa.replace(/^ou\s+/i,''):limpa,/^ou\s/i.test(limpa));
   });
-  return {pool,dias,lidas};
+  return {pool,dias,lidas,horas};
 }
 function renderListasSug(){
+  const hb=$('#ds-horas');
+  if(hb){hb.innerHTML=REF.map((r,i)=>`<label class="ds-l"><b>${r}</b><input type="time" data-hora="${i}" value="${dietaSug.h[i]||''}"></label>`).join('');
+    hb.querySelectorAll('[data-hora]').forEach(t=>t.onchange=()=>{dietaSug.h[+t.dataset.hora]=t.value;save('dieta_sug',dietaSug);renderDieta();renderAgenda()})}
   const box=$('#ds-listas');if(!box)return;
   box.innerHTML=REF.map((r,i)=>`<label class="ds-l"><b>${r}</b><textarea data-sug="${i}" rows="3" placeholder="Nada ainda">${escD(dietaSug.m[i].join('\n'))}</textarea></label>`).join('');
   box.querySelectorAll('[data-sug]').forEach(t=>t.oninput=()=>{dietaSug.m[+t.dataset.sug]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);save('dieta_sug',dietaSug);renderHojeDieta()});
@@ -1392,13 +1446,14 @@ function aplicarTextoNutri(texto){
   let novas=0,celulas=0,mantidas=0;
   r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
   Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
+  let nHoras=0;(r.horas||[]).forEach((x,i)=>{if(x){dietaSug.h[i]=x;nHoras++}});
   save('dieta_sug',dietaSug);save('dieta',dieta);
   const preench=preencherDias(ORDEM);
   const refeicoes=r.pool.filter(l=>l.length).length+new Set(Object.keys(r.dias).map(k=>k.split('_')[1])).size;
-  return {lidas:r.lidas,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
+  return {lidas:r.lidas,horas:nHoras,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
 }
 function resumoNutri(x,origem){
-  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+'. Confira na tabela acima e ajuste se quiser.';
+  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+(x.horas?'. Anotei o horário de '+x.horas+(x.horas===1?' refeição':' refeições'):'')+'. Confira na tabela acima e ajuste se quiser.';
 }
 async function pdfTexto(file){
   const lib=await carregarPdfJs();
@@ -1557,14 +1612,66 @@ function addEvento(){
   renderAgenda();
 }
 function renderAgenda(){
-  const hj=new Date().getDay();
-  $('#a-week').innerHTML=ORDEM.map(d=>{
-    const evs=agenda.filter(e=>e.dia===d).sort((a,b)=>(a.ini||'99').localeCompare(b.ini||'99'));
-    return `<div class="day ${d===hj?'today':''}"><h3>${DIAS[d]}${d===hj?' · hoje':''}</h3>`+
-      (evs.map(e=>`<div class="ev"><button class="x" data-id="${e.id}" title="Apagar">✕</button>${e.ini?`<b>${e.ini}${e.fim?' – '+e.fim:''}</b>`:'<b>O dia todo</b>'}${e.titulo.replace(/</g,'&lt;')}</div>`).join('')||'<div class="hint">livre</div>')+'</div>';
-  }).join('');
-  document.querySelectorAll('#a-week .x').forEach(b=>b.onclick=()=>{agenda=agenda.filter(e=>e.id!=b.dataset.id);save('agenda',agenda);renderAgenda()});
+  const corpo=$('#cr-corpo');if(!corpo)return;
+  const hj=new Date().getDay(),CAT={p:['Pessoal','#FBEAF0','#72243E','#F4C0D1'],s:['Saúde','#E1F5EE','#085041','#9FE1CB'],t:['Trabalho','#EEEDFE','#3C3489','#CECBF6'],b:['Beleza','#FAECE7','#712B13','#F5C4B3'],r:['Refeição','#FAEEDA','#633806','#FAC775']};
+  const cat=t=>{const q=norm(t);return /consult|dentist|medic|exame|nutri|psic|terap|fisio|pilates|yoga|academia|treino|corrida|caminhad|remedio|dermato|ginec|meditac/.test(q)?'s':/reunia|trabalh|aula|curso|estud|faculd|prova|projeto|entrega|apresenta|estagio|plantao|prazo/.test(q)?'t':/manicure|unha|cabelo|sobrancel|depil|massag|\bspa\b|skincare|salao|cilios|hidrata|escova/.test(q)?'b':/cafe|almoc|jantar|lanche|ceia|refeic/.test(q)?'r':'p'};
+  const num=s=>{const [a,b]=s.split(':').map(Number);return a+(b||0)/60};
+  const fm=x=>{const hh=Math.floor(x),mm=Math.round((x-hh)*60);return hh+'h'+(mm?String(mm).padStart(2,'0'):'')};
+  const curto=['Café da manhã','Lanche','Almoço','Lanche','Jantar','Ceia'];
+  if(window.__crRef===undefined)window.__crRef=true;
+  if(!window.__crView)window.__crView=innerWidth<1001?'dia':'semana';
+  if(window.__crDia===undefined)window.__crDia=hj;
+  const view=window.__crView;
+  const itensDia=d=>{
+    const l=agenda.filter(e=>e.dia===d).map(e=>({id:e.id,t:e.titulo,ini:e.ini,fim:e.fim,c:cat(e.titulo),s:e.ini?num(e.ini):null,e:e.ini?(e.fim?num(e.fim):num(e.ini)+1):null}));
+    if(window.__crRef)REF.forEach((r,i)=>{const hh=dietaSug.h[i];if(hh){const s=num(hh),pr=(dieta[d+'_'+i]||{}).t||'';l.push({ref:i,t:curto[i],full:r,ini:hh,fim:null,c:'r',s,e:s+0.5,prato:pr})}});
+    return l;
+  };
+  const todos=ORDEM.map(d=>itensDia(d));
+  const com=todos.flat().filter(x=>x.s!==null);
+  const H0=Math.max(0,Math.min(7,Math.floor(Math.min(99,...com.map(x=>x.s))))),H1=Math.min(24,Math.max(21,Math.ceil(Math.max(0,...com.map(x=>x.e)))));
+  const RH=38,esc2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const estilo=c=>'background:'+CAT[c][1]+';color:'+CAT[c][2]+';border:0.5px solid '+CAT[c][3];
+  const faixas=lista=>{const it=lista.filter(x=>x.s!==null).sort((a,b)=>a.s-b.s||a.e-b.e);let cl=[],cur=[],fim=-1;
+    it.forEach(x=>{if(x.s>=fim&&cur.length){cl.push(cur);cur=[];fim=-1}cur.push(x);fim=Math.max(fim,x.e)});if(cur.length)cl.push(cur);
+    cl.forEach(c=>{const L=[];c.forEach(x=>{let i=L.findIndex(v=>v<=x.s);if(i<0){i=L.length;L.push(0)}L[i]=x.e;x.lane=i});c.forEach(x=>x.n=L.length)});return it};
+  const bloco=x=>{const dados=x.ref!==undefined?'data-ref="'+x.ref+'"':'data-id="'+x.id+'"';
+    return '<div class="crev'+(x.ref!==undefined?' ref':'')+'" '+dados+' style="top:'+((x.s-H0)*RH)+'px;height:'+Math.max(22,(x.e-x.s)*RH-2)+'px;left:calc('+(x.lane/x.n*100)+'% + 2px);width:calc('+(100/x.n)+'% - 4px);'+estilo(x.c)+'"><b>'+esc2(x.t)+'</b><small>'+fm(x.s)+(x.ref===undefined?'–'+fm(x.e):'')+'</small></div>'};
+  const linha=x=>'<div class="crl" '+(x.ref!==undefined?'data-ref="'+x.ref+'"':'data-id="'+x.id+'"')+'><div class="crl-h">'+(x.ini?fm(x.s):'dia todo')+'</div><div class="crl-c" style="'+estilo(x.c)+'"><b>'+esc2(x.full||x.t)+'</b><small>'+(x.ini?fm(x.s)+(x.ref===undefined?' – '+fm(x.e):''):'O dia todo')+'</small>'+(x.prato?'<small>'+esc2(x.prato)+'</small>':'')+'</div></div>';
+  const ordenar=l=>[...l].sort((a,b)=>(a.s===null?-1:a.s)-(b.s===null?-1:b.s));
+  /* legenda e filtro das refeições */
+  $('#cr-leg').innerHTML=Object.values(CAT).filter((c,i)=>i<4||dietaSug.h.some(Boolean)).map(c=>'<span class="chip" style="background:'+c[1]+';color:'+c[2]+';border-color:'+c[3]+'">'+c[0]+'</span>').join('')+(dietaSug.h.some(Boolean)?'<label class="cr-ref"><input type="checkbox" id="cr-ref" '+(window.__crRef?'checked':'')+'> Mostrar as refeições do nutricionista</label>':'<span class="hint" style="margin:0">As cores são escolhidas pela palavra (dentista, reunião, manicure…).</span>');
+  document.querySelectorAll('#cr-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  let html='';
+  const mon=new Date();mon.setDate(mon.getDate()-((hj+6)%7));
+  const dataDia=i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d.getDate()};
+  if(view==='semana'){
+    html+='<div class="crg crg-h"><div></div>'+ORDEM.map((d,i)=>'<div class="crh '+(d===hj?'hoje':'')+'"><span>'+DIAS[d].slice(0,3)+'</span><b>'+dataDia(i)+'</b></div>').join('')+'</div>';
+    const alld=todos.map(l=>l.filter(x=>x.s===null));
+    if(alld.some(l=>l.length))html+='<div class="crg crg-ad"><div class="crt">dia</div>'+alld.map(l=>'<div>'+l.map(x=>'<div class="crad" data-id="'+x.id+'" style="'+estilo(x.c)+'">'+esc2(x.t)+'</div>').join('')+'</div>').join('')+'</div>';
+    html+='<div class="crg crg-b"><div>'+Array.from({length:H1-H0},(_,i)=>'<div class="crt" style="height:'+RH+'px">'+(i?(H0+i)+'h':'')+'</div>').join('')+'</div>';
+    ORDEM.forEach((d,i)=>{const agora=new Date(),nowH=agora.getHours()+agora.getMinutes()/60;
+      html+='<div class="crc '+(d===hj?'hoje':'')+'" style="height:'+((H1-H0)*RH)+'px">'+Array.from({length:H1-H0},()=>'<div class="crhl" style="height:'+RH+'px"></div>').join('')+faixas(todos[i]).map(bloco).join('')+(d===hj&&nowH>=H0&&nowH<=H1?'<div class="crnow" style="top:'+((nowH-H0)*RH)+'px"></div>':'')+'</div>'});
+    html+='</div>';
+    if(!com.length&&!todos.flat().length)html+='<div class="hint" style="text-align:center;margin-top:10px">Escreva acima o primeiro compromisso, por exemplo: seg 8h-9h yoga.</div>';
+  }else if(view==='dia'){
+    html+='<div class="crs">'+ORDEM.map((d,i)=>'<button data-d="'+d+'" class="'+(d===window.__crDia?'on':'')+(d===hj?' hoje':'')+'"><small>'+DIAS[d].slice(0,3)+'</small><b>'+dataDia(i)+'</b></button>').join('')+'</div>';
+    const l=ordenar(itensDia(window.__crDia));
+    html+='<h3 class="crd">'+DIAS[window.__crDia]+(window.__crDia===hj?' · hoje':'')+'</h3>'+(l.length?l.map(linha).join(''):'<div class="hint">Nada marcado para este dia. Escreva um compromisso acima.</div>');
+  }else{
+    html+=ORDEM.map(d=>{const l=ordenar(itensDia(d));return '<h3 class="crd">'+DIAS[d]+(d===hj?' · hoje':'')+'</h3>'+(l.length?l.map(linha).join(''):'<div class="hint" style="margin:0 0 6px">livre</div>')}).join('');
+  }
+  corpo.innerHTML=html;
 }
+$('#cr-seg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;window.__crView=b.dataset.v;renderAgenda()};
+$('#cr-leg').onchange=e=>{if(e.target.id==='cr-ref'){window.__crRef=e.target.checked;renderAgenda()}};
+$('#cr-corpo').onclick=e=>{
+  const dd=e.target.closest('[data-d]');if(dd){window.__crDia=+dd.dataset.d;renderAgenda();return}
+  const rf=e.target.closest('[data-ref]');
+  if(rf){const i=+rf.dataset.ref,d=window.__crDia;alert(REF[i]+(dietaSug.h[i]?' · '+dietaSug.h[i]:'')+'\n\nPara mudar o horário, vá em Alimentação, Sugestões do nutricionista.');return}
+  const ev=e.target.closest('[data-id]');
+  if(ev){const x=agenda.find(a=>String(a.id)===ev.dataset.id);if(x&&confirm('Apagar "'+x.titulo+'" do cronograma?')){agenda=agenda.filter(a=>a!==x);save('agenda',agenda);renderAgenda()}}
+};
 $('#a-add').onclick=addEvento;
 $('#a-in').onkeydown=e=>{if(e.key==='Enter')addEvento()};
 
