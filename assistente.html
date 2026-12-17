@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.9.1">
+<meta name="app-version" content="5.0.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -709,6 +709,44 @@
   }
 
   .diet textarea.sub{width:100%;min-height:46px;height:46px;margin-top:4px;font-size:12px;padding:5px 8px;background:#fbfaf6;color:var(--muted);resize:vertical;line-height:1.3}
+  /* ===== gastos, caixinhas, ciclo e saúde mais bonitos ===== */
+  .g-corpo{display:flex;align-items:center;gap:18px;margin-top:10px}
+  .g-total{font-family:var(--serif);font-size:34px;color:var(--ink);line-height:1.1}
+  .g-sub{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .g-cat{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .g-emo{width:34px;height:34px;border-radius:50%;background:var(--accent2);display:grid;place-items:center;font-size:16px;flex:none}
+  .g-cat-c{flex:1;min-width:0}
+  .g-cat-t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+  .g-bar{height:8px;border-radius:99px;background:rgba(0,0,0,.07);overflow:hidden}
+  .g-bar i{display:block;height:100%;border-radius:99px}
+  .g-rows{display:flex;flex-direction:column}
+  .g-row{display:grid;grid-template-columns:54px 1fr auto auto 28px;gap:10px;align-items:center;padding:9px 4px;border-top:0.5px solid var(--line)}
+  .g-row:first-child{border-top:0}
+  .g-data{font-size:12px;color:var(--muted);background:var(--accent2);border-radius:999px;padding:3px 0;text-align:center}
+  .g-desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-row select{max-width:130px;font-size:12.5px}
+  @media(max-width:700px){.g-row{grid-template-columns:48px 1fr auto 24px}.g-row select{display:none}}
+  .pp-total{margin-top:10px;font-size:14px;color:var(--muted)}.pp-total b{color:var(--ink);font-size:18px}
+  .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .pp-card{margin:0}
+  .pp-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .pp-nome{margin:0 0 4px;font-size:17px;font-family:var(--serif)}
+  .pp-corpo{display:flex;align-items:center;gap:16px;margin:12px 0}
+  .pp-corpo>div:last-child{flex:1;min-width:0}
+  .pp-g{font-family:var(--serif);font-size:26px;line-height:1.1}
+  .pp-per{margin-top:12px}
+  .pp-per-t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .pp-prev{font-size:13px;color:var(--muted);line-height:1.5;border-top:0.5px solid var(--line);padding-top:10px}
+  .pp-det{margin-top:8px;font-size:13px}.pp-det summary{cursor:pointer;color:var(--accent)}
+  .pp-h{display:flex;gap:10px;align-items:center;padding:4px 0}.pp-h span{color:var(--muted);width:48px}.pp-h b{flex:1}
+  .ciclo-anel{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
+  .ciclo-leg{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+  .ciclo-leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+  #enxaqueca .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  #enxaqueca .formgrid label{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.6);font-size:12.5px;color:var(--muted)}
+  #enxaqueca .formgrid input,#enxaqueca .formgrid select{border:0;background:transparent;font-size:16px;color:var(--ink);padding:2px 0;outline:none;width:100%}
+  #s-checks{display:flex;flex-wrap:wrap;gap:8px}
+  #s-checks label,#s-checks .chk{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);font-size:13px;margin:0}
 </style>
 </head>
 <body data-tela="inicio">
@@ -877,17 +915,25 @@
     <div class="hint">Escreva o que foi e o valor. Eu escolho a categoria sozinho. Se errar, você troca na lista.</div>
   </div>
   <div class="grid2">
-    <div class="card">
-      <h2>Total do mês</h2>
-      <div class="total" id="g-total">R$ 0,00</div>
-      <div style="margin:10px 0"><select id="g-mes"></select></div>
-      <div id="g-cats"></div>
+    <div class="card g-resumo">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Resumo do mês</h2><select id="g-mes"></select></div>
+      <div class="g-corpo"><div id="g-anel"></div><div><div class="g-total" id="g-total">R$ 0,00</div><div class="g-sub" id="g-limite"></div></div></div>
     </div>
-    <div class="card">
-      <h2>Lançamentos</h2>
-      <table><tbody id="g-list"></tbody></table>
-    </div>
+    <div class="card"><h2>Por categoria</h2><div id="g-cats"></div></div>
   </div>
+  <div class="card"><h2>Lançamentos</h2><div id="g-list" class="g-rows"></div></div>
+</section>
+
+<!-- ========== CAIXINHAS DE POUPANÇA ========== -->
+<section id="poupanca">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div><h2 style="margin:0">Minhas caixinhas</h2><div class="hint" style="margin:2px 0 0">Guarde para um sonho: um apê, uma viagem, uma reserva…</div></div>
+      <button class="btn" id="pp-nova">+ Nova caixinha</button>
+    </div>
+    <div class="pp-total" id="pp-total"></div>
+  </div>
+  <div class="pp-grid" id="pp-lista"></div>
 </section>
 
 <!-- ========== DIETA ========== -->
@@ -935,6 +981,7 @@
   <div class="card"><h2>Ajuda</h2><div class="hint" style="margin:0 0 10px">Toque em um assunto para ver como funciona.</div>
   <details open><summary>Primeiros passos</summary><p>Em <b>Configurações → Aparência</b> você escolhe o tema de cores, a frase do topo, a foto do topo, o mural e a foto de fundo. Em <b>Perfil</b>, o seu nome, o limite de gastos e o sintoma que quer acompanhar. Tudo pode ser mudado depois.</p></details>
   <details><summary>Anotar gastos</summary><p>Em <b>Finanças → Gastos</b>, escreva do jeito que falaria: <i>coxinha 8,50</i> ou <i>mercado 154,90</i>. O app separa o valor e escolhe a categoria. Se errar, troque a categoria na lista. O limite do mês aparece com uma barra de progresso.</p></details>
+  <details><summary>Caixinhas de poupança</summary><p>Em <b>Finanças → Caixinhas</b>, crie uma meta, como <i>Comprar um apê</i>: informe o valor total, o prazo (se quiser) e quanto pretende guardar por <b>mês</b> ou por <b>semana</b>. Toque em <b>Guardar</b> sempre que juntar um valor. O anel mostra quanto já foi e quanto falta, e a barra da meta do período muda de cor: <b>rosa</b> no começo, <b>amarelo</b> da metade em diante e <b>verde</b> quando a meta é batida. O app calcula também em quanto tempo você chega lá.</p></details>
   <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
   <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e mostra em <b>“Pode trocar por”</b> o prato completo dos próximos dias, para você trocar quando quiser. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
   <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
@@ -1305,7 +1352,7 @@ async function initStorage(){
   }
 }
 const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp'];
-const KEYS=['gastos','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const KEYS=['gastos','poupanca','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -1330,7 +1377,7 @@ const GROUPS={
   estilo:[['mod:closet','Closet'],['mod:looks','Looks'],['mod:bwish','Wishlist de beleza'],['mod:perf','Meus perfumes'],['mod:perfq','Quero experimentar']],
   alimentacao:[['dieta','Plano alimentar']],
   receitas:[['mod:rec','Meu livro'],['mod:gela','O que tenho na geladeira?'],['mod:prontas','Receitas prontas'],['mod:lcomp','Lista de compras']],
-  financeiro:[['gastos','Gastos'],['mod:comp','Compras'],['desejos','Lista de desejos']],
+  financeiro:[['gastos','Gastos'],['poupanca','Caixinhas'],['mod:comp','Compras'],['desejos','Lista de desejos']],
   organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes']],
   viagens:[['mod:viag','Viagens']],
   ajuda:[['ajuda','Ajuda']],
@@ -1357,6 +1404,7 @@ function showSec(id,g){
   document.querySelectorAll('#subnav button').forEach(b=>b.onclick=()=>showSec(b.dataset.s,g));
   if(id==='inicio')renderInicio();
   if(id==='agenda')renderAgenda();
+  if(id==='poupanca')renderPoupanca();
   if(id==='admin')renderAdmin();
   if(id.startsWith('mod:'))abrirModulo(id.slice(4));
   scrollTo(0,0);
@@ -1420,27 +1468,98 @@ function addGasto(){
   $('#g-msg').textContent=`✔ ${p.desc} — ${brl(p.valor)} em ${cat}`;
   renderGastos();
 }
+/* ---------- gastos: resumo, limite com cores e lançamentos em linhas ---------- */
+const GEMO={'Alimentação':'🍽️','Mercado':'🛒','Transporte':'🚌','Saúde':'💊','Casa':'🏠','Lazer':'🎬','Compras':'🛍️','Beleza':'💄','Educação':'📚','Trabalho':'💼','Outros':'✦'};
+const GCOR=['#e98aa4','#c9b6e4','#8fd0b5','#f3c37a','#9cc3ee','#f0a48a','#b9d98b','#d8a7d0'];
+function anelSvg(p,cor,tam,txt,sub){
+  const r=44,c=2*Math.PI*r,v=Math.max(0,Math.min(100,p));
+  return '<svg class="anel" viewBox="0 0 110 110" width="'+tam+'" height="'+tam+'" role="img" aria-label="'+Math.round(v)+'%"><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="10"/><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="'+cor+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(c*v/100)+' '+c+'" transform="rotate(-90 55 55)"/><text x="55" y="'+(sub?52:60)+'" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor">'+txt+'</text>'+(sub?'<text x="55" y="70" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">'+sub+'</text>':'')+'</svg>';
+}
 function renderGastos(){
   const meses=[...new Set([iso(new Date()).slice(0,7),...gastos.map(g=>g.data.slice(0,7))])].sort().reverse();
   const sel=$('#g-mes'),cur=sel.value||meses[0];
   sel.innerHTML=meses.map(m=>{const[y,mm]=m.split('-');return `<option value="${m}">${new Date(y,mm-1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</option>`}).join('');
   sel.value=meses.includes(cur)?cur:meses[0];
   const lista=gastos.filter(g=>g.data.startsWith(sel.value));
-  const tot=lista.reduce((a,g)=>a+g.valor,0);
+  const tot=lista.reduce((a,g)=>a+g.valor,0),limite=+config.limite||0,pct=limite>0?tot/limite*100:0;
+  /* verde até 70% do limite, amarelo de 70% a 100%, rosa-vermelho quando passa */
+  const cor=limite>0?(pct>=100?'#e5546f':pct>=70?'#e3b02c':'#3a9d7c'):'var(--accent)';
   $('#g-total').textContent=brl(tot);
+  $('#g-anel').innerHTML=anelSvg(limite>0?pct:0,cor,120,limite>0?Math.round(pct)+'%':'—',limite>0?'do limite':'sem limite');
+  $('#g-limite').innerHTML=limite>0
+    ?(pct>=100?'<b style="color:#e5546f">Passou '+brl(tot-limite)+'</b> do limite de '+brl(limite):'Limite de '+brl(limite)+'<br><b style="color:'+cor+'">Restam '+brl(limite-tot)+'</b>')
+    :'Defina um limite em <b>Configurações → Perfil</b> para acompanhar.';
   const por={};lista.forEach(g=>por[g.cat]=(por[g.cat]||0)+g.valor);
-  $('#g-cats').innerHTML=Object.entries(por).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
-    `<div class="cat">${c}<b>${brl(v)}</b><div class="bar"><i style="width:${v/tot*100}%"></i></div></div>`).join('')||'<div class="hint">Nenhum gasto neste mês.</div>';
+  $('#g-cats').innerHTML=Object.entries(por).sort((a,b)=>b[1]-a[1]).map(([c,v],i)=>
+    `<div class="g-cat"><span class="g-emo">${GEMO[c]||'✦'}</span><div class="g-cat-c"><div class="g-cat-t"><span>${c}</span><b>${brl(v)}</b></div><div class="g-bar"><i style="width:${v/tot*100}%;background:${GCOR[i%GCOR.length]}"></i></div></div></div>`).join('')||'<div class="hint">Nenhum gasto neste mês.</div>';
   const opts=[...Object.keys(CATS),'Outros'];
-  $('#g-list').innerHTML=lista.map(g=>`<tr>
-    <td>${new Date(g.data+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</td>
-    <td>${g.desc.replace(/</g,'&lt;')}</td>
-    <td><select data-id="${g.id}" class="ch">${opts.map(o=>`<option${o===g.cat?' selected':''}>${o}</option>`).join('')}</select></td>
-    <td><b>${brl(g.valor)}</b></td>
-    <td><button class="x" data-id="${g.id}" title="Apagar">✕</button></td></tr>`).join('')||'<tr><td class="hint">Nada anotado ainda.</td></tr>';
+  $('#g-list').innerHTML=lista.map(g=>`<div class="g-row"><span class="g-data">${new Date(g.data+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><span class="g-desc">${g.desc.replace(/</g,'&lt;')}</span><select data-id="${g.id}" class="ch">${opts.map(o=>`<option${o===g.cat?' selected':''}>${o}</option>`).join('')}</select><b>${brl(g.valor)}</b><button class="x" data-id="${g.id}" title="Apagar">✕</button></div>`).join('')||'<div class="hint">Nada anotado ainda.</div>';
   document.querySelectorAll('.ch').forEach(s=>s.onchange=()=>{gastos.find(g=>g.id==s.dataset.id).cat=s.value;save('gastos',gastos);renderGastos()});
   document.querySelectorAll('#g-list .x').forEach(b=>b.onclick=()=>{gastos=gastos.filter(g=>g.id!=b.dataset.id);save('gastos',gastos);renderGastos()});
 }
+/* ---------- caixinhas de poupança ---------- */
+let poup=load('poupanca',[]);
+const numBR=s=>{s=String(s||'').replace(/[^\d,.\-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isNaN(v)?0:v};
+const dataLonga=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+const ppGuardado=c=>c.dep.reduce((a,d)=>a+d.v,0);
+function ppInicio(r){const h=new Date();if(r==='semana'){const d=new Date(h);d.setDate(h.getDate()-((h.getDay()+6)%7));return iso(d)}return iso(h).slice(0,8)+'01'}
+const ppNoPeriodo=c=>{const ini=ppInicio(c.ritmo);return c.dep.filter(d=>d.d>=ini&&d.v>0).reduce((a,d)=>a+d.v,0)};
+/* rosa quando está começando, amarelo da metade em diante, verde ao bater a meta */
+const ppCor=p=>p>=100?'#3a9d7c':p>=50?'#e3b02c':'#e98aa4';
+function ppPrevisao(c){
+  const falta=Math.max(0,c.meta-ppGuardado(c));if(falta<=0)return '🎉 Meta alcançada!';
+  const sem=c.ritmo==='semana',un=sem?'semana':'mês';let t='';
+  if(c.aporte>0){const n=Math.ceil(falta/c.aporte),d=new Date();d.setDate(d.getDate()+n*(sem?7:30));
+    t+='No ritmo de '+brl(c.aporte)+' por '+un+', faltam cerca de '+n+' '+(sem?(n===1?'semana':'semanas'):(n===1?'mês':'meses'))+' ('+d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+').'}
+  if(c.prazo){const dias=diffD(iso(new Date()),c.prazo);
+    if(dias<=0)t+=' O prazo já passou.';else{const per=Math.max(1,Math.ceil(dias/(sem?7:30)));t+=' Para chegar em '+dataLonga(c.prazo)+', o ideal é guardar '+brl(falta/per)+' por '+un+'.'}}
+  return t||'Defina quanto quer guardar por '+un+' para ver a previsão.';
+}
+function renderPoupanca(){
+  const tot=poup.reduce((a,c)=>a+ppGuardado(c),0);
+  $('#pp-total').innerHTML=poup.length?'Total guardado: <b>'+brl(tot)+'</b> em '+poup.length+(poup.length===1?' caixinha':' caixinhas'):'';
+  $('#pp-lista').innerHTML=poup.map(c=>{
+    const g=ppGuardado(c),p=c.meta>0?g/c.meta*100:0,falta=Math.max(0,c.meta-g),sem=c.ritmo==='semana';
+    const per=ppNoPeriodo(c),pp=c.aporte>0?per/c.aporte*100:0,cor=ppCor(pp);
+    const bloco=c.aporte>0?`<div class="pp-per"><div class="pp-per-t"><span>${sem?'Esta semana':'Este mês'}</span><b>${brl(per)} de ${brl(c.aporte)}</b></div><div class="g-bar"><i style="width:${Math.min(100,pp)}%;background:${cor}"></i></div><div class="hint" style="margin:4px 0 0">${pp>=100?'Meta '+(sem?'da semana':'do mês')+' batida! 🎉':pp>=50?'Mais da metade! Faltam '+brl(c.aporte-per)+'.':'Faltam '+brl(c.aporte-per)+' para a meta '+(sem?'da semana':'do mês')+'.'}</div></div>`:'';
+    const hist=[...c.dep].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8).map(d=>`<div class="pp-h"><span>${new Date(d.d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><b style="color:${d.v>=0?'#3a9d7c':'#e5546f'}">${d.v>=0?'+':'−'}${brl(Math.abs(d.v))}</b><button class="x" data-del="${c.id}:${d.id}" title="Apagar">✕</button></div>`).join('');
+    return `<div class="card pp-card"><div class="pp-topo"><div><h3 class="pp-nome">${c.nome.replace(/</g,'&lt;')}</h3>${c.prazo?'<span class="pill">até '+dataLonga(c.prazo)+'</span>':''}</div><div class="row" style="gap:6px"><button class="btn" data-act="dep" data-id="${c.id}">Guardar</button><button class="btn ghost" data-act="edit" data-id="${c.id}">Editar</button></div></div>
+      <div class="pp-corpo">${anelSvg(p,ppCor(p),110,Math.round(p)+'%','guardado')}<div><div class="pp-g">${brl(g)}</div><div class="hint" style="margin:0">de ${brl(c.meta)} · faltam ${brl(falta)}</div>${bloco}</div></div>
+      <div class="pp-prev">${ppPrevisao(c)}</div>
+      ${hist?`<details class="pp-det"><summary>Histórico</summary>${hist}</details>`:''}</div>`}).join('')||'<div class="card hint" style="text-align:center">Crie a sua primeira caixinha: por exemplo “Comprar um apê” ou “Viagem de férias”.</div>';
+}
+function ppModal(html){const ed=$('#ed');ed.innerHTML='<div class="ed-in"><button class="mu-x" id="pm-x" aria-label="Fechar">✕</button>'+html+'</div>';ed.classList.add('on');document.body.classList.add('sem-rolagem');$('#pm-x').onclick=fecharEditor}
+function ppEditar(c){
+  const novo=!c;
+  ppModal('<h2 class="ed-t">'+(novo?'Nova caixinha':'Editar caixinha')+'</h2><div class="ed-campos"><label class="ed-f"><span class="ed-l">Nome da caixinha</span><input id="pm-n" maxlength="50" placeholder="Ex.: Comprar um apê"></label><label class="ed-f"><span class="ed-l">Meta (valor total)</span><input id="pm-m" inputmode="decimal" placeholder="Ex.: 40000"></label>'+(novo?'<label class="ed-f"><span class="ed-l">Já guardei (opcional)</span><input id="pm-j" inputmode="decimal" placeholder="Ex.: 2500"></label>':'')+'<label class="ed-f"><span class="ed-l">Prazo (opcional)</span><input type="date" id="pm-p"></label><div class="row"><label class="ed-f" style="flex:1"><span class="ed-l">Quero guardar por</span><select id="pm-r"><option value="mes">Mês</option><option value="semana">Semana</option></select></label><label class="ed-f" style="flex:1"><span class="ed-l">Valor por período</span><input id="pm-a" inputmode="decimal" placeholder="Ex.: 800"></label></div></div><div class="msg" id="pm-msg"></div><div class="row ed-bt"><button class="btn" id="pm-s">Salvar</button><button class="btn ghost" id="pm-c">Cancelar</button>'+(novo?'':'<button class="btn ghost" id="pm-a2" style="color:var(--warn)">Apagar</button>')+'</div>');
+  if(c){$('#pm-n').value=c.nome;$('#pm-m').value=String(c.meta).replace('.',',');$('#pm-p').value=c.prazo||'';$('#pm-r').value=c.ritmo;$('#pm-a').value=c.aporte?String(c.aporte).replace('.',','):''}
+  $('#pm-c').onclick=fecharEditor;
+  if(!novo)$('#pm-a2').onclick=()=>{if(confirm('Apagar a caixinha "'+c.nome+'" e o histórico dela?')){poup=poup.filter(x=>x!==c);save('poupanca',poup);fecharEditor();renderPoupanca()}};
+  $('#pm-s').onclick=()=>{
+    const nome=$('#pm-n').value.trim(),meta=numBR($('#pm-m').value),m=$('#pm-msg');m.style.color='var(--warn)';
+    if(!nome){m.textContent='Dê um nome para a caixinha.';return}
+    if(!(meta>0)){m.textContent='Informe o valor da meta.';return}
+    const dados={nome,meta,prazo:$('#pm-p').value||'',ritmo:$('#pm-r').value,aporte:numBR($('#pm-a').value)};
+    if(novo){const j=numBR($('#pm-j').value);poup.push(Object.assign({id:Date.now(),dep:j>0?[{id:Date.now()+1,v:j,d:iso(new Date())}]:[]},dados))}
+    else Object.assign(c,dados);
+    save('poupanca',poup);fecharEditor();renderPoupanca();
+  };
+}
+function ppDepositar(c){
+  ppModal('<h2 class="ed-t">'+c.nome.replace(/</g,'&lt;')+'</h2><div class="ed-campos"><label class="ed-f"><span class="ed-l">Valor</span><input id="pd-v" inputmode="decimal" placeholder="Ex.: 200"></label><label class="ed-f"><span class="ed-l">Data</span><input type="date" id="pd-d"></label></div><div class="msg" id="pd-msg"></div><div class="row ed-bt"><button class="btn" id="pd-g">Guardar</button><button class="btn ghost" id="pd-r">Retirar</button><button class="btn ghost" id="pd-c">Cancelar</button></div>');
+  $('#pd-d').value=iso(new Date());$('#pd-c').onclick=fecharEditor;
+  const grava=sinal=>{const v=numBR($('#pd-v').value),m=$('#pd-msg');m.style.color='var(--warn)';if(!(v>0)){m.textContent='Informe um valor.';return}
+    if(sinal<0&&v>ppGuardado(c)){m.textContent='Você tem só '+brl(ppGuardado(c))+' guardados aqui.';return}
+    c.dep.push({id:Date.now(),v:sinal*v,d:$('#pd-d').value||iso(new Date())});save('poupanca',poup);fecharEditor();renderPoupanca()};
+  $('#pd-g').onclick=()=>grava(1);$('#pd-r').onclick=()=>grava(-1);
+}
+$('#pp-nova').onclick=()=>ppEditar(null);
+$('#pp-lista').onclick=e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){const c=poup.find(x=>String(x.id)===b.dataset.id);if(c){if(b.dataset.act==='dep')ppDepositar(c);else ppEditar(c)}return}
+  const d=e.target.closest('[data-del]');
+  if(d){const [cid,did]=d.dataset.del.split(':'),c=poup.find(x=>String(x.id)===cid);if(c&&confirm('Apagar este lançamento?')){c.dep=c.dep.filter(x=>String(x.id)!==did);save('poupanca',poup);renderPoupanca()}}
+};
 $('#g-add').onclick=addGasto;
 $('#g-in').onkeydown=e=>{if(e.key==='Enter')addGasto()};
 $('#g-mes').onchange=renderGastos;
@@ -1958,6 +2077,12 @@ $('#c-fim-add').onclick=()=>{
   renderCiclo();
 };
 $('#c-add').onclick=()=>{const v=$('#c-date').value;if(!v)return;if(!ciclos.includes(v))ciclos.push(v);ciclos.sort();save('ciclos',ciclos);renderCiclo()};
+function anelCiclo(dia,media,dur,fi,ff){
+  const r=44,c=2*Math.PI*r,d=Math.min(Math.max(1,dia),media),seg=[[1,dur,'#e98aa4'],[dur+1,fi-1,'#f4d3dc'],[fi,ff,'#8fd0b5'],[ff+1,media,'#c9b6e4']];
+  let arcos='';seg.forEach(([a,b,cor])=>{if(b<a)return;const ini=(a-1)/media*c,len=(b-a+1)/media*c;arcos+='<circle cx="55" cy="55" r="'+r+'" fill="none" stroke="'+cor+'" stroke-width="10" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-ini)+'" transform="rotate(-90 55 55)"/>'});
+  const ang=((d-0.5)/media)*2*Math.PI-Math.PI/2,x=55+r*Math.cos(ang),y=55+r*Math.sin(ang);
+  return '<div class="ciclo-anel"><svg viewBox="0 0 110 110" width="150" height="150" role="img" aria-label="Dia '+dia+' do ciclo">'+arcos+'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#fff" stroke="#a85f6b" stroke-width="3"/><text x="55" y="53" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor">'+dia+'º</text><text x="55" y="69" text-anchor="middle" font-size="10" fill="currentColor" opacity=".65">de '+media+' dias</text></svg><div class="ciclo-leg"><span style="--c:#e98aa4">Menstruação</span><span style="--c:#f4d3dc">Folicular</span><span style="--c:#8fd0b5">Fértil</span><span style="--c:#c9b6e4">Lútea</span></div></div>';
+}
 function renderCiclo(){
   if(!ciclos.length){$('#c-info').innerHTML='<h2>Previsão</h2><div class="hint">Salve a data em que sua última menstruação começou 🌷</div>';$('#c-hist').innerHTML='';return}
   const gaps=ciclos.slice(1).map((d,i)=>diffD(ciclos[i],d)).filter(n=>n>=18&&n<=45);
@@ -1973,6 +2098,7 @@ function renderCiclo(){
   if(dia<=durMedia)fase='🩸 Menstruação';else if(diffD(hoje,fi)>0)fase='🌱 Fase folicular (energia subindo)';else if(diffD(hoje,ff)>=0)fase='🌼 Janela fértil';
   const faltam=diffD(hoje,prox);
   $('#c-info').innerHTML=`<h2>Previsão</h2>
+   ${anelCiclo(dia,media,durMedia,diffD(inicioAtual,fi)+1,diffD(inicioAtual,ff)+1)}
    <div>Hoje é o <span class="big-n">${dia}º</span> dia do ciclo</div>
    <div style="margin:8px 0"><span class="pill">${fase}</span></div>
    <p>🌸 Próxima menstruação: <b>${fmt(prox)}</b> (${faltam===0?'é hoje':'em '+faltam+' dias'})</p>
@@ -2139,6 +2265,7 @@ $('#pl-perfil').onclick=()=>showSec('config','config');
 function buscarTudo(q){
   const t=norm(q.trim());if(t.length<2)return [];
   const ok=s=>norm(String(s||'')).includes(t),R=[],add=(tipo,titulo,sub,ir)=>R.push({tipo,titulo:titulo||'(sem título)',sub:sub||'',ir});
+  poup.filter(c=>ok(c.nome)).slice(0,3).forEach(c=>add('Caixinhas',c.nome,brl(ppGuardado(c))+' de '+brl(c.meta),()=>showSec('poupanca','financeiro')));
   gastos.filter(g=>ok(g.desc)||ok(g.cat)).slice(0,3).forEach(g=>add('Gastos',g.desc,brl(g.valor)+' · '+g.cat,()=>showSec('gastos','financeiro')));
   agenda.filter(e=>ok(e.titulo)).slice(0,3).forEach(e=>add('Cronograma',e.titulo,DIAS[e.dia]+(e.ini?' · '+e.ini:''),()=>{window.__crDia=e.dia;showSec('agenda','organizacao')}));
   notas.filter(x=>ok(x.t)||ok(x.c)).slice(0,3).forEach(x=>add('Notas',x.t,(x.c||'').slice(0,50),()=>showSec('notas','diario')));

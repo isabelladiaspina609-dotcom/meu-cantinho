@@ -1,5 +1,18 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [5.0.0] — 2026-12-17
+### Caixinhas de poupança
+- Nova tela **Finanças → Caixinhas**: crie metas (ex.: "Comprar um apê") com valor total, prazo opcional e quanto guardar por **mês** ou por **semana**. Toque em **Guardar** (ou **Retirar**) a cada valor.
+- **Anel de progresso** (quanto já foi e quanto falta) e **barra da meta do período** que muda de cor: rosa no começo, amarelo da metade em diante e verde ao bater a meta. Previsão de quando a meta é alcançada no ritmo atual e de quanto guardar por período para chegar no prazo. Histórico dos lançamentos.
+- A busca do topo encontra as caixinhas. Nova chave sincronizada: `poupanca`.
+### Gastos mais bonitos
+- **Resumo do mês** com anel do limite (verde até 70%, amarelo de 70% a 100%, rosa-vermelho quando passa) e quanto resta.
+- **Categorias** com ícone e barra colorida; **lançamentos** em linhas, em vez de tabela.
+### Ciclo e Saúde
+- **Ciclo**: anel com as fases (menstruação, folicular, fértil e lútea) e marcador do dia de hoje.
+- **Saúde**: campos do dia em cartões e as marcações em formato de pílulas.
+- Ajuda ganhou o assunto Caixinhas.
+
 ## [4.9.1] — 2026-12-17
 ### "Pode trocar por" com pratos de verdade
 - O campo **"Pode trocar por"** deixou de mostrar setas e listas soltas ("Frango → Boi · Lentilha → …"). Agora traz **o prato completo dos próximos dois dias**, montado só com o que o nutri passou. Ex.: hoje Frango + Lentilha + Abobrinha…; trocar por: "Boi + Feijão + Mandioquinha…" ou "Frango + Ervilha + Abóbora…".
