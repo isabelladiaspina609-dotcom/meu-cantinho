@@ -163,3 +163,15 @@ create policy convites_admin on public.convites for all
 -- Visitantes sem login não enxergam nada.
 revoke all on public.cantinho, public.perfis, public.convites, public.app_config from anon;
 revoke all on public.app_config from authenticated;
+
+-- ---------------------------------------------------------------------
+-- 8) PERMISSÕES MÍNIMAS para quem está logada.
+--    Funciona tanto com "Conceda acesso à API para novas tabelas
+--    automaticamente" LIGADO quanto DESLIGADO (o desligado é o recomendado).
+--    As regras da seção 7 ainda decidem, linha por linha, quem pode o quê.
+-- ---------------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.cantinho to authenticated;
+grant select, update                 on public.perfis   to authenticated;   -- sem criar/apagar perfis pelo app
+grant select, insert, update, delete on public.convites to authenticated;
+grant execute on function public.eh_admin(), public.tem_acesso() to authenticated;

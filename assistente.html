@@ -6,7 +6,7 @@
 <title>Meu Cantinho 🎀</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="2.0.0">
+<meta name="app-version" content="2.0.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -569,7 +569,7 @@
 const mem={};
 const setStatus=(t,c)=>{const e=document.getElementById('status');if(e){e.textContent=t;e.style.color=c||'var(--muted)'}};
 /* ===== SINCRONIZAÇÃO (opcional): preencha depois de seguir o COMO-CONFIGURAR.md ===== */
-const NUVEM={url:'',chave:''};   // url = "Project URL"  ·  chave = "anon public key" (nunca a service_role!)
+const NUVEM={url:'https://epgjbqurregiokgskphd.supabase.co',chave:'sb_publishable_VtiLX82G73LNsAXPbj3Riw_zNXn2GNd'};   // url = "Project URL"  ·  chave = "anon public key" (nunca a service_role!)
 
 const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -610,7 +610,9 @@ function loadLib(){
   return new Promise((ok,no)=>{
     if(window.supabase)return ok();
     const s=document.createElement('script');
-    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
+    s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';  /* trava: se o arquivo for alterado, o navegador recusa */
+    s.crossOrigin='anonymous';
     s.onload=ok;s.onerror=()=>no(new Error('sem internet'));document.head.appendChild(s);
   });
 }

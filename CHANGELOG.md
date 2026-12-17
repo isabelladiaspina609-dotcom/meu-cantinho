@@ -1,5 +1,13 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [2.0.1] — 2026-12-17
+### Ativado
+- **Sincronização e login ligados:** o app agora aponta para o projeto Supabase pessoal (URL e chave *publishable*, que é pública por definição). A tela de login com código de convite passa a valer no site.
+
+### Alterado
+- Biblioteca do Supabase atualizada de 2.45.4 para **2.120.1**, compatível com as chaves novas (`sb_publishable_…`). O arquivo da biblioteca agora é carregado com **verificação de integridade (SRI)**: se for alterado no servidor, o navegador recusa.
+- `sincronizacao.sql` agora concede **permissões mínimas** de forma explícita (seção 8). Assim o banco funciona com a opção "Conceda acesso à API para novas tabelas automaticamente" **desligada**, que é a configuração recomendada pelo Supabase. Revalidado em Postgres de teste: 33 verificações passaram nesse modo.
+
 ## [2.0.0] — 2026-12-16
 ### Adicionado: níveis de acesso e convites
 - **Dois níveis:** *super admin* (uma só pessoa) e *usuária*. O banco de dados garante que só existe uma super admin.
