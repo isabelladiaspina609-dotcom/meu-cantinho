@@ -1,5 +1,9 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.3.1] — 2026-12-17
+### Lista de compras
+- O botão **"Limpar comprados"** passou a se chamar **"Limpar lista de compras"**. Ao tocar: se houver itens já comprados, pergunta primeiro se quer apagar só eles; se cancelar, pergunta se quer apagar a lista inteira (com a quantidade de itens). Nada é apagado sem confirmação.
+
 ## [4.3.0] — 2026-12-17
 ### Tela igual ao modelo aprovado
 - **Fundo padrão = o cenário do modelo** (`fundo-padrao.jpg`, 88 KB): a imagem aprovada, com o menu, os textos, as pílulas, os polaroides e o painel retirados, para os elementos de verdade (que mudam todo dia) ficarem por cima. Sem filtro por cima da foto. Quem escolher uma foto própria em Configurações continua usando a sua.

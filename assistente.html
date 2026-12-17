@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.3.0">
+<meta name="app-version" content="4.3.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -2160,7 +2160,7 @@ function filtrar(M,l){
 function renderModuloTopo(){
   const M=MODS[modAtual],el=$('#modulo');
   const cats=catsDe(modAtual);
-  let h=`<div class="card mod-top"><div class="row" style="align-items:center"><input id="mo-busca" class="big" placeholder="🔍 Buscar em ${esc(M.t.toLowerCase())}…"><button class="btn" id="mo-add">＋ ${esc(M.add||'Novo')}</button>${M.limpar?'<button class="btn ghost" id="mo-limpar">Limpar comprados</button>':''}</div>`;
+  let h=`<div class="card mod-top"><div class="row" style="align-items:center"><input id="mo-busca" class="big" placeholder="🔍 Buscar em ${esc(M.t.toLowerCase())}…"><button class="btn" id="mo-add">＋ ${esc(M.add||'Novo')}</button>${M.limpar?'<button class="btn ghost" id="mo-limpar">Limpar lista de compras</button>':''}</div>`;
   if(cats.length||M.catsEd)h+=`<div class="chips" id="mo-chips"></div>`;
   if(M.catsEd)h+=`<div class="row" id="mo-gerir" style="display:none;margin-top:8px"><button class="btn ghost" id="mo-ren">Renomear painel</button><button class="btn ghost" id="mo-del" style="color:var(--warn)">Apagar painel</button></div>`;
   if(M.filtroBool)h+=`<div class="chips" id="mo-bool" style="margin-top:8px"><button class="chip on" data-b="todos">Todos</button><button class="chip" data-b="a">${esc(M.filtroBool[0])}</button><button class="chip" data-b="b">${esc(M.filtroBool[1])}</button></div>`;
@@ -2176,10 +2176,12 @@ function renderModuloTopo(){
   $('#mo-busca').oninput=e=>{buscaTxt=e.target.value;renderModuloLista()};
   $('#mo-add').onclick=()=>{if(M.rapido){$('#mo-file').click()}else abrirEditor(modAtual,null)};
   if(M.limpar)$('#mo-limpar').onclick=()=>{
-    const feitos=itensDe(modAtual).filter(i=>i[M.limpar]);
-    if(!feitos.length){msgMod('Nenhum item comprado para limpar.');return}
-    if(!confirm('Apagar '+feitos.length+(feitos.length===1?' item comprado':' itens comprados')+' da lista?'))return;
-    feitos.forEach(i=>apagarItem(modAtual,i.id));renderModuloLista();
+    const todos=itensDe(modAtual),feitos=todos.filter(i=>i[M.limpar]);
+    if(!todos.length){msgMod('A lista já está vazia.');return}
+    /* 1º passo: só os comprados (o mais comum). Se a pessoa cancelar, pergunta se quer apagar tudo */
+    if(feitos.length&&feitos.length<todos.length&&confirm('Apagar só os '+feitos.length+(feitos.length===1?' item já comprado':' itens já comprados')+'?\n\nOK = só os comprados\nCancelar = escolher apagar a lista inteira')){feitos.forEach(i=>apagarItem(modAtual,i.id));renderModuloLista();return}
+    if(!confirm('Limpar a lista de compras inteira ('+todos.length+(todos.length===1?' item':' itens')+')? Não dá para desfazer.'))return;
+    todos.forEach(i=>apagarItem(modAtual,i.id));renderModuloLista();
   };
   document.querySelectorAll('#modulo .fl').forEach(g=>g.onclick=e=>{
     const b=e.target.closest('[data-v]');if(!b)return;
