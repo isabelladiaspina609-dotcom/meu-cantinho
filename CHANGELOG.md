@@ -1,5 +1,11 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [3.2.0] — 2026-12-17
+### Boas-vindas: cada conta nova começa do zero
+- **Tela de boas-vindas** na primeira entrada de cada conta: a pessoa escolhe **como quer ser chamada** (obrigatório), **limite de gastos por mês**, **sintoma a acompanhar** (opcional), **tema** (a prévia muda ao vivo) e **enfeites**. Há o botão **"Preencher depois"**, e tudo pode ser mudado em Configurações.
+- Conta nova não herda mais nada da Bella: o nome, o limite de R$ 1.000 e o sintoma "dor de cabeça" eram valores de exemplo e agora começam **em branco**. Sem nome, a saudação é só "Olá!". Sem limite, o Início mostra "Sem limite definido".
+- Contas que já existiam (como a da Bella) **não veem as boas-vindas** e mantêm tudo como está.
+
 ## [3.1.0] — 2026-12-17
 ### Visual: o meio termo entre delicado e elegante
 - **Novo tema padrão "Rosé":** rosé poeirento, creme e marfim, com vinho no texto e um fio **dourado** de detalhe. O rosa antigo continua disponível como tema **"Menininha"**. Quem já usava o app é mudada para o Rosé uma única vez e pode voltar quando quiser.

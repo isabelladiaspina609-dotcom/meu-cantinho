@@ -25,6 +25,7 @@ Só existe **uma** super admin. O banco de dados impede que haja outra.
 2. Toca em **"Tenho um código de convite · Criar conta"**.
 3. Digita e-mail, senha e o **código** que você mandou.
 4. Pronto: a conta é criada e ela entra. Nas próximas vezes, entra só com e-mail e senha.
+5. Na primeira entrada aparece uma tela de **boas-vindas**: ela escolhe o próprio nome, o limite de gastos, o tema e se quer acompanhar algum sintoma. Cada pessoa começa do zero, com os próprios dados.
 
 Sem código válido, a conta **não é criada**. Quem abrir o link sem convite não consegue usar o app.
 

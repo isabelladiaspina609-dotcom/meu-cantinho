@@ -6,7 +6,7 @@
 <title>Meu Cantinho</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="3.1.0">
+<meta name="app-version" content="3.2.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -396,7 +396,7 @@
 <header class="hero">
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
   <div class="date" id="hoje"></div>
-  <h1 id="ola">Olá, Bella! ♡</h1>
+  <h1 id="ola">Olá! ♡</h1>
   <div class="tag">Um dia de cada vez. Cuide de você!</div>
   <div class="sub" id="status">Carregando seus dados…</div>
   <svg class="deco" viewBox="0 0 380 190" aria-hidden="true">
@@ -723,6 +723,7 @@
 
 <div id="scrim"></div>
 <div id="ed" class="ed" role="dialog" aria-modal="true"></div>
+<div id="onb" class="ed" role="dialog" aria-modal="true" aria-label="Boas-vindas"></div>
 
 <script>
 /* ===== ARMAZENAMENTO: salva sozinho neste computador (nada vai para a internet) ===== */
@@ -1278,7 +1279,7 @@ $('#bk-imp').onchange=e=>{
 /* ================= PERFIL / METAS / CAPILAR / PAINEL INÍCIO ================= */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-let config=Object.assign({nome:'Bella',limite:1000,sintoma:'Dor de cabeça',tema:'rose',frase:'',enfeites:'discretos'},load('config',{}));
+let config=Object.assign({nome:'',limite:0,sintoma:'',tema:'rose',frase:'',enfeites:'discretos'},load('config',{}));   /* conta nova começa em branco: cada pessoa escolhe nas boas-vindas */
 if(!config.v){config.tema='rose';config.enfeites='discretos';config.v=2;config._m=1}   /* uma vez: troca para o visual elegante (é gravado no fim da abertura) */
 let metas=load('metas',[]);
 let capilar=load('capilar',[{n:'Hidratação',d:7,u:null},{n:'Nutrição',d:14,u:null},{n:'Reconstrução',d:21,u:null}]);
@@ -1337,13 +1338,49 @@ function suavizar(){
 let tSuav=null;
 new MutationObserver(()=>{clearTimeout(tSuav);tSuav=setTimeout(suavizar,60)}).observe(document.body,{childList:true,subtree:true});
 
+/* ---- boas-vindas: aparece uma vez, na primeira entrada de cada conta ---- */
+function boasVindas(){
+  const el=$('#onb');
+  const desenhaTemas=()=>{
+    $('#ob-temas').innerHTML=Object.entries(TEMAS).map(([id,x])=>`<button type="button" class="swatch ${id===config.tema?'on':''}" data-t="${id}" title="${x.n}"><i style="background:linear-gradient(135deg,${x.v.accent2} 0 50%,${x.v.accent} 50% 100%)"></i>${x.n}</button>`).join('');
+    document.querySelectorAll('#ob-temas [data-t]').forEach(b=>b.onclick=()=>{config.tema=b.dataset.t;aplicarTema();desenhaTemas()});
+  };
+  el.innerHTML=`<div class="ed-in"><h2 class="ed-t" style="padding-right:0">Bem-vinda ao seu Cantinho</h2>
+    <p class="hint" style="margin:0 0 14px">Vamos deixar tudo com a sua cara. Leva menos de um minuto e você pode mudar tudo depois em Configurações.</p>
+    <div class="ed-campos">
+      <label class="ed-f"><span class="ed-l">Como você quer ser chamada? *</span><input id="ob-nome" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido"></label>
+      <label class="ed-f"><span class="ed-l">Limite de gastos por mês (R$)</span><input id="ob-lim" type="number" min="0" step="50" placeholder="Ex.: 1500 (pode deixar em branco)"></label>
+      <label class="ed-f"><span class="ed-l">Quer acompanhar algum sintoma? (opcional)</span><input id="ob-sint" maxlength="40" placeholder="Ex.: dor de cabeça, cólica"></label>
+      <div class="ed-f"><span class="ed-l">Escolha o seu tema</span><div id="ob-temas" class="swatches"></div></div>
+      <label class="ed-f"><span class="ed-l">Enfeites</span><select id="ob-enf"><option value="discretos">Discretos (elegante)</option><option value="romanticos">Românticos (laços, corações e emojis)</option></select></label>
+    </div>
+    <div class="msg" id="ob-msg"></div>
+    <div class="row ed-bt"><button type="button" class="btn" id="ob-ok">Começar</button><button type="button" class="btn ghost" id="ob-pular">Preencher depois</button></div></div>`;
+  desenhaTemas();$('#ob-enf').value=config.enfeites||'discretos';
+  $('#ob-enf').onchange=e=>{config.enfeites=e.target.value;document.documentElement.dataset.enfeites=config.enfeites};
+  const fechar=()=>{el.classList.remove('on');document.body.classList.remove('sem-rolagem');if(config.enfeites==='romanticos'){try{location.reload()}catch{}}};
+  const aplicar=()=>{
+    $('#cf-nome').value=config.nome;$('#cf-lim').value=config.limite||'';$('#cf-sint').value=config.sintoma||'';$('#cf-enf').value=config.enfeites||'discretos';
+    aplicarTema();aplicarSintoma();renderSaude();saudacao();renderInicio();
+  };
+  $('#ob-ok').onclick=()=>{
+    const nome=$('#ob-nome').value.trim(),m=$('#ob-msg');
+    if(!nome){m.style.color='var(--warn)';m.textContent='Diga como você quer ser chamada.';$('#ob-nome').focus();return}
+    config.nome=nome;config.limite=Math.max(0,+$('#ob-lim').value||0);config.sintoma=$('#ob-sint').value.trim();config.ok=true;
+    save('config',config);aplicar();fechar();
+  };
+  $('#ob-pular').onclick=()=>{config.ok=true;save('config',config);aplicar();fechar()};
+  el.classList.add('on');document.body.classList.add('sem-rolagem');
+  setTimeout(()=>{const n=$('#ob-nome');if(n)n.focus()},150);
+}
+
 function saudacao(){
   $('.hero .tag').textContent=(config.frase||'').trim()||FRASE_PADRAO;
-  $('#ola').textContent='Olá, '+config.nome+'! ♡';
+  $('#ola').textContent=config.nome?'Olá, '+config.nome+'! ♡':'Olá! ♡';
   $('#hoje').textContent=cap(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+' ♡';
 }
-$('#cf-nome').value=config.nome;$('#cf-lim').value=config.limite;
-$('#cf-nome').oninput=e=>{config.nome=e.target.value.trim()||'Bella';save('config',config);saudacao()};
+$('#cf-nome').value=config.nome;$('#cf-lim').value=config.limite||'';
+$('#cf-nome').oninput=e=>{config.nome=e.target.value.trim();save('config',config);saudacao()};
 $('#cf-lim').oninput=e=>{config.limite=+e.target.value||0;save('config',config)};
 
 /* metas */
@@ -1396,7 +1433,7 @@ function renderInicio(){
   const mx=Math.max(...dias,1),lp=config.limite?Math.min(100,Math.round(tot/config.limite*100)):0;
   const gHtml=`<button class="lnk" data-go="gastos" data-g="financeiro">Ver tudo →</button><div class="total" style="font-family:var(--serif)">${brl(tot)}</div><small class="hint">gastos este mês</small>
     <div class="mini" style="margin:12px 0">${dias.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</div>
-    <div class="hint" style="margin:0">Limite ${brl(config.limite)} · ${lp}%</div><div class="bar"><i style="width:${lp}%${lp>=100?';background:var(--warn)':''}"></i></div>`;
+    <div class="hint" style="margin:0">${config.limite>0?'Limite '+brl(config.limite)+' · '+lp+'%':'Sem limite definido (Configurações → Perfil)'}</div><div class="bar"><i style="width:${lp}%${lp>=100?';background:var(--warn)':''}"></i></div>`;
 
   const mHtml=metas.slice(0,4).map(x=>`<div class="chk ${x.ok?'done':''}"><input type="checkbox" ${x.ok?'checked':''} tabindex="-1" style="pointer-events:none"><span>${esc(x.t)}</span></div>`).join('')||'<div class="hint">Crie sua primeira meta do mês ♡</div>';
 
@@ -2334,6 +2371,7 @@ renderGastos();renderDieta();showImg();renderAgenda();renderCiclo();renderBeleza
 aplicarTema();aplicarFoto();
 if(config._m){delete config._m;save('config',config)}
 saudacao();renderCapilar();renderMetas();renderSaude();renderRemedios();filmes.r();locais.r();renderInicio();
+if(!config.ok&&!config.nome)boasVindas();   /* primeira entrada de uma conta nova: cada pessoa escolhe nome, limite, tema… */
 }
 initStorage().then(startApp);
 </script>
