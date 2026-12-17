@@ -6,7 +6,7 @@
 <title>Meu Cantinho</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="3.2.0">
+<meta name="app-version" content="3.5.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -119,6 +119,8 @@
   .tile b{font-family:var(--serif);font-size:16px;display:block;margin-top:4px}
   .tile small{color:var(--muted)}
   .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}
+  /* telas largas: os cartões se encaixam uns embaixo dos outros (sem buracos entre eles) */
+  @media(min-width:1001px){.dash{display:block;column-width:340px;column-count:3;column-gap:14px}.dash>.card{break-inside:avoid;margin:0 0 14px!important;display:block}}
   @media(min-width:1200px){.card .row>input.big{max-width:780px}.hello{max-width:760px}}
   /* Configurações e Administração: cartões em colunas que se ajustam à largura da tela */
   #config.on,#admin.on{column-width:470px;column-gap:16px}
@@ -213,6 +215,23 @@
   .mc-img{position:relative;aspect-ratio:4/5;background:var(--accent2);display:grid;place-items:center;overflow:hidden}
   .mc-img>img{width:100%;height:100%;object-fit:cover;display:block}
   .mc-0{font-size:46px;opacity:.55}
+  .esp-h{margin:0 0 10px;font-size:15px}
+  .esp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .esp-c{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.6)}
+  .esp-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .esp-b small{color:var(--muted);line-height:1.35}
+  .esp-m{font-size:11.5px;color:var(--accent)}
+  .esp-ph:empty{display:none}
+  .esp-ph{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none;background:var(--accent2)}
+  .esp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .esp-c .btn{flex:none;padding:8px 12px}
+  .mc.sem-foto .mc-img{aspect-ratio:16/8;flex-direction:column;gap:8px}
+  .mc.sem-foto .mc-0{font-size:34px}
+  .cam{border:1px solid var(--accent);background:rgba(255,255,255,.85);color:var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+  .gal button{border:2px solid var(--line);background:var(--accent2);border-radius:12px;padding:0;cursor:pointer;overflow:hidden;aspect-ratio:1}
+  .gal button:hover,.gal button:focus-visible{border-color:var(--accent)}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block}
   .mc-col{display:grid;width:100%;height:100%;gap:2px;grid-template-columns:1fr 1fr}
   .mc-col.n1{grid-template-columns:1fr}.mc-col.n3 img:first-child{grid-row:span 2}
   .mc-col img{width:100%;height:100%;object-fit:cover;display:block}
@@ -372,6 +391,7 @@
 <aside class="side">
   <div class="logo"><svg viewBox="0 0 120 70"><use href="#bow" width="120" height="70"/></svg>meu<br>cantinho ♡</div>
   <button class="nv on" data-g="inicio"><i>⌂</i>Início</button>
+  <button class="nv" data-g="espelho"><i>✧</i>Espelho meu</button>
   <button class="nv" data-g="beleza"><i>✧</i>Beleza &amp; Autocuidado</button>
   <button class="nv" data-g="estilo"><i>❦</i>Estilo &amp; Closet</button>
   <button class="nv" data-g="alimentacao"><i>❀</i>Alimentação</button>
@@ -536,6 +556,19 @@
     <h2>Plano semanal do nutricionista</h2>
     <div class="hint" style="margin:0 0 10px">Digite em cada quadradinho o que está no plano. No campo menor, escreva as trocas permitidas.</div>
     <div class="diet"><table id="d-tab"></table></div>
+  </div>
+  <div class="card" id="ds-card">
+    <h2>Sugestões do nutricionista</h2>
+    <div class="hint" style="margin:0 0 10px">Cole aqui o texto que o nutri mandou (plano ou lista de sugestões) e toque em <b>Organizar</b>. Eu separo por refeição e, se houver dia da semana no texto, já preencho a tabela. Depois posso <b>sugerir os pratos do dia</b>, <u>sempre usando só o que ele passou</u>.</div>
+    <textarea id="ds-cola" rows="6" placeholder="Exemplo:&#10;Café da manhã: pão integral com ovo; iogurte com frutas&#10;Almoço&#10;- arroz, feijão e frango grelhado&#10;- ou peixe assado com legumes&#10;Segunda-feira&#10;Jantar: sopa de legumes"></textarea>
+    <div class="row" style="margin:8px 0">
+      <button class="btn" id="ds-org">Organizar</button>
+      <button class="btn ghost" id="ds-hoje">💡 Sugerir os pratos de hoje</button>
+      <button class="btn ghost" id="ds-sem">Preencher a semana (só os vazios)</button>
+    </div>
+    <div class="msg" id="ds-msg"></div>
+    <div class="hint" style="margin:6px 0">Lista do que o nutri liberou, por refeição (um item por linha). Você pode editar à vontade:</div>
+    <div class="ds-grid" id="ds-listas"></div>
   </div>
   <div class="card">
     <h2>Plano original do nutricionista</h2>
@@ -895,7 +928,7 @@ async function initStorage(){
   }
 }
 const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp'];
-const KEYS=['gastos','dieta','dieta_img','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const KEYS=['gastos','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -915,6 +948,7 @@ $('#hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day
 /* navegação: menu lateral + abas internas */
 const GROUPS={
   inicio:[['inicio','Início']],
+  espelho:[['mod:espelho','Espelho meu']],
   beleza:[['beleza','Rotina de beleza'],['capilar','Cronograma capilar'],['mod:bcal','Calendário de beleza'],['ciclo','Ciclo']],
   estilo:[['mod:closet','Closet'],['mod:looks','Looks'],['mod:bwish','Wishlist de beleza'],['mod:perf','Meus perfumes'],['mod:perfq','Quero experimentar']],
   alimentacao:[['dieta','Plano alimentar']],
@@ -1030,26 +1064,97 @@ $('#g-mes').onchange=renderGastos;
 /* ================= DIETA ================= */
 const REF=['Café da manhã','Lanche da manhã','Almoço','Lanche da tarde','Jantar','Ceia'];
 let dieta=load('dieta',{});
+let dietaSug=load('dieta_sug',null);
+if(!dietaSug||!Array.isArray(dietaSug.m))dietaSug={m:[[],[],[],[],[],[]]};
+dietaSug.m=REF.map((_,i)=>Array.isArray(dietaSug.m[i])?dietaSug.m[i]:[]);
+const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const escD=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+/* sugestão do dia: roda pela lista do nutri, sem repetir em dias seguidos; troca = outro item da mesma lista */
+function sugerir(dia,i){
+  const p=dietaSug.m[i];if(!p.length)return null;
+  const sem=Math.floor(Date.now()/604800000),n=p.length,k=(ORDEM.indexOf(dia)+sem*3+i)%n;
+  return {t:p[k],s:n>1?p[(k+1)%n]:''};
+}
 function renderDieta(){
   const hj=new Date().getDay();
   let h='<tr><th>Refeição</th>'+ORDEM.map(d=>`<th class="${d===hj?'today':''}">${DIAS[d]}${d===hj?' (hoje)':''}</th>`).join('')+'</tr>';
   REF.forEach((r,i)=>{
     h+=`<tr><th>${r}</th>`+ORDEM.map(d=>{
       const c=dieta[d+'_'+i]||{};
-      return `<td class="${d===hj?'today':''}"><textarea data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><input class="sub" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…" value="${(c.s||'').replace(/"/g,'&quot;')}"></td>`}).join('')+'</tr>';
+      return `<td class="${d===hj?'today':''}"><textarea class="${c.auto?'auto':''}" title="${c.auto?'Sugestão a partir da lista do nutricionista':''}" data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><input class="sub" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…" value="${(c.s||'').replace(/"/g,'&quot;')}"></td>`}).join('')+'</tr>';
   });
   $('#d-tab').innerHTML=h;
   document.querySelectorAll('#d-tab [data-k]').forEach(el=>el.oninput=()=>{
-    const k=el.dataset.k;dieta[k]=dieta[k]||{};dieta[k][el.dataset.f]=el.value;save('dieta',dieta);renderHojeDieta();
+    const k=el.dataset.k;dieta[k]=dieta[k]||{};dieta[k][el.dataset.f]=el.value;delete dieta[k].auto;el.classList.remove('auto');save('dieta',dieta);renderHojeDieta();
   });
-  renderHojeDieta();
+  renderHojeDieta();renderListasSug();
 }
 function renderHojeDieta(){
   const hj=new Date().getDay();
-  const itens=REF.map((r,i)=>({r,c:dieta[hj+'_'+i]||{}})).filter(x=>x.c.t);
-  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}:</b> ${x.c.t.replace(/</g,'&lt;')}${x.c.s?`<small>↔ Pode trocar por: ${x.c.s.replace(/</g,'&lt;')}</small>`:''}</div>`).join('')
-   ||'<div class="hint">Preencha o plano abaixo e o cardápio de hoje aparece aqui.</div>';
+  const itens=REF.map((r,i)=>{const c=dieta[hj+'_'+i]||{};if(c.t)return {r,c,sug:!!c.auto};const s=sugerir(hj,i);return s?{r,c:s,sug:true}:null}).filter(Boolean);
+  const tem=itens.some(x=>x.sug);
+  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}:</b> ${escD(x.c.t)}${x.sug?' <span class="sug-tag">💡 sugestão</span>':''}${x.c.s?`<small>↔ Pode trocar por: ${escD(x.c.s)}</small>`:''}</div>`).join('')
+   +(tem?'<div class="hint" style="margin-top:8px">💡 Sugestões montadas só com o que o seu nutricionista passou. Para fixar, use “Sugerir os pratos de hoje”.</div>':'')
+   ||'<div class="hint">Preencha o plano abaixo, ou cole as sugestões do nutricionista, e o cardápio de hoje aparece aqui.</div>';
 }
+/* ---- sugestões do nutricionista: colar texto -> organizar por refeição e dia ---- */
+const DIA_NOMES={domingo:0,dom:0,segunda:1,seg:1,terca:2,ter:2,quarta:3,qua:3,quinta:4,qui:4,sexta:5,sex:5,sabado:6,sab:6};
+const REF_PADROES=[[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
+function parseCardapio(texto){
+  const pool=REF.map(()=>[]),dias={};let dia=null,ref=null,lidas=0;
+  const add=(txt,alt)=>{
+    const partes=txt.split(/\s+ou\s+/i).map(x=>x.replace(/^[\s,;.]+|[\s,;.]+$/g,'')).filter(Boolean);if(!partes.length)return;
+    lidas++;
+    if(dia==null){partes.forEach(p=>pool[ref].push(p));return}
+    const k=dia+'_'+ref,c=dias[k]=dias[k]||{t:'',s:''};
+    if(alt){c.s=(c.s?c.s+'; ':'')+partes.join('; ');return}
+    c.t=(c.t?c.t+'; ':'')+partes[0];if(partes.length>1)c.s=(c.s?c.s+'; ':'')+partes.slice(1).join('; ');
+  };
+  String(texto||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(linha=>{
+    const limpa=linha.replace(/^[\s\-–—•*·▪●○✓✔►>→\d.)]+/,'').trim();if(!limpa)return;
+    const n=nz(limpa),soDia=n.replace(/-?feira/,'').replace(/[:.\s-]+$/,'');
+    if(/^(todos os dias|todo dia|diario|qualquer dia|sugestoes|opcoes)$/.test(soDia)){dia=null;ref=null;return}
+    if(Object.prototype.hasOwnProperty.call(DIA_NOMES,soDia)){dia=DIA_NOMES[soDia];ref=null;return}
+    const mp=REF_PADROES.find(([re])=>re.test(n));
+    if(mp){
+      ref=mp[1];
+      const m=limpa.match(/^[^:\-–—]*[:\-–—]\s*(.+)$/);   /* "Almoço: arroz e feijão" */
+      if(m&&nz(m[1]).length>1)add(m[1].trim());
+      return;
+    }
+    if(ref==null)return;                      /* texto solto, sem refeição: ignora */
+    add(/^ou\s/i.test(limpa)?limpa.replace(/^ou\s+/i,''):limpa,/^ou\s/i.test(limpa));
+  });
+  return {pool,dias,lidas};
+}
+function renderListasSug(){
+  const box=$('#ds-listas');if(!box)return;
+  box.innerHTML=REF.map((r,i)=>`<label class="ds-l"><b>${r}</b><textarea data-sug="${i}" rows="3" placeholder="Nada ainda">${escD(dietaSug.m[i].join('\n'))}</textarea></label>`).join('');
+  box.querySelectorAll('[data-sug]').forEach(t=>t.oninput=()=>{dietaSug.m[+t.dataset.sug]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);save('dieta_sug',dietaSug);renderHojeDieta()});
+}
+const msgSug=(t,erro)=>{const m=$('#ds-msg');m.style.color=erro?'var(--warn)':'var(--accent)';m.textContent=t};
+$('#ds-org').onclick=()=>{
+  const r=parseCardapio($('#ds-cola').value);
+  if(!r.lidas){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
+  let novas=0,celulas=0,mantidas=0;
+  r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
+  Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
+  save('dieta_sug',dietaSug);save('dieta',dieta);$('#ds-cola').value='';renderDieta();
+  msgSug('✔ '+novas+' sugestão(ões) nova(s) na lista'+(celulas?', '+celulas+' campo(s) da tabela preenchido(s)':'')+(mantidas?'. '+mantidas+' campo(s) já tinham texto e foram mantidos':'')+'.');
+};
+function preencherDias(dias){
+  let n=0;
+  dias.forEach(d=>REF.forEach((_,i)=>{const k=d+'_'+i,c=dieta[k]||{};if(c.t&&!c.auto)return;const s=sugerir(d,i);if(!s)return;dieta[k]={t:s.t,s:c.s&&!c.auto?c.s:s.s,auto:1};n++}));
+  save('dieta',dieta);renderDieta();return n;
+}
+$('#ds-hoje').onclick=()=>{
+  if(!dietaSug.m.some(l=>l.length)){msgSug('Ainda não há sugestões. Cole o texto do nutricionista acima e toque em Organizar.',true);return}
+  const n=preencherDias([new Date().getDay()]);msgSug(n?'✔ Pratos de hoje sugeridos ('+n+' refeição(ões)). Confira e ajuste se quiser.':'Hoje já está tudo preenchido.');
+};
+$('#ds-sem').onclick=()=>{
+  if(!dietaSug.m.some(l=>l.length)){msgSug('Ainda não há sugestões. Cole o texto do nutricionista acima e toque em Organizar.',true);return}
+  const n=preencherDias(ORDEM);msgSug(n?'✔ '+n+' campo(s) vazio(s) preenchido(s) com sugestões. Os que você já tinha escrito foram mantidos.':'Não havia campos vazios (ou nenhuma refeição tem sugestões).');
+};
 /* plano do nutricionista: imagem ou PDF (cada página vira uma imagem reduzida) */
 const PDFJS={
   url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
@@ -1614,7 +1719,7 @@ const MODS={
  pres:{t:'Presentes',vista:'lista',add:'Novo presente',titulo:'nome',sub:['pessoa','preco'],pills:['status'],filtroSel:{campo:'status',rot:'Situação'},vazio:'Ideias de presentes e o que já foi comprado ou entregue.',
   campos:[NOME('Ideia de presente'),DEF('pessoa','Para quem','texto',{obr:1}),DEF('status','Situação','sel',{op:['Ideia','Comprado','Embrulhado','Entregue'],def:'Ideia'}),DEF('preco','Valor','din'),DEF('quando','Entregar até','data'),LINK,NOTA],
   resumo:l=>l.filter(i=>i.status!=='Entregue').length+' em andamento · gasto: '+brl(l.filter(i=>i.status&&i.status!=='Ideia').reduce((a,i)=>a+(+i.preco||0),0))},
- viag:{t:'Viagens',vista:'grade',add:'Nova viagem',titulo:'nome',sub:['ini'],pills:['status'],ordem:'ini',vazio:'Planeje roteiro, mala, documentos e orçamento.',
+ viag:{t:'Viagens',ic:'✈',foto:1,imgurl:1,fotoAuto:'nome',aviso:'📍 As fotos do destino vêm da Wikipédia (só o nome do destino é consultado). Você também pode enviar a sua.',vista:'grade',add:'Nova viagem',titulo:'nome',sub:['ini'],pills:['status'],ordem:'ini',vazio:'Planeje roteiro, mala, documentos e orçamento.',
   campos:[NOME('Destino'),DEF('status','Situação','sel',{op:['Sonhando','Planejando','Reservada','Concluída'],def:'Sonhando'}),DEF('ini','Ida','data'),DEF('fim','Volta','data'),DEF('rot','Roteiro (um dia ou passeio por linha)','lista'),DEF('mala','Checklist da mala','check'),DEF('docsn','Documentos necessários','check'),DEF('orc','Orçamento','linhas'),DEF('lug','Lugares que quero visitar','check'),NOTA],
   resumo:l=>l.length+' viagens · orçamento somado: '+brl(l.reduce((a,i)=>a+(i.orc||[]).reduce((b,x)=>b+(+x.v||0),0),0))},
  comp:{t:'Compras',vista:'lista',add:'Nova compra',titulo:'nome',sub:['loja','valor','data'],pills:['status'],filtroSel:{campo:'status',rot:'Status'},ordem:'dataDesc',vazio:'Acompanhe pedidos, trocas e devoluções.',
@@ -1650,6 +1755,7 @@ const MODS={
   resumo:l=>l.filter(i=>!i.comprado).length+' para comprar'},
  prontas:{t:'Receitas prontas',virtual:1},
  gela:{t:'O que tenho na geladeira?',virtual:1},
+ espelho:{t:'Espelho meu',virtual:1},
  insp:{t:'Meu mural',pesado:1,vista:'mural',foto:1,imgurl:1,rapido:1,catsEd:1,add:'Novo pin',cats:['Looks','Decoração','Cabelo','Viagens','Maquiagem','Lifestyle'],catR:'Painel',titulo:'nome',hearts:'fav',vazio:'Arraste fotos para cá, cole uma imagem (Ctrl+V) ou toque em "Novo pin".',
   campos:[DEF('nome','Título (opcional)','texto'),DEF('cat','Painel','cat'),DEF('fav','Favorito','bool'),DEF('link','De onde veio (link)','link'),DEF('nota','Anotações','area')]}
 };
@@ -1844,8 +1950,8 @@ function cartaoHtml(M,it){
   }
   let img='';
   if(M.colagem){const ids=it[M.colagem]||[],cl=load_cache_closet(ids).slice(0,4);img=cl.length?`<div class="mc-col n${cl.length}">${cl.map(p=>`<img src="${esc(p)}" alt="">`).join('')}</div>`:(f?`<img src="${esc(f)}" alt="">`:'<div class="mc-0">✨</div>')}
-  else img=f?`<img src="${esc(f)}" alt="">`:`<div class="mc-0">${esc(M.ic||'♡')}</div>`;
-  return `<div class="mc" data-id="${it.id}"><div class="mc-img">${img}${heart}</div><div class="mc-b"><b>${titulo}</b>${sub?`<small>${sub}</small>`:''}${est}<div class="mc-p">${pills}</div></div></div>`;
+  else img=f?`<img src="${esc(f)}" alt="" ${it.img?'':'referrerpolicy="no-referrer" loading="lazy"'}>`:`<div class="mc-0">${esc(M.ic||'♡')}</div>${M.fotoAuto?`<button type="button" class="cam" data-gal="${it.id}">Buscar foto do destino</button>`:''}`;
+  return `<div class="mc ${(f||M.colagem)?'':'sem-foto'}" data-id="${it.id}"><div class="mc-img">${img}${heart}</div><div class="mc-b"><b>${titulo}</b>${sub?`<small>${sub}</small>`:''}${est}<div class="mc-p">${pills}</div></div></div>`;
 }
 function load_cache_closet(ids){return itensDe('closet').filter(p=>ids.includes(p.id)&&p.img).map(p=>p.img)}
 function renderModuloLista(){
@@ -1856,7 +1962,12 @@ function renderModuloLista(){
   $('#mo-resumo').textContent=M.resumo&&todos.length?M.resumo(todos):'';
   if(M.vista==='cal'){renderCalendario(box,todos);return}
   const l=ordenar(M,filtrar(M,todos));
-  if(!l.length){box.innerHTML=`<div class="card" style="text-align:center;color:var(--muted)">${todos.length?'Nada por aqui com esse filtro.':esc(M.vazio||'Nada por aqui ainda.')}</div>`;return}
+  if(!l.length){
+    const pedir=!todos.length&&ESP_Q[modAtual];
+    box.innerHTML=`<div class="card" style="text-align:center;color:var(--muted)">${todos.length?'Nada por aqui com esse filtro.':esc(M.vazio||'Nada por aqui ainda.')}${pedir?`<div style="margin-top:10px"><button class="btn ghost" id="pedir-esp">✧ Pedir ideias ao Espelho meu</button></div>`:''}</div>`;
+    const pb=$('#pedir-esp');if(pb)pb.onclick=()=>irParaEspelho(ESP_Q[modAtual]);
+    return;
+  }
   let h='';
   const grupo=it=>{const d=it[M.agrupar]||'';return d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'Sem data'};
   const cls=M.vista==='mural'?'mu-grid':M.vista==='grade'?'mc-grade':'mrows';
@@ -1866,6 +1977,8 @@ function renderModuloLista(){
   }else h=`<div class="${cls}">${l.map(it=>cartaoHtml(M,it)).join('')}</div>`;
   box.innerHTML=h;
   box.onclick=ev=>{
+    const gal=ev.target.closest('[data-gal]');
+    if(gal){ev.stopPropagation();const it=todos.find(x=>x.id===gal.dataset.gal);if(it)escolherFotoDoDestino(modAtual,it);return}
     const fav=ev.target.closest('[data-fav]');
     if(fav){ev.stopPropagation();const it=todos.find(x=>x.id===fav.dataset.fav);if(it){it[M.hearts]=!it[M.hearts];gravarItem(modAtual,it);renderModuloLista()}return}
     const chk=ev.target.closest('[data-chk]');
@@ -1873,6 +1986,7 @@ function renderModuloLista(){
     const card=ev.target.closest('[data-id]');
     if(card){const it=todos.find(x=>x.id===card.dataset.id);if(it){if(M.leitura)verReceita(it,false);else abrirEditor(modAtual,it)}}
   };
+  box.querySelectorAll('.mc-img img[referrerpolicy]').forEach(im=>{im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'mc-0',textContent:M.ic||'♡'}))}});
   box.querySelectorAll('.pin img[referrerpolicy]').forEach(im=>{im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'erro',textContent:'Imagem indisponível'}))}});
 }
 
@@ -2008,7 +2122,7 @@ function renderEditor(){
   let h=`<div class="ed-in"><button class="mu-x" id="ed-x" aria-label="Fechar">✕</button><h2 class="ed-t">${esc(edNovo?(M.add||'Novo'):M.t)}</h2>`;
   if(M.foto){
     const f=srcDe(edItem);
-    h+=`<div class="ed-foto">${f?`<img src="${esc(f)}" alt="">`:`<div class="ed-foto0">📷</div>`}<div class="row" style="justify-content:center"><label class="btn ghost" style="cursor:pointer">${f?'Trocar foto':'Adicionar foto'}<input type="file" id="ed-foto" accept="image/*" hidden></label>${edItem.img?'<button type="button" class="btn ghost" id="ed-foto-rm">Remover foto</button>':''}</div>${M.imgurl?`<label class="ed-f"><span class="ed-l">…ou o endereço de uma imagem (https://…)</span><input type="url" data-f="imgurl" value="${esc(edItem.imgurl||'')}" placeholder="https://…"></label>`:''}</div>`;
+    h+=`<div class="ed-foto">${f?`<img src="${esc(f)}" alt="">`:`<div class="ed-foto0">📷</div>`}<div class="row" style="justify-content:center"><label class="btn ghost" style="cursor:pointer">${f?'Trocar foto':'Adicionar foto'}<input type="file" id="ed-foto" accept="image/*" hidden></label>${edItem.img?'<button type="button" class="btn ghost" id="ed-foto-rm">Remover foto</button>':''}${M.fotoAuto?'<button type="button" class="btn ghost" id="ed-foto-auto">🔎 Buscar fotos do destino</button>':''}</div>${edItem.credito&&!edItem.img?`<div class="hint" style="margin:0 0 6px">${esc(edItem.credito)}</div>`:''}${M.imgurl?`<label class="ed-f"><span class="ed-l">…ou o endereço de uma imagem (https://…)</span><input type="url" data-f="imgurl" value="${esc(edItem.imgurl||'')}" placeholder="https://…"></label>`:''}</div>`;
   }
   h+=`<div class="ed-campos">${M.campos.map(c=>campoHtml(M,c)).join('')}</div>`;
   if(edM==='bcal'&&!edNovo)h+=`<button type="button" class="btn ghost" id="ed-feito" style="margin-top:6px">Marcar como feito ✓</button>`;
@@ -2046,12 +2160,54 @@ function bindEditor(){
     }
   });
   const fi=$('#ed-foto');
-  if(fi)fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{edItem.img=await imagemParaJpeg(f);renderEditor()}catch{$('#ed-msg').textContent='Não consegui abrir essa imagem. Tente outra (JPG ou PNG).'}};
+  const fa=$('#ed-foto-auto');
+  if(fa)fa.onclick=()=>{
+    const nome=String(edItem[M.fotoAuto]||'').trim();
+    if(!nome){$('#ed-msg').style.color='var(--warn)';$('#ed-msg').textContent='Preencha o destino primeiro.';return}
+    escolherFoto(nome,f=>{edItem.imgurl=f.url;edItem.credito=f.credito;delete edItem.img;renderEditor()},()=>renderEditor());
+  };
+  if(fi)fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{edItem.img=await imagemParaJpeg(f,M.pesado?FOTO_MAX:360,M.pesado?.62:.55);delete edItem.credito;renderEditor()}catch{$('#ed-msg').textContent='Não consegui abrir essa imagem. Tente outra (JPG ou PNG).'}};
   const fr=$('#ed-foto-rm');if(fr)fr.onclick=()=>{delete edItem.img;renderEditor()};
   const fe=$('#ed-feito');if(fe)fe.onclick=()=>{marcarFeito(edItem);gravarItem(edM,edItem);fecharEditor();renderModuloLista()};
   $('#ed-x').onclick=fecharEditor;$('#ed-cancelar').onclick=fecharEditor;
   $('#ed-salvar').onclick=salvarEditor;
   const ap=$('#ed-apagar');if(ap)ap.onclick=()=>{if(!confirm('Apagar este item? Não dá para desfazer.'))return;apagarItem(edM,edItem.id);fecharEditor();renderModuloLista()};
+}
+/* ---------- foto do destino: galeria de imagens do artigo da Wikipédia (você escolhe a foto) ---------- */
+async function fotosDoDestino(nome){
+  for(const lang of ['pt','en']){
+    try{
+      const r=await fetch('https://'+lang+'.wikipedia.org/w/rest.php/v1/search/title?q='+encodeURIComponent(nome)+'&limit=1');
+      if(!r.ok)continue;
+      const p=((await r.json()).pages||[])[0];if(!p)continue;
+      const m=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(p.key));
+      if(!m.ok)continue;
+      const imgs=((await m.json()).items||[])
+        .filter(i=>i.type==='image'&&/\.(jpe?g|png)$/i.test(i.title)&&i.showInGallery!==false&&(i.srcset||[]).length)
+        .map(i=>{
+          const fix=s=>s.startsWith('//')?'https:'+s:s,sr=i.srcset;
+          return {thumb:fix(sr[0].src),url:fix(sr[sr.length-1].src),titulo:decodeURIComponent(i.title).replace(/^[^:]+:/,'').replace(/\.[a-z]+$/i,'').replace(/_/g,' ').slice(0,60)};
+        })
+        .filter(x=>/^https:\/\/upload\.wikimedia\.org\//.test(x.url)&&/^https:\/\/upload\.wikimedia\.org\//.test(x.thumb));
+      if(imgs.length)return {artigo:p.title,lang,imgs:imgs.slice(0,12)};
+    }catch(e){}
+  }
+  return null;
+}
+async function escolherFoto(nome,aoEscolher,aoSair){
+  const ed=$('#ed');
+  ed.innerHTML=`<div class="ed-in"><button class="mu-x" id="gl-x" aria-label="Fechar">✕</button><h2 class="ed-t">Foto de “${esc(nome)}”</h2><div id="gl-corpo" class="hint" style="margin:0 0 10px">Buscando fotos na Wikipédia…</div><div class="row ed-bt"><button type="button" class="btn ghost" id="gl-pular">Agora não</button></div></div>`;
+  ed.classList.add('on');document.body.classList.add('sem-rolagem');
+  $('#gl-x').onclick=()=>aoSair&&aoSair();$('#gl-pular').onclick=()=>aoSair&&aoSair();
+  const r=await fotosDoDestino(nome),corpo=$('#gl-corpo');
+  if(!corpo)return;   /* a pessoa já saiu desta tela */
+  if(!r){corpo.textContent='Não encontrei fotos para esse destino (ou você está sem internet). Você pode enviar a sua foto no editor.';return}
+  corpo.innerHTML='Fotos do artigo “'+esc(r.artigo)+'” na Wikipédia. Toque na que você mais gostou:<div class="gal">'+r.imgs.map((x,i)=>`<button type="button" data-i="${i}" title="${esc(x.titulo)}"><img src="${esc(x.thumb)}" alt="${esc(x.titulo)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')+'</div>';
+  corpo.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=r.imgs[+b.dataset.i];aoEscolher({url:x.url,credito:'Foto: Wikipédia — '+r.artigo+(x.titulo?' ('+x.titulo+')':'')})};
+}
+function escolherFotoDoDestino(m,it){
+  edM=m;
+  escolherFoto(it[MODS[m].fotoAuto],f=>{const atual=itensDe(m).find(x=>x.id===it.id)||it;atual.imgurl=f.url;atual.credito=f.credito;gravarItem(m,atual);fecharEditor();renderModuloLista()},fecharEditor);
 }
 function salvarEditor(){
   const M=MODS[edM],msg=$('#ed-msg');
@@ -2068,7 +2224,9 @@ function salvarEditor(){
     delete mem[chaveItem(edM,edItem.id)];
     msg.style.color='var(--warn)';msg.textContent='O espaço deste aparelho acabou. Apague alguns itens ou entre na sua conta para guardar na nuvem.';return;
   }
+  const oferecerFoto=edNovo&&M.fotoAuto&&!srcDe(edItem),salvo=edItem,mod=edM;
   fecharEditor();renderModuloLista();
+  if(oferecerFoto)escolherFotoDoDestino(mod,salvo);   /* viagem nova sem foto: já abre a galeria do destino */
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ed').classList.contains('on'))fecharEditor()});
 $('#ed').addEventListener('mousedown',e=>{if(e.target.id==='ed')fecharEditor()});
@@ -2242,7 +2400,153 @@ async function renderGeladeira(){
     const f=(window.__geRes||[]).find(x=>x.id===row.dataset.r);if(f)verReceita(f.r,f.id.startsWith('pro:'));
   };
 }
-function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas()}
+/* ---------- ESPELHO MEU: você diz o que quer e ele sugere (catálogo próprio + Wikipédia para destinos) ---------- */
+const ESP=[];
+const S=(mod,tags,nome,x)=>ESP.push(Object.assign({mod,k:norm(tags).split(/\s+/).filter(Boolean),nome},x||{}));
+/* looks */
+S('looks','trabalho escritorio reuniao formal elegante alfaiataria blazer','Alfaiataria leve',{cat:'Trabalho',nota:'Blazer + calça de alfaiataria + camisa de seda e sapatilha pontuda. Tons neutros e um acessório delicado.'});
+S('looks','trabalho escritorio vestido midi blazer elegante','Vestido midi + blazer',{cat:'Trabalho',nota:'Vestido midi liso, blazer por cima e scarpin baixo. Bolsa estruturada.'});
+S('looks','casual trabalho camisa branca jeans basico dia','Camisa branca + jeans reto + mocassim',{cat:'Casual',nota:'O básico que sempre funciona. Cinto fino e brincos pequenos.'});
+S('looks','verao calor linho casual praia leve','Conjunto de linho',{cat:'Casual',nota:'Calça ou short de linho com blusa combinando, em tons de areia ou off-white. Rasteira.'});
+S('looks','casual dia passeio tenis jeans basico','Jeans + camiseta + tênis branco',{cat:'Casual',nota:'Camiseta bem cortada, jeans de cintura alta e tênis branco. Jaqueta leve na bolsa.'});
+S('looks','date jantar noite encontro romantico vestido','Vestido slip + jaqueta jeans',{cat:'Date',nota:'Vestido de cetim, jaqueta jeans por cima e sandália de tira fina.'});
+S('looks','festa jantar noite preto basico coquetel','Preto básico com acessório de destaque',{cat:'Festa',nota:'Vestido ou conjunto preto e uma peça forte: brinco grande ou bolsa metalizada.'});
+S('looks','date festa casamento saia midi plissada','Saia midi plissada + body',{cat:'Date',nota:'Saia fluida, body de manga longa e salto médio.'});
+S('looks','festa casamento convidada macacao elegante','Macacão + sandália de salto',{cat:'Festa',nota:'Macacão pantalona em cor sóbria, maquiagem leve e clutch.'});
+S('looks','academia treino esporte legging','Legging + top + corta-vento',{cat:'Academia',nota:'Conjunto confortável em cores combinando e tênis de treino.'});
+S('looks','viagem aeroporto conforto frio moletom','Look de aeroporto',{cat:'Viagem',nota:'Calça de malha, camiseta, cardigã e tênis. Camadas fáceis de tirar.'});
+S('looks','frio inverno camadas tricot bota casaco','Frio em camadas',{cat:'Casual',nota:'Tricô fino, casaco longo, calça reta e bota. Cachecol para dar cor.'});
+S('looks','praia piscina verao biquini saida chapeu','Dia de praia',{cat:'Viagem',nota:'Saída de praia leve, chapéu de aba e óculos. Protetor solar na bolsa.'});
+S('looks','piquenique parque primavera vestido floral casual','Vestido floral + rasteira',{cat:'Casual',nota:'Vestido solto, rasteira e uma bolsa de palha.'});
+/* ideias de programas / passeios */
+S('dwmid','cafe sozinha livro solo date calma tarde','Café sozinha com um livro',{cat:'Café'});
+S('dwmid','museu exposicao cultura arte solo passeio','Visitar um museu ou exposição',{cat:'Cultura'});
+S('dwmid','cinema filme tarde sozinha solo','Sessão de cinema no meio da tarde',{cat:'Cinema'});
+S('dwmid','caminhada parque trilha natureza leve ar livre','Caminhada em um parque ou trilha leve',{cat:'Natureza'});
+S('dwmid','piquenique parque natureza amigas primavera','Piquenique no parque',{cat:'Natureza'});
+S('dwmid','por do sol mirante natureza foto romantico','Pôr do sol em um mirante',{cat:'Natureza'});
+S('dwmid','feira artesanato compras passeio domingo','Feira de rua ou de artesanato',{cat:'Compras'});
+S('dwmid','spa casa autocuidado relaxar bem estar descanso','Dia de spa em casa',{cat:'Bem-estar'});
+S('dwmid','yoga pilates aula experimental bem estar corpo','Aula experimental de yoga ou pilates',{cat:'Bem-estar'});
+S('dwmid','jantar restaurante novo comida date sozinha','Jantar em um restaurante novo',{cat:'Comida'});
+S('dwmid','livraria livro cultura tarde solo','Livraria: escolher um livro pela capa',{cat:'Cultura'});
+S('dwmid','fotografia fotos cidade passeio centro caminhada','Passeio fotográfico pela cidade',{cat:'Cultura'});
+S('dwmid','ceramica pintura oficina arte aula manual','Oficina de cerâmica ou pintura',{cat:'Cultura'});
+S('dwmid','sorvete sorveteria doce comida passeio','Sorveteria artesanal',{cat:'Comida'});
+S('dwmid','teatro show musica cultura noite','Teatro ou show',{cat:'Cultura'});
+/* presentes */
+S('pres','presente mae avo amiga cha caneca aniversario natal','Kit de chás com uma caneca bonita');
+S('pres','presente porta retrato foto mae pai namorado amiga aniversario','Porta-retrato com uma foto de vocês');
+S('pres','presente perfume hidratante beleza mae amiga irma aniversario natal','Hidratante ou perfume da marca favorita');
+S('pres','presente livro leitura amiga namorado pai chefe aniversario','Livro do gênero favorito + marcador de página');
+S('pres','presente cesta cafe da manha mae namorado aniversario surpresa','Cesta de café da manhã');
+S('pres','presente vela aromatica amiga secreto amigo casa natal','Vela aromática');
+S('pres','presente experiencia jantar spa namorado casal aniversario','Experiência: jantar ou dia de spa');
+S('pres','presente album memorias fotos namorado amiga mae casal','Álbum de memórias impresso');
+S('pres','presente planta suculenta vaso casa amiga mae natal','Planta com vaso bonito');
+S('pres','presente carteira porta cartoes pai namorado chefe natal','Carteira ou porta-cartões');
+S('pres','presente garrafa termica personalizada amigo secreto trabalho','Garrafa térmica personalizada');
+/* beleza */
+S('bwish','beleza pele skincare protetor solar rosto','Protetor solar facial FPS 50+',{cat:'Skincare'});
+S('bwish','beleza pele skincare serum vitamina rosto manchas','Sérum de vitamina C',{cat:'Skincare'});
+S('bwish','beleza cabelo hidratacao mascara capilar','Máscara de hidratação capilar',{cat:'Cabelo'});
+S('bwish','beleza maquiagem labios gloss batom','Gloss labial hidratante',{cat:'Maquiagem'});
+S('bwish','beleza maquiagem base skin tint leve pele','Skin tint leve',{cat:'Maquiagem'});
+S('bwish','beleza unhas esmalte nude cor','Esmalte nude',{cat:'Unhas'});
+S('bwish','beleza cabelo escova secador modelador','Escova secadora',{cat:'Cabelo'});
+S('bwish','beleza perfume fragrancia cheiro','Perfume floral ou amadeirado para experimentar',{cat:'Perfume'});
+/* destinos (a foto e o resumo vêm da Wikipédia) */
+const D=(tags,nome,wiki,nota)=>S('viag','viagem viajar destino '+tags,nome,{wiki,nota});
+D('serra frio romantica casal inverno fondue chocolate sul','Gramado (RS)','Gramado','Serra gaúcha: frio, chocolate e passeios românticos.');
+D('campos jordao frio inverno serra romantica sudeste','Campos do Jordão (SP)','Campos do Jordão','Clima de montanha e fondue no inverno.');
+D('praia mar mergulho natureza ilha paraiso nordeste verao','Fernando de Noronha (PE)','Fernando de Noronha','Praias e mergulho entre as mais bonitas do Brasil.');
+D('praia dunas lagoas natureza nordeste aventura','Lençóis Maranhenses (MA)','Parque Nacional dos Lençóis Maranhenses','Dunas e lagoas de água cristalina.');
+D('praia vento kitesurf pe nordeste verao relaxar','Jericoacoara (CE)','Jericoacoara','Vilarejo de areia, dunas e pôr do sol.');
+D('natureza aventura rio cachoeira grutas mergulho ecoturismo','Bonito (MS)','Bonito (Mato Grosso do Sul)','Rios cristalinos, flutuação e grutas.');
+D('praia ilha sul sol verao cidade','Florianópolis (SC)','Florianópolis','Ilha com muitas praias e boa gastronomia.');
+D('praia piscinas naturais nordeste verao familia','Maceió (AL)','Maceió','Piscinas naturais e mar calmo.');
+D('praia piscinas naturais nordeste jangada verao','Porto de Galinhas (PE)','Porto de Galinhas','Piscinas naturais e passeio de jangada.');
+D('natureza trilha cachoeira montanha aventura nordeste','Chapada Diamantina (BA)','Chapada Diamantina','Trilhas, cachoeiras e vistas incríveis.');
+D('historia colonial praia cidade historica rj sudeste romantica','Paraty (RJ)','Paraty','Centro histórico, praias e cachaça.');
+D('cidade cultura historia musica praia nordeste','Salvador (BA)','Salvador (Bahia)','Pelourinho, música e comida baiana.');
+D('cidade praia cultura rio carnaval sudeste cartao postal','Rio de Janeiro (RJ)','Rio de Janeiro','Praias, montanhas e cartões-postais.');
+D('cachoeira natureza cataratas internacional fronteira familia','Foz do Iguaçu (PR)','Foz do Iguaçu','As Cataratas do Iguaçu.');
+D('europa cidade romantica historia portugal internacional culinaria','Lisboa (Portugal)','Lisboa','Bondes, miradouros e pastel de nata.');
+D('europa cidade romantica museus arte internacional casal moda','Paris (França)','Paris','Museus, cafés e a Torre Eiffel.');
+D('internacional cidade tango vinho argentina vizinho economica','Buenos Aires (Argentina)','Buenos Aires','Tango, livrarias e boa comida, perto do Brasil.');
+D('internacional montanha andes chile vinho vizinho frio neve','Santiago (Chile)','Santiago do Chile','Vinícolas e as montanhas dos Andes.');
+/* ---- busca ---- */
+const ESP_DICA={'look|roupa|outfit|vestid':'looks','passei|programa|saida|date':'dwmid','present|mimo|lembranc':'pres','viag|destin|viaj|ferias':'viag','beleza|skincare|maquiag|cosmetic':'bwish','receit|cozinh|prato':'rec'};
+const ESP_IGN=new Set(['para','com','uma','que','quero','preciso','algo','ideia','ideias','sugestao','sugestoes','dia','meu','minha','como','sobre','mais','muito','bem','uns','umas','dos','das','por']);
+const espIgual=(w,t)=>w===t||(Math.min(w.length,t.length)>=4&&(w.startsWith(t)||t.startsWith(w)))||(w.length>=5&&t.length>=5&&w.slice(0,5)===t.slice(0,5));
+function espBuscar(q){
+  const toks=norm(q).split(/[^a-z0-9]+/).filter(t=>t.length>=3&&!ESP_IGN.has(t));
+  if(!toks.length)return {toks,itens:[],receitas:[]};
+  const dica=new Set();toks.forEach(t=>{Object.entries(ESP_DICA).forEach(([re,m])=>{if(new RegExp('^('+re+')').test(t))dica.add(m)})});
+  let itens=ESP.map(e=>{const pn=norm(e.nome).split(/[^a-z0-9]+/);let s=0;toks.forEach(t=>{if(e.k.some(w=>espIgual(w,t)))s+=2;else if(pn.some(w=>w===t||espIgual(w,t)))s+=1});return {e,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.e);
+  if(dica.size){const f=itens.filter(e=>dica.has(e.mod));if(f.length||dica.has('rec'))itens=f}
+  itens=itens.slice(0,14);
+  const receitas=(dica.size&&!dica.has('rec')?[]:PRONTAS.map((r,i)=>{const txt=norm(r.nome+' '+r.cat+' '+r.ingr.map(x=>x.t).join(' '));let s=0;toks.forEach(t=>{if(txt.includes(t))s+=1;if(norm(r.nome).includes(t))s+=2});if(toks.some(t=>espIgual('receita',t)||espIgual('cozinhar',t)||espIgual('comida',t)||espIgual('almoco',t)||espIgual('jantar',t)))s+=0.5;return {i,s}}).filter(x=>x.s>=1).sort((a,b)=>b.s-a.s).slice(0,5).map(x=>x.i));
+  return {toks,itens,receitas};
+}
+const ESP_EX=['look para jantar','passeio sozinha','presente para mãe','viagem de praia','receita rápida','skincare','look de trabalho','viagem romântica no frio'];
+let espQ='',espRes=[];
+const ESP_Q={looks:'look',closet:'look',dwmid:'passeio',dwmpl:'passeio',pres:'presente',viag:'viagem',bwish:'beleza',rec:'receita'};
+function irParaEspelho(q){espQ=q||'';showSec('mod:espelho','espelho')}
+function espIdeiasDoDia(){const n=ESP.length,seed=Math.floor(Date.now()/86400000),p=Math.floor(n/8);const vistos=new Set(),r=[];for(let k=0;k<8;k++){const e=ESP[(seed*3+k*p)%n];if(!vistos.has(e)){vistos.add(e);r.push(e)}}return r}
+function renderEspelho(){
+  const el=$('#modulo');
+  el.innerHTML=`<div class="card mod-top"><h2>Espelho meu</h2>
+    <div class="hint" style="margin:0 0 8px">Diga o que você quer e eu mostro ideias. Toque em <b>Adicionar</b> para levar a ideia para a tela certa (você confere antes de salvar).</div>
+    <div class="row"><input id="es-in" class="big" placeholder="Ex.: look para jantar, passeio sozinha, presente para mãe…" value="${esc(espQ)}"><button class="btn" id="es-ok">Mostrar ideias</button></div>
+    <div class="chips" id="es-ex">${ESP_EX.map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+    <div id="es-res"></div>`;
+  const rodar=()=>{espQ=$('#es-in').value.trim();mostrarEspelho()};
+  $('#es-ok').onclick=rodar;$('#es-in').onkeydown=e=>{if(e.key==='Enter')rodar()};
+  $('#es-ex').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('#es-in').value=b.dataset.q;rodar()}};
+  mostrarEspelho();
+}
+function mostrarEspelho(){
+  const box=$('#es-res');if(!box)return;
+  const q=espQ,r=q?espBuscar(q):{itens:espIdeiasDoDia(),receitas:[],toks:[1]};
+  espRes=[];
+  const cartao=(e)=>{
+    const i=espRes.push({e})-1,M=MODS[e.mod];
+    return `<div class="esp-c"><div class="esp-ph" data-w="${esc(e.wiki||'')}"></div><div class="esp-b"><b>${esc(e.nome)}</b>${e.nota?`<small>${esc(e.nota)}</small>`:''}<span class="esp-m">${esc(M.t)}${e.cat?' · '+esc(e.cat):''}</span></div><button class="btn" data-add="${i}">Adicionar</button></div>`;
+  };
+  const cartaoR=(ri)=>{const p=PRONTAS[ri],i=espRes.push({rec:ri})-1;return `<div class="esp-c"><div class="esp-b"><b>${esc(p.nome)}</b><small>${p.tempo} min · ${esc(p.rend)}</small><span class="esp-m">Receitas · ${esc(p.cat)}</span></div><button class="btn ghost" data-rec="${i}">Ver receita</button></div>`};
+  let h='';
+  if(q&&!r.itens.length&&!r.receitas.length)h+=`<div class="card" style="color:var(--muted)">Não achei uma ideia pronta para “${esc(q)}”. Tente palavras como <i>look, passeio, presente, viagem, praia, frio, receita, beleza</i> — ou use os links de busca abaixo.</div>`;
+  if(!q)h+=`<div class="hint" style="margin:6px 4px">Ideias de hoje</div>`;
+  if(r.itens.length||r.receitas.length){
+    const grupos={};r.itens.forEach(e=>{(grupos[e.mod]=grupos[e.mod]||[]).push(e)});
+    Object.keys(grupos).forEach(m=>{h+=`<div class="card"><h3 class="esp-h">${esc(MODS[m].t)}</h3><div class="esp-l">${grupos[m].map(cartao).join('')}</div></div>`});
+    if(r.receitas.length)h+=`<div class="card"><h3 class="esp-h">Receitas</h3><div class="esp-l">${r.receitas.map(cartaoR).join('')}</div></div>`;
+  }
+  const qq=encodeURIComponent(q||'ideias para o meu dia');
+  h+=`<div class="card"><h3 class="esp-h">Buscar mais na internet</h3><div class="row"><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://br.pinterest.com/search/pins/?q=${qq}">Ver no Pinterest</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${qq}">Pesquisar no Google</a></div><div class="hint" style="margin-top:8px">Esses links abrem uma nova aba só quando você toca. Nada do que você escreve aqui é enviado antes disso. Só os destinos de viagem buscam foto e resumo na Wikipédia (enviando apenas o nome do lugar).</div></div>`;
+  box.innerHTML=h;
+  box.onclick=async ev=>{
+    const a=ev.target.closest('[data-add]'),rc=ev.target.closest('[data-rec]');
+    if(rc){const x=espRes[+rc.dataset.rec];verReceita(PRONTAS[x.rec],true);return}
+    if(!a)return;
+    const e=espRes[+a.dataset.add].e,m=e.mod,extra={nome:e.nome};
+    if(e.cat)extra.cat=e.cat;if(m==='looks'&&e.nota)extra.nota=e.nota;
+    const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]==='mod:'+m));
+    showSec('mod:'+m,g);abrirEditor(m,null,extra);
+  };
+  espFotosWiki(box);
+}
+async function espFotosWiki(box){
+  for(const ph of [...box.querySelectorAll('.esp-ph[data-w]')].filter(x=>x.dataset.w).slice(0,8)){
+    try{
+      const r=await fetch('https://pt.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(ph.dataset.w.replace(/ /g,'_')));
+      if(!r.ok)continue;const d=await r.json(),u=d.thumbnail&&d.thumbnail.source;
+      if(u&&/^https:\/\/upload\.wikimedia\.org\//.test(u)&&ph.isConnected)ph.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+    }catch(e){}
+  }
+}
+function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho()}
 
 /* ---------- lembretes (aparecem no Início) ---------- */
 function lembretes(){

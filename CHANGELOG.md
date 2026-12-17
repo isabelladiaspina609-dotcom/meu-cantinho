@@ -1,5 +1,33 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [3.5.0] — 2026-12-17
+### Novo: Espelho meu
+- Nova tela **Espelho meu** (menu lateral, logo abaixo do Início): você escreve o que quer ("look para jantar", "passeio sozinha", "presente para mãe", "viagem de praia no frio", "receita com ovo") e ela mostra ideias, agrupadas por tela. **Adicionar** abre o editor já preenchido, para você conferir e salvar.
+- Catálogo próprio (looks, passeios e ideias de programas, presentes, itens de beleza, destinos de viagem) e as 30 receitas prontas.
+- A busca entende a palavra-chave da tela (look, passeio, presente, viagem, beleza, receita) e só mostra aquele tipo, e ignora palavras soltas.
+- **Destinos** trazem foto e resumo da Wikipédia (só o nome do lugar é consultado). Links **Pinterest** e **Google** abrem em nova aba só quando você toca; nada é enviado antes.
+- Sem ideia pronta, a tela mostra dicas de palavras e os links de busca. Sem pesquisa, mostra "Ideias de hoje".
+- Telas vazias (Looks, Ideias, Passeios, Presentes, Viagens, Beleza, Receitas) ganharam o botão **Pedir ideias ao Espelho meu**.
+- Sem IA: as sugestões vêm de catálogos e regras, então funcionam sem chave e sem custo.
+
+## [3.4.0] — 2026-12-17
+### Dieta: sugestões do nutricionista
+- Novo cartão **Sugestões do nutricionista**: cole o texto que o nutri mandou e toque em **Organizar**. O app separa por refeição (café, lanches, almoço, jantar, ceia) e, quando o texto traz dia da semana, já preenche a tabela. Campos que você já escreveu nunca são sobrescritos.
+- Lista editável do que o nutri liberou, por refeição.
+- Botões **Sugerir os pratos de hoje** e **Preencher a semana (só os vazios)**: usam **somente** itens da lista do nutri, giram sem repetir em dias seguidos e sugerem como "pode trocar por" outro item da mesma lista. Campos sugeridos ficam em itálico e, ao editar, viram seus.
+- "Hoje eu como…" mostra a sugestão do dia (marcada com 💡) quando a refeição ainda está vazia.
+- Nova chave sincronizada: `dieta_sug`.
+- O app **não lê foto de plano** (sem OCR): funciona com texto colado.
+
+## [3.3.0] — 2026-12-17
+### Viagens: foto do destino
+- Ao salvar uma viagem nova sem foto, abre uma **galeria de fotos do destino** (artigo da Wikipédia) para você escolher. Só o nome do destino é consultado. Também há o botão **Buscar foto do destino** no cartão e no editor, e o crédito da foto fica registrado.
+- Cartão de viagem sem foto ficou menor, com ícone ✈ (antes era um bloco rosa vazio).
+
+## [3.2.1] — 2026-12-17
+### Corrigido: espaços vazios no Início
+- Em telas largas, os cartões do Início ficavam presos a linhas de alturas diferentes e deixavam buracos rosa (ao lado do "Lembretes", embaixo da frase, na terceira coluna). Agora os cartões **se encaixam uns embaixo dos outros**, sem buracos entre eles, em até **3 colunas**. No celular, nada mudou.
+
 ## [3.2.0] — 2026-12-17
 ### Boas-vindas: cada conta nova começa do zero
 - **Tela de boas-vindas** na primeira entrada de cada conta: a pessoa escolhe **como quer ser chamada** (obrigatório), **limite de gastos por mês**, **sintoma a acompanhar** (opcional), **tema** (a prévia muda ao vivo) e **enfeites**. Há o botão **"Preencher depois"**, e tudo pode ser mudado em Configurações.
