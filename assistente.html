@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.2.0">
+<meta name="app-version" content="4.3.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -473,6 +473,70 @@
   .fd-ph{width:78px;height:78px}
 
   svg.ic{stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== igual ao modelo aprovado (referência: tela de 1600 x 900) ===== */
+  body.fundo-padrao{background:var(--fundo-img) center/cover fixed no-repeat!important}
+  body.com-fundo::before{display:none}
+  @media(min-width:1001px){
+    .app{grid-template-columns:262px 1fr!important}
+    .side{margin:10px 0 10px 14px!important;height:calc(100vh - 20px)!important;border-radius:34px!important;padding:24px 16px 18px!important}
+    html[data-enfeites] .logo{margin:0 6px 16px;padding:0 0 14px}
+    html[data-enfeites] .logo svg{width:112px;height:64px}
+    html[data-enfeites] .logo b{font-size:42px}
+    html[data-enfeites] .logo small{font-size:15px;margin-top:6px}
+    .side button.nv,.nv-mais{font-family:var(--serif);font-size:20px;height:54px;padding:0 16px!important;border-radius:22px;gap:16px}
+    .side button.nv svg.ic,.nv-mais svg.ic{width:30px;height:30px;stroke-width:1.4}
+    html[data-enfeites] .side button.nv.on{height:60px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(244,170,195,.78))!important;box-shadow:0 6px 20px rgba(231,120,155,.32),inset 0 1px 0 rgba(255,255,255,.9);font-weight:500}
+    .side hr{margin:10px 8px;border:0;border-top:1px solid rgba(255,255,255,.7)}
+    .side button.nv[data-g=config],.side button.nv#nv-admin{font-size:15px;height:42px}
+    .side button.nv[data-g=config] svg.ic{width:24px;height:24px}
+    html[data-enfeites] .side .motto{height:56px;display:flex;align-items:center;justify-content:center;font-size:21px;margin:auto 6px 2px;padding:0}
+    .busca-topo{left:43px!important;top:30px!important;width:min(530px,36vw)!important;height:60px;box-sizing:border-box;padding:0 8px 0 22px!important;gap:12px}
+    .busca-topo input{font-size:18px!important}
+    .busca-topo span svg.ic{width:26px;height:26px}
+    .busca-topo button{width:44px;height:44px}
+    .pilula{top:22px!important;right:32px!important;gap:24px!important}
+    .pilula .pl-box{height:86px;min-width:296px;box-sizing:border-box;padding:0 28px 0 22px;gap:16px}
+    .pilula .pl-box svg.ic{width:38px;height:38px;stroke-width:1.3}
+    .pilula .pl-box small{font-size:17px}
+    .pilula .pl-box b{font-size:34px}
+    .pilula button{width:68px!important;height:68px!important}
+    .pilula button svg.ic{width:32px;height:32px;stroke-width:1.3}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero{padding:172px 0 0 100px;min-height:0}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .sub{position:absolute;left:100px;top:118px;margin:0}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero h1{width:480px;text-align:center;font-size:clamp(56px,5.6vw,92px);white-space:nowrap}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{width:430px;margin:8px 25px 0;text-align:center;font-size:clamp(20px,1.8vw,29px);line-height:1.5}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag::after{margin:14px auto 0;background-position:center}
+    .mural{top:145px!important;right:0!important;width:330px;height:390px;display:block;gap:0}
+    body[data-tela=inicio] .hero.com-mural .mural{display:block}
+    .pol{position:absolute;box-sizing:border-box;padding:8px 8px 0;width:123px;height:166px}
+    .pol+.pol{margin-top:0;width:135px;height:205px}
+    .pol:nth-child(1){left:7px;top:5px;transform:rotate(-3deg)}
+    .pol:nth-child(2){left:167px;top:15px;transform:rotate(3deg)}
+    .pol .ph{width:100%;aspect-ratio:auto;height:107px;font-size:34px}
+    .pol+.pol .ph{height:150px}
+    .postit{position:absolute;left:50px;top:185px;width:175px;height:185px;box-sizing:border-box;background:#f8d9d3;font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:25px;line-height:1.45;transform:rotate(-2.5deg);color:#8a4a5c;box-shadow:0 10px 22px rgba(120,60,80,.22)}
+    html[data-inicio=limpa] body[data-tela=inicio] .frase-dia{position:fixed;right:35px;bottom:32px;width:min(727px,calc(100vw - 330px));max-width:none;margin:0;height:143px;box-sizing:border-box;padding:0 30px 0 24px!important;border-radius:48px!important;gap:20px;z-index:4}
+    .frase-dia .fd-ph{width:98px;height:98px}
+    .frase-dia .fd-c b{font-size:19px;color:#c9708a}
+    .frase-dia .fd-c p{font-size:clamp(17px,1.45vw,22px);line-height:1.45;margin-top:8px}
+    .fd-bow{right:22px;top:6px;width:118px;height:68px}
+  }
+
+  @media(min-width:1001px){
+    html[data-inicio=limpa] body[data-tela=inicio] .hero{overflow:visible}
+    html[data-inicio=limpa] body[data-tela=inicio] #inicio{display:block;min-height:0}
+    .pilula .pl-box{width:300px;min-width:0;padding:0 18px 0 20px;gap:14px}
+    .pilula .pl-box svg.ic{width:36px;height:36px}
+    .pilula .pl-box small{font-size:16px}
+    .pilula .pl-box b{font-size:32px}
+    html[data-enfeites] .logo{margin-bottom:40px}
+    .side button.nv[data-g=inicio]{margin-bottom:17px}
+  }
+
+  @media(max-width:1000px){body.fundo-padrao,body.com-fundo{background-attachment:scroll!important;background-position:62% top!important}body.fundo-padrao .card,body.com-fundo .card{background:rgba(255,255,255,.72)!important}}
+
+  @media(max-width:1000px){body.com-fundo .hero{background:linear-gradient(180deg,rgba(255,247,249,.86),rgba(255,247,249,.6))}}
 </style>
 </head>
 <body data-tela="inicio">
@@ -515,7 +579,7 @@
   <b id="ab-titulo">Bella Vie ♡</b>
 </div>
 <header class="hero keep-heart">
-  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu…" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
+  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu… ♡" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
   <div class="pilula keep-heart" id="pilula"><div class="pl-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg><div><small id="pl-dia"></small><b id="pl-h"></b></div></div><button type="button" id="pl-sino" aria-label="Ver lembretes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
   <div class="mural" id="mural" aria-hidden="true"></div>
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
@@ -1602,11 +1666,13 @@ function aplicarMural(){
 }
 function aplicarFundo(){
   const f=load('foto_fundo',null)||(window.__fundoPadrao||null);
+  if(!load('foto_fundo',null)&&window.__fundoPadrao){document.body.classList.add('com-fundo','fundo-padrao');document.body.style.setProperty('--fundo-img','url("fundo-padrao.jpg")');return}
   document.body.classList.toggle('com-fundo',!!f);
+  document.body.classList.toggle('fundo-padrao',!load('foto_fundo',null)&&!!window.__fundoPadrao);
   document.body.style.setProperty('--fundo-img',f?`url("${f}")`:'none');
 }
 /* fundo padrão: se existir o arquivo fundo-padrao.jpg ao lado do app, ele vira o fundo de quem não escolheu uma foto */
-{const im=new Image();im.onload=()=>{window.__fundoPadrao='fundo-padrao.jpg';if(!load('foto_fundo',null))aplicarFundo()};im.src='fundo-padrao.jpg'}
+{const im=new Image();im.onload=()=>{window.__fundoPadrao='fundo-padrao.jpg';document.body.style.setProperty('--fundo-padrao','url("fundo-padrao.jpg")');if(!load('foto_fundo',null))aplicarFundo()};im.src='fundo-padrao.jpg'}
 $('#cf-ini').onchange=e=>{config.inicio=e.target.value;save('config',config);aplicarMural()};
 $('#mu-modo').onchange=e=>{config.mural=Object.assign({},config.mural,{modo:e.target.value});save('config',config);aplicarMural()};
 $('#mu-recado').oninput=e=>{config.mural=Object.assign({},config.mural,{recado:e.target.value});save('config',config);aplicarMural()};

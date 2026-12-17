@@ -1,5 +1,12 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.3.0] — 2026-12-17
+### Tela igual ao modelo aprovado
+- **Fundo padrão = o cenário do modelo** (`fundo-padrao.jpg`, 88 KB): a imagem aprovada, com o menu, os textos, as pílulas, os polaroides e o painel retirados, para os elementos de verdade (que mudam todo dia) ficarem por cima. Sem filtro por cima da foto. Quem escolher uma foto própria em Configurações continua usando a sua.
+- **Posições conferidas com o modelo** em tela de 1600 x 900: menu lateral (itens em serifa, ícones maiores, item ativo em gradiente rosa), busca, pílula de data e hora, sino e perfil, saudação centralizada com o divisor de coração, mural (polaroides e post-it rosado, letra cursiva) e Frase do dia fixa no canto inferior com laço.
+- A tela inicial não rola mais no computador.
+- Celular: fundo em rolagem normal, com leve véu claro atrás do texto para manter a leitura.
+
 ## [4.2.0] — 2026-12-17
 ### Visual "Bella Vie": a tela como no modelo
 - **Novo nome: Bella Vie** (título, logo, login, boas-vindas, configurações). Logo com laço, "Bella Vie" e "Organize • Cuide • Sonhe ♡".
