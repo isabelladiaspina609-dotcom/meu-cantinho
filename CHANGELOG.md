@@ -1,5 +1,23 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.2.0] — 2026-12-17
+### Visual "Bella Vie": a tela como no modelo
+- **Novo nome: Bella Vie** (título, logo, login, boas-vindas, configurações). Logo com laço, "Bella Vie" e "Organize • Cuide • Sonhe ♡".
+- **Menu lateral flutuante de vidro**, com **ícones de linha** (casa, calendário, brilhos, cifrão, chapéu de chef, estrela, avião, três pontos, engrenagem) e o botão **✦ Você consegue ♡** no rodapé. As abas continuam as mesmas.
+- **Topo**: busca em pílula de vidro, pílula de **data e hora**, sino com ponto vermelho (lembretes dos próximos 7 dias) e botão de perfil.
+- **Saudação grande** "Olá, Bella! ♡", frase em itálico e divisor com coraçãozinho; frase padrão passou a "Que seja um dia leve, produtivo e cheio de coisas boas!".
+- **Frase do dia** em cartão de vidro no canto inferior, com laço, foto redonda e título "✦ Frase do dia ♡".
+- Os corações dessa tela agora **são mantidos** mesmo no modo de enfeites discretos.
+- **Fundo padrão opcional**: se existir o arquivo `fundo-padrao.jpg` ao lado do app, ele vira o fundo de quem não escolheu uma foto própria.
+
+## [4.1.0] — 2026-12-17
+### Dieta: o app lê o PDF do nutricionista e preenche a semana
+- Novo envio de **PDF** no cartão "Sugestões do nutricionista". O app **lê o texto do PDF** (no próprio navegador), separa por refeição e **já preenche a tabela da semana**. Funciona também ao enviar o PDF em "Plano original do nutricionista".
+- Regras de preenchimento: dia da semana no texto → vai para aquele dia; **várias opções** na mesma refeição → alternam pelos dias (com outra opção em "pode trocar por"); **uma só opção** → repete **igual em todos os dias**. O que você já escreveu à mão nunca é sobrescrito.
+- O leitor entende "Café da manhã", "Lanche", "Almoço", "Jantar", "Ceia", "Refeição 1 a 6", "Pré/Pós-treino", ignora horários no título e **preserva as quantidades** (ex.: "1 fatia de pão").
+- Limite: PDF que é só imagem (sem texto) e fotos/prints não podem ser lidos (não há leitura de imagem). O app avisa e permite colar o texto.
+- Corrigido o layout das listas por refeição (estavam desalinhadas) e a caixa de texto (estreita).
+
 ## [4.0.0] — 2026-12-17
 ### Nova tela inicial (inspirada no modelo da Bella) e menu enxuto
 - **Início limpo** (padrão): saudação, frase do topo, **mural** e cartão **Frase do dia** (30 frases que giram por dia; usa a sua foto do topo, se houver). Os cartões antigos continuam disponíveis em **Configurações → Aparência → Tela inicial → Completa**.

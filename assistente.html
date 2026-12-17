@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meu Cantinho</title>
+<title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.0.0">
+<meta name="app-version" content="4.2.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Meu Cantinho">
+<meta name="apple-mobile-web-app-title" content="Bella Vie">
 <style>
   :root{--bg:#fff0f6;--card:#fff;--ink:#4a2f3d;--muted:#a77b92;--accent:#e75a97;--accent2:#ffe1ee;--line:#f8cfe1;--warn:#d6336c}
   *{box-sizing:border-box}
@@ -264,6 +264,12 @@
     html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{font-size:22px;max-width:420px}
   }
   body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.26) 40% 47%,transparent 47% 58%,rgba(255,255,255,.16) 58% 63%,transparent 63%)}
+  #ds-cola{width:100%;box-sizing:border-box}
+  .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .ds-l{display:flex;flex-direction:column;gap:4px}
+  .ds-l textarea{width:100%;box-sizing:border-box}
+  .diet textarea.auto{font-style:italic;background:#fffaf3}
+  .sug-tag{font-size:11.5px;color:var(--accent)}
   .esp-h{margin:0 0 10px;font-size:15px}
   .esp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
   .esp-c{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.6)}
@@ -425,6 +431,48 @@
     #subnav{top:calc(60px + env(safe-area-inset-top))}
     .chk input[type=checkbox]{width:24px;height:24px}
   }
+
+  /* ===== visual "Bella Vie": vidro, ícones de linha e tela inicial como no modelo ===== */
+  .side button.nv svg.ic,.nv-mais svg.ic{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .nv-mais svg.ic{opacity:.9}
+  html[data-enfeites] .logo{font-size:15px;letter-spacing:0;text-transform:none;border:0;margin:6px 6px 14px;padding:4px 0 16px;border-bottom:1px solid rgba(255,255,255,.7)}
+  html[data-enfeites] .logo svg{display:block;width:104px;height:60px;margin:0 auto 4px}
+  html[data-enfeites] .logo b{display:block;font-family:var(--serif);font-weight:500;font-size:31px;letter-spacing:0;color:var(--ink);line-height:1.1}
+  html[data-enfeites] .logo small{display:block;font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:0;color:var(--ink);opacity:.8;margin-top:4px}
+  html[data-enfeites] .side .motto{margin:auto 4px 4px;padding:13px 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 3px 12px rgba(var(--sh),.12);font-size:17px;letter-spacing:0}
+  html[data-enfeites] .side button.nv.on{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,206,222,.85));border:1px solid rgba(255,255,255,.85)}
+  @media(min-width:1001px){
+    .side{margin:14px 0 14px 14px;height:calc(100vh - 28px);border-radius:30px;background:rgba(255,236,242,.62)!important;backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(255,255,255,.75)}
+    .pilula{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;gap:12px;top:16px!important}
+    .pilula .pl-box{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 16px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(var(--sh),.12);color:var(--ink)}
+    .pilula .pl-box svg.ic{width:30px;height:30px}
+    .pilula .pl-box small{display:block;font-family:var(--serif);font-size:14px}
+    .pilula .pl-box b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.1}
+    .pilula button{width:52px!important;height:52px!important;background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.75)!important;backdrop-filter:blur(12px)}
+    .pilula button svg.ic{width:24px;height:24px}
+    .pilula #pl-n{top:6px!important;right:6px!important;min-width:10px!important;height:10px!important;font-size:0!important;padding:0!important;background:#e5546f!important}
+    .busca-topo{width:min(540px,36vw)!important;top:16px!important;padding:8px 8px 8px 20px!important;background:rgba(255,255,255,.55)!important}
+    .busca-topo span svg.ic{width:20px;height:20px}
+    .busca-topo input{font-family:var(--serif);font-style:italic;font-size:15px!important}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero{padding-top:110px;min-height:380px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero h1{font-size:clamp(52px,5.4vw,88px);line-height:1.05;margin:0 0 6px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero h1::after{content:none}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .date{display:none}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{font-size:clamp(19px,1.8vw,27px);max-width:520px;line-height:1.35}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag::after{content:'';display:block;width:300px;height:34px;margin-top:14px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='34' viewBox='0 0 300 34'><path d='M0 22Q60 14 128 20' stroke='%23c98fa5' fill='none'/><path d='M172 20Q240 14 300 22' stroke='%23c98fa5' fill='none'/><path d='M150 29C128 14 136 4 150 13C164 4 172 14 150 29Z' stroke='%23c98fa5' fill='none' stroke-width='1.6'/></svg>") no-repeat left center}
+    html[data-inicio=limpa] body[data-tela=inicio] #inicio{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 470px)}
+    .mural{top:92px!important;right:44px!important}
+    .pol{width:120px;padding:7px 7px 28px}
+    .postit{width:150px;min-height:140px;font-size:21px}
+  }
+  .frase-dia{position:relative;max-width:760px;border-radius:40px!important;padding:18px 34px 18px 22px!important;background:rgba(255,255,255,.55)!important;backdrop-filter:blur(14px) saturate(1.1)}
+  .frase-dia .fd-c{flex:1;text-align:center}
+  .frase-dia .fd-c b{display:block;text-align:left;font-family:var(--serif);font-weight:400;font-size:15px}
+  .frase-dia .fd-c p{font-size:clamp(16px,1.5vw,21px)}
+  .fd-bow{position:absolute;right:18px;top:-14px;width:78px;height:46px}
+  .fd-ph{width:78px;height:78px}
+
+  svg.ic{stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body data-tela="inicio">
@@ -438,15 +486,15 @@
 </defs></svg>
 <div class="app">
 <aside class="side">
-  <div class="logo"><svg viewBox="0 0 120 70"><use href="#bow" width="120" height="70"/></svg>meu<br>cantinho ♡</div>
-  <button class="nv on" data-g="inicio"><i>⌂</i>Início</button>
-  <button class="nv" data-g="organizacao"><i>▦</i>Rotina</button>
-  <button class="nv" data-g="beleza"><i>✧</i>Beleza</button>
-  <button class="nv" data-g="financeiro"><i>❖</i>Finanças</button>
-  <button class="nv" data-g="receitas"><i>✿</i>Receitas</button>
-  <button class="nv" data-g="sonhos"><i>✦</i>Sonhos</button>
-  <button class="nv" data-g="viagens"><i>✈</i>Viagens</button>
-  <button class="nv-mais" id="nv-mais" type="button" aria-expanded="false"><i>···</i>Mais</button>
+  <div class="logo keep-heart"><svg viewBox="0 0 120 70"><use href="#bow" width="120" height="70"/></svg><b>Bella Vie</b><small>Organize • Cuide • Sonhe ♡</small></div>
+  <button class="nv on" data-g="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+  <button class="nv" data-g="organizacao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Rotina</button>
+  <button class="nv" data-g="beleza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6z"/><path d="M18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"/></svg>Beleza</button>
+  <button class="nv" data-g="financeiro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M16.5 7.5C16 6 14.3 5 12 5c-2.5 0-4.5 1.2-4.5 3.2 0 4.3 9 2.3 9 6.6 0 2-2 3.2-4.5 3.2-2.3 0-4.2-1-4.8-2.7"/></svg>Finanças</button>
+  <button class="nv" data-g="receitas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 1 1 1.5-7.7A4.5 4.5 0 0 1 17 6.3 4 4 0 1 1 17 14"/><path d="M7 14v6h10v-6M7 17h10"/></svg>Receitas</button>
+  <button class="nv" data-g="sonhos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Sonhos</button>
+  <button class="nv" data-g="viagens"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"/><path d="M21 4L10 14"/></svg>Viagens</button>
+  <button class="nv-mais" id="nv-mais" type="button" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Mais</button>
   <div class="mais-box">
     <button class="nv" data-g="espelho"><i>✧</i>Espelho meu</button>
     <button class="nv" data-g="estilo"><i>❦</i>Estilo &amp; Closet</button>
@@ -457,18 +505,18 @@
     <button class="nv" data-g="metas"><i>◎</i>Metas &amp; Futuro</button>
   </div>
   <hr>
-  <button class="nv" data-g="config"><i>⚙</i>Configurações</button>
-  <button class="nv" data-g="admin" id="nv-admin" style="display:none"><i>♛</i>Administração</button>
-  <div class="motto">sonhe, cuide,<br>conquiste ♡</div>
+  <button class="nv" data-g="config"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Configurações</button>
+  <button class="nv" data-g="admin" id="nv-admin" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>Administração</button>
+  <div class="motto keep-heart">✦ Você consegue ♡</div>
 </aside>
 <div class="content">
 <div class="appbar">
   <button id="menu-btn" aria-label="Abrir menu">☰</button>
-  <b id="ab-titulo">Meu Cantinho ♡</b>
+  <b id="ab-titulo">Bella Vie ♡</b>
 </div>
-<header class="hero">
-  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true">🔍</span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu…" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
-  <div class="pilula" id="pilula"><span id="pl-hora"></span><button type="button" id="pl-sino" aria-label="Ver lembretes">🔔<b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações">👤</button></div>
+<header class="hero keep-heart">
+  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu…" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
+  <div class="pilula keep-heart" id="pilula"><div class="pl-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg><div><small id="pl-dia"></small><b id="pl-h"></b></div></div><button type="button" id="pl-sino" aria-label="Ver lembretes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
   <div class="mural" id="mural" aria-hidden="true"></div>
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
   <div class="date" id="hoje"></div>
@@ -488,7 +536,7 @@
 
 <!-- ========== INÍCIO ========== -->
 <section id="inicio" class="on">
-  <div class="card frase-dia" id="frase-dia"><div class="fd-ph" id="fd-ph">♡</div><div><b>Frase do dia</b><p id="fd-txt"></p></div></div>
+  <div class="card frase-dia keep-heart" id="frase-dia"><div class="fd-ph" id="fd-ph">♡</div><div class="fd-c"><b>✦ Frase do dia ♡</b><p id="fd-txt"></p></div><svg class="fd-bow" viewBox="0 0 120 70" aria-hidden="true"><use href="#bow" width="120" height="70"/></svg></div>
   <div class="hello"><b>♥ Seu cantinho de hoje</b><i>Pequenos passos, grandes mudanças.</i>Organize seu dia e acompanhe suas conquistas.</div>
   <div class="tiles" id="i-tiles"></div>
   <div class="dash" id="i-dash"></div>
@@ -617,6 +665,7 @@
   <div class="card" id="ds-card">
     <h2>Sugestões do nutricionista</h2>
     <div class="hint" style="margin:0 0 10px">Cole aqui o texto que o nutri mandou (plano ou lista de sugestões) e toque em <b>Organizar</b>. Eu separo por refeição e, se houver dia da semana no texto, já preencho a tabela. Depois posso <b>sugerir os pratos do dia</b>, <u>sempre usando só o que ele passou</u>.</div>
+    <div class="row" style="align-items:center;margin-bottom:8px"><input type="file" id="ds-file" accept="application/pdf,.pdf"><span class="hint" style="margin:0">Envie o <b>PDF</b> do nutricionista: eu leio e já preencho a semana.</span></div>
     <textarea id="ds-cola" rows="6" placeholder="Exemplo:&#10;Café da manhã: pão integral com ovo; iogurte com frutas&#10;Almoço&#10;- arroz, feijão e frango grelhado&#10;- ou peixe assado com legumes&#10;Segunda-feira&#10;Jantar: sopa de legumes"></textarea>
     <div class="row" style="margin:8px 0">
       <button class="btn" id="ds-org">Organizar</button>
@@ -914,7 +963,7 @@ function olhinho(inp){
 function telaLogin(){
   return new Promise(resolve=>{
     const d=document.createElement('div');d.id='login';
-    d.innerHTML=`<div class="lg"><svg viewBox="0 0 120 70" width="110" height="64"><use href="#bow" width="120" height="70"/></svg><h2>Meu Cantinho</h2><p class="hint" id="lg-sub">Entre para acessar o seu cantinho.</p><input id="lg-email" type="email" placeholder="seu e-mail" autocomplete="email"><input id="lg-senha" type="password" placeholder="senha (mínimo 6 caracteres)" autocomplete="current-password"><input id="lg-cod" placeholder="código de convite" autocomplete="off" autocapitalize="characters" style="display:none"><div class="msg" id="lg-msg"></div><div class="row" style="justify-content:center"><button class="btn" id="lg-go">Entrar</button></div><button class="lnk" id="lg-troca" style="float:none;margin-top:12px">Tenho um código de convite · Criar conta</button><p class="hint" style="margin-top:8px">Acesso somente com convite.</p></div>`;
+    d.innerHTML=`<div class="lg"><svg viewBox="0 0 120 70" width="110" height="64"><use href="#bow" width="120" height="70"/></svg><h2>Bella Vie</h2><p class="hint" id="lg-sub">Entre para acessar o Bella Vie.</p><input id="lg-email" type="email" placeholder="seu e-mail" autocomplete="email"><input id="lg-senha" type="password" placeholder="senha (mínimo 6 caracteres)" autocomplete="current-password"><input id="lg-cod" placeholder="código de convite" autocomplete="off" autocapitalize="characters" style="display:none"><div class="msg" id="lg-msg"></div><div class="row" style="justify-content:center"><button class="btn" id="lg-go">Entrar</button></div><button class="lnk" id="lg-troca" style="float:none;margin-top:12px">Tenho um código de convite · Criar conta</button><p class="hint" style="margin-top:8px">Acesso somente com convite.</p></div>`;
     document.body.appendChild(d);
     olhinho(d.querySelector('#lg-senha'));
     let criar=false;
@@ -922,7 +971,7 @@ function telaLogin(){
     const modo=c=>{
       criar=c;$d('#lg-cod').style.display=c?'':'none';
       $d('#lg-go').textContent=c?'Criar conta':'Entrar';
-      $d('#lg-sub').textContent=c?'Crie sua conta com o código de convite que você recebeu.':'Entre para acessar o seu cantinho.';
+      $d('#lg-sub').textContent=c?'Crie sua conta com o código de convite que você recebeu.':'Entre para acessar o Bella Vie.';
       $d('#lg-troca').textContent=c?'Já tenho conta · Entrar':'Tenho um código de convite · Criar conta';
       $d('#lg-senha').autocomplete=c?'new-password':'current-password';msg('');
     };
@@ -977,7 +1026,7 @@ async function initStorage(){
     /* porteiro: só entra quem tem perfil ativo */
     const {perfil,erro}=await obterPerfil(uid);
     if(erro)await telaBloqueio('Sem conexão','Conecte-se à internet para entrar neste aparelho pela primeira vez.');
-    if(!perfil)await telaBloqueio('Acesso não liberado','Esta conta ainda não tem acesso ao Meu Cantinho. Peça um código de convite para a administradora.');
+    if(!perfil)await telaBloqueio('Acesso não liberado','Esta conta ainda não tem acesso ao Bella Vie. Peça um código de convite para a administradora.');
     if(!perfil.ativo)await telaBloqueio('Acesso suspenso','O seu acesso foi desativado pela administradora.');
     papel=perfil.papel;lsSet('_nuvem','1');
     try{await nuvemPull();await nuvemFlush()}catch(e){setStatus('⚠️ Sem conexão — vou sincronizar depois','var(--warn)')}
@@ -993,7 +1042,7 @@ async function initStorage(){
   }catch(e){
     sb=null;
     /* sem conexão e nunca entrou neste aparelho: não abre o app (só quem já fez login pode usar offline) */
-    if(lsGet('_nuvem')!=='1')await telaBloqueio('Sem conexão','Conecte-se à internet para entrar no Meu Cantinho.');
+    if(lsGet('_nuvem')!=='1')await telaBloqueio('Sem conexão','Conecte-se à internet para entrar no Bella Vie.');
     setStatus(lsGet('_nuvem')==='1'?'⚠️ Sem internet — salvo aqui e envio depois':'💾 Salvando neste aparelho',lsGet('_nuvem')==='1'?'var(--warn)':'var(--muted)');
   }
 }
@@ -1042,7 +1091,7 @@ function showSec(id,g){
   const btnG=[...document.querySelectorAll('.side .nv')].find(b=>b.dataset.g===g);
   document.body.dataset.tela=id;
   if(btnG&&btnG.closest('.mais-box'))maisAbrir(true);
-  $('#ab-titulo').textContent=g==='inicio'||!btnG?'Meu Cantinho ♡':btnG.lastChild.textContent.trim();
+  $('#ab-titulo').textContent=g==='inicio'||!btnG?'Bella Vie ♡':btnG.lastChild.textContent.trim();
   menu(false);
   const subs=GROUPS[g];
   $('#subnav').innerHTML=subs.length>1?subs.map(([sid,l])=>`<button data-s="${sid}" class="${sid===id?'on':''}">${l}</button>`).join(''):'';
@@ -1174,7 +1223,7 @@ function renderHojeDieta(){
 }
 /* ---- sugestões do nutricionista: colar texto -> organizar por refeição e dia ---- */
 const DIA_NOMES={domingo:0,dom:0,segunda:1,seg:1,terca:2,ter:2,quarta:3,qua:3,quinta:4,qui:4,sexta:5,sex:5,sabado:6,sab:6};
-const REF_PADROES=[[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
+const REF_PADROES=[[/^refeicao\s*1\b/,0],[/^refeicao\s*2\b/,1],[/^refeicao\s*3\b/,2],[/^refeicao\s*4\b/,3],[/^refeicao\s*5\b/,4],[/^refeicao\s*6\b/,5],[/^(pre.?treino|pos.?treino)\b/,3],[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
 function parseCardapio(texto){
   const pool=REF.map(()=>[]),dias={};let dia=null,ref=null,lidas=0;
   const add=(txt,alt)=>{
@@ -1186,7 +1235,7 @@ function parseCardapio(texto){
     c.t=(c.t?c.t+'; ':'')+partes[0];if(partes.length>1)c.s=(c.s?c.s+'; ':'')+partes.slice(1).join('; ');
   };
   String(texto||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(linha=>{
-    const limpa=linha.replace(/^[\s\-–—•*·▪●○✓✔►>→\d.)]+/,'').trim();if(!limpa)return;
+    const limpa=linha.replace(/^(?:[\s\-–—•*·▪●○✓✔►>→]+|\d{1,2}[.)]\s+)+/,'').trim();if(!limpa)return;
     const n=nz(limpa),soDia=n.replace(/-?feira/,'').replace(/[:.\s-]+$/,'');
     if(/^(todos os dias|todo dia|diario|qualquer dia|sugestoes|opcoes)$/.test(soDia)){dia=null;ref=null;return}
     if(Object.prototype.hasOwnProperty.call(DIA_NOMES,soDia)){dia=DIA_NOMES[soDia];ref=null;return}
@@ -1194,7 +1243,7 @@ function parseCardapio(texto){
     if(mp){
       ref=mp[1];
       const m=limpa.match(/^[^:\-–—]*[:\-–—]\s*(.+)$/);   /* "Almoço: arroz e feijão" */
-      if(m&&nz(m[1]).length>1)add(m[1].trim());
+      if(m&&nz(m[1]).length>1&&!/^\d{1,2}\s*(h|hs|horas|:)?\s*\d{0,2}\s*(h|hs|min)?$/.test(nz(m[1]).trim()))add(m[1].trim());
       return;
     }
     if(ref==null)return;                      /* texto solto, sem refeição: ignora */
@@ -1208,14 +1257,56 @@ function renderListasSug(){
   box.querySelectorAll('[data-sug]').forEach(t=>t.oninput=()=>{dietaSug.m[+t.dataset.sug]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);save('dieta_sug',dietaSug);renderHojeDieta()});
 }
 const msgSug=(t,erro)=>{const m=$('#ds-msg');m.style.color=erro?'var(--warn)':'var(--accent)';m.textContent=t};
-$('#ds-org').onclick=()=>{
-  const r=parseCardapio($('#ds-cola').value);
-  if(!r.lidas){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
+/* lê um texto do nutricionista, guarda a lista e já preenche a semana:
+   dia explícito no texto -> vai para aquele dia; várias opções por refeição -> giram pelos dias;
+   uma só opção por refeição -> repete igual todos os dias */
+function aplicarTextoNutri(texto){
+  const r=parseCardapio(texto);
+  if(!r.lidas)return null;
   let novas=0,celulas=0,mantidas=0;
   r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
   Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
-  save('dieta_sug',dietaSug);save('dieta',dieta);$('#ds-cola').value='';renderDieta();
-  msgSug('✔ '+novas+' sugestão(ões) nova(s) na lista'+(celulas?', '+celulas+' campo(s) da tabela preenchido(s)':'')+(mantidas?'. '+mantidas+' campo(s) já tinham texto e foram mantidos':'')+'.');
+  save('dieta_sug',dietaSug);save('dieta',dieta);
+  const preench=preencherDias(ORDEM);
+  const refeicoes=r.pool.filter(l=>l.length).length+new Set(Object.keys(r.dias).map(k=>k.split('_')[1])).size;
+  return {lidas:r.lidas,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
+}
+function resumoNutri(x,origem){
+  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+'. Confira na tabela acima e ajuste se quiser.';
+}
+async function pdfTexto(file){
+  const lib=await carregarPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
+  let out='';
+  for(let i=1;i<=Math.min(doc.numPages,MAX_PAG);i++){
+    const tc=await (await doc.getPage(i)).getTextContent();
+    const it=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>({s:x.str,x:x.transform[4],y:x.transform[5]})).sort((a,b)=>b.y-a.y||a.x-b.x);
+    const linhas=[];
+    it.forEach(t=>{const L=linhas[linhas.length-1];if(L&&Math.abs(L.y-t.y)<=3)L.p.push(t);else linhas.push({y:t.y,p:[t]})});
+    out+=linhas.map(L=>L.p.sort((a,b)=>a.x-b.x).map(t=>t.s.trim()).join(' ')).join('\n')+'\n';
+  }
+  return out;
+}
+$('#ds-org').onclick=()=>{
+  const x=aplicarTextoNutri($('#ds-cola').value);
+  if(!x){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
+  msgSug(resumoNutri(x,'Texto colado'));
+};
+$('#ds-file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const ehPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  if(!ehPdf){msgSug('Para eu ler sozinha, o arquivo precisa ser PDF com texto. Imagens eu não consigo ler: cole o texto abaixo.',true);e.target.value='';return}
+  msgSug('Lendo o PDF…');
+  try{
+    const t=await pdfTexto(f);
+    if(t.replace(/\s/g,'').length<30){msgSug('Esse PDF parece ser só uma imagem (sem texto), e eu não consigo ler imagens. Se você conseguir copiar o texto do PDF, cole abaixo e toque em Organizar.',true);e.target.value='';return}
+    $('#ds-cola').value=t.trim();
+    const x=aplicarTextoNutri(t);
+    msgSug(x?resumoNutri(x,'PDF lido'):'Li o PDF, mas não achei nomes de refeição (Café da manhã, Almoço, Jantar…). O texto que li está na caixa abaixo: ajuste e toque em Organizar.',!x);
+  }catch(err){
+    msgSug(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou cole o texto abaixo.':'Não consegui ler esse PDF. Tente outro ou cole o texto abaixo.',true);
+  }
+  e.target.value='';
 };
 function preencherDias(dias){
   let n=0;
@@ -1290,6 +1381,7 @@ $('#d-file').onchange=async e=>{
     else paginas=[await imagemParaJpeg(f)];
     save('dieta_img',paginas.length===1?paginas[0]:paginas);
     showImg();
+    if(ehPdf){try{const tx=await pdfTexto(f);const xx=tx.replace(/\s/g,'').length>=30?aplicarTextoNutri(tx):null;if(xx){$('#ds-cola').value=tx.trim();msgSug(resumoNutri(xx,'PDF do plano lido'))}}catch(e){}}
     msgPlano('✔ Plano guardado ('+paginas.length+(paginas.length===1?' página':' páginas')+')'+(total>paginas.length?'. O PDF tem '+total+' páginas e guardei as '+paginas.length+' primeiras.':'.'));
   }catch(err){
     msgPlano(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou envie como imagem (PNG/JPG).':'Não consegui ler esse arquivo. Tente outro PDF ou envie como imagem (PNG/JPG).',true);
@@ -1452,7 +1544,7 @@ $('#bk-imp').onchange=e=>{
     try{const o=JSON.parse(r.result);
       if(!confirm('Isso vai substituir o que está salvo aqui pelo backup. Continuar?'))return;
       Object.keys(o).filter(k=>KEYS.includes(k)||/^it_[a-z0-9]+_[a-z0-9]+$/.test(k)).forEach(k=>{const v=o[k];if(ehItem(k)&&!(v&&typeof v==='object'&&(/^data:image\//.test(v.img||'')||/^https:\/\//.test(v.imgurl||'')||!v.img)))return;save(k,v)});location.reload();
-    }catch{alert('Esse arquivo não parece um backup do Cantinho.')}
+    }catch{alert('Esse arquivo não parece um backup do Bella Vie.')}
   };r.readAsText(f);
 };
 
@@ -1466,7 +1558,7 @@ let capilar=load('capilar',[{n:'Hidratação',d:7,u:null},{n:'Nutrição',d:14,u
 let dietaOk=load('dietaOk',{});
 
 /* ---- aparência: temas, frase e foto do topo ---- */
-const FRASE_PADRAO='Um dia de cada vez. Cuide de você!';
+const FRASE_PADRAO='Que seja um dia leve, produtivo e cheio de coisas boas!';
 const TEMAS={
   rose:{n:'Rosé',v:{accent:'#a85f6b',accent2:'#f3e3e1',line:'#ead3d0',ink:'#4b2e33',muted:'#9a7b7f',warn:'#a63d4f',gold:'#b99a6b',pg1:'#fcf8f5',pg2:'#f6ece8',pg3:'#efe1dc',sb1:'#ebd5d1',sb2:'#f5e8e4',m1:'#fdfaf8',m2:'#f8efec',m3:'#f2e5e1',tint:'#f6e9e6',q1:'#e8c9c6',sh:'168,95,107',inkrgb:'75,46,51',paper:'253,248,245',hello:'240,214,210',bow1:'#e7c4c4',bow2:'#cf9a9f',bow3:'#dbb6b6'}},
   rosa:{n:'Menininha',v:{accent:'#d9738f',accent2:'#fbd5de',line:'#f3c2cf',ink:'#6a2c43',muted:'#b0788c',warn:'#c2456b',pg1:'#fdf0f2',pg2:'#f9d9e1',pg3:'#f7cfda',sb1:'#f6c4cf',sb2:'#f9dae1',m1:'#fff7f9',m2:'#fdecf0',m3:'#fbe4ea',tint:'#fde9ee',q1:'#f6b9c8',sh:'217,115,143',inkrgb:'106,44,67',paper:'255,246,248',hello:'250,205,217',bow1:'#f4aabd',bow2:'#e98aa4',bow3:'#e9a3b6'}},
@@ -1509,10 +1601,12 @@ function aplicarMural(){
   $('#fd-txt').textContent=FRASES_DIA[Math.floor(Date.now()/86400000)%FRASES_DIA.length];
 }
 function aplicarFundo(){
-  const f=load('foto_fundo',null);
+  const f=load('foto_fundo',null)||(window.__fundoPadrao||null);
   document.body.classList.toggle('com-fundo',!!f);
   document.body.style.setProperty('--fundo-img',f?`url("${f}")`:'none');
 }
+/* fundo padrão: se existir o arquivo fundo-padrao.jpg ao lado do app, ele vira o fundo de quem não escolheu uma foto */
+{const im=new Image();im.onload=()=>{window.__fundoPadrao='fundo-padrao.jpg';if(!load('foto_fundo',null))aplicarFundo()};im.src='fundo-padrao.jpg'}
 $('#cf-ini').onchange=e=>{config.inicio=e.target.value;save('config',config);aplicarMural()};
 $('#mu-modo').onchange=e=>{config.mural=Object.assign({},config.mural,{modo:e.target.value});save('config',config);aplicarMural()};
 $('#mu-recado').oninput=e=>{config.mural=Object.assign({},config.mural,{recado:e.target.value});save('config',config);aplicarMural()};
@@ -1530,7 +1624,7 @@ $('#fd-file').onchange=async e=>{
 $('#fd-rm').onclick=()=>{removeKey('foto_fundo');aplicarFundo()};
 function atualizarPilula(){
   const d=new Date();
-  $('#pl-hora').textContent=cap(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('#pl-dia').textContent=cap(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));$('#pl-h').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' ♡';
   let n=0;try{n=lembretes().filter(x=>x.n<=7).length}catch(e){}
   const b=$('#pl-n');b.hidden=!n;b.textContent=n>9?'9+':n;
 }
@@ -1561,7 +1655,7 @@ function suavizar(){
   if((config.enfeites||'discretos')!=='discretos')return;
   document.querySelectorAll('h2,h3,.ed-t').forEach(el=>{const n=el.firstChild;if(n&&n.nodeType===3&&EMOJI_INI.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(EMOJI_INI,'')});
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),achados=[];let n;
-  while((n=w.nextNode())){if(n.nodeValue.includes('♡')&&n.parentElement&&!n.parentElement.closest('button:not(.tile),.chip,.hrt,option,select,textarea,input,script,style'))achados.push(n)}
+  while((n=w.nextNode())){if(n.nodeValue.includes('♡')&&n.parentElement&&!n.parentElement.closest('button:not(.tile),.chip,.hrt,option,select,textarea,input,script,style,.keep-heart'))achados.push(n)}
   achados.forEach(t=>{t.nodeValue=t.nodeValue.replace(/\s*♡/g,'')});
 }
 let tSuav=null;
@@ -1574,7 +1668,7 @@ function boasVindas(){
     $('#ob-temas').innerHTML=Object.entries(TEMAS).map(([id,x])=>`<button type="button" class="swatch ${id===config.tema?'on':''}" data-t="${id}" title="${x.n}"><i style="background:linear-gradient(135deg,${x.v.accent2} 0 50%,${x.v.accent} 50% 100%)"></i>${x.n}</button>`).join('');
     document.querySelectorAll('#ob-temas [data-t]').forEach(b=>b.onclick=()=>{config.tema=b.dataset.t;aplicarTema();desenhaTemas()});
   };
-  el.innerHTML=`<div class="ed-in"><h2 class="ed-t" style="padding-right:0">Bem-vinda ao seu Cantinho</h2>
+  el.innerHTML=`<div class="ed-in"><h2 class="ed-t" style="padding-right:0">Bem-vinda ao Bella Vie</h2>
     <p class="hint" style="margin:0 0 14px">Vamos deixar tudo com a sua cara. Leva menos de um minuto e você pode mudar tudo depois em Configurações.</p>
     <div class="ed-campos">
       <label class="ed-f"><span class="ed-l">Como você quer ser chamada? *</span><input id="ob-nome" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido"></label>
@@ -2811,7 +2905,7 @@ if(sb&&lsGet('_nuvem')==='1'){
 
 /* configurações: conta, privacidade, versão */
 const versaoAtual=(document.querySelector('meta[name=app-version]')||{}).content||'?';
-document.querySelectorAll('#ver-info,#ver-info-adm').forEach(e=>e.textContent='Meu Cantinho · versão '+versaoAtual);
+document.querySelectorAll('#ver-info,#ver-info-adm').forEach(e=>e.textContent='Bella Vie · versão '+versaoAtual);
 $('#ver-check').onclick=async()=>{
   const m=$('#ver-msg');m.style.color='var(--muted)';m.textContent='Verificando…';
   try{
