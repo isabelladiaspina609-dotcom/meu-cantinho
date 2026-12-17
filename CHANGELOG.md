@@ -1,5 +1,9 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.4.3] — 2026-12-17
+### Foto de fundo só na tela inicial
+- A **foto de fundo** (a cena padrão ou a foto escolhida pela pessoa) aparece **somente no Início**. Nas outras abas vale a **cor do tema** escolhido, com cartões normais, como antes. Vale também no celular.
+
 ## [4.4.2] — 2026-12-17
 ### Mural: polaroides no tamanho original, só o recado diminui
 - Os **polaroides voltaram ao tamanho original** (123 x 166 e 135 x 205), mantendo o visual leve de vidro.
