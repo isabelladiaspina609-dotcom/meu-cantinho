@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="6.0.0">
+<meta name="app-version" content="6.1.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -803,6 +803,49 @@
   .lupa-faixa i{flex:1}
   .lupa-pal b{font-weight:500;font-size:13.5px}.lupa-pal small{font-size:11.5px;color:var(--muted);line-height:1.3}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  /* ===== plano semanal legível ===== */
+  .dp-ref{display:flex;gap:12px;margin:0 0 10px}
+  .dp-h{width:62px;flex:none;text-align:right;font-weight:500;font-size:14px;color:var(--accent);padding-top:13px;line-height:1.25}
+  .dp-h small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+  .dp-c{flex:1;min-width:0;border:1px solid var(--line);border-radius:18px;padding:12px 16px;background:rgba(255,255,255,.75)}
+  .dp-c.auto{background:#fffaf3}
+  .dp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .dp-top b{font-family:var(--serif);font-weight:500;font-size:16px}
+  .dp-ed{border:0;background:transparent;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:2px 4px}
+  .dp-itens{margin:0;padding-left:18px;line-height:1.6;font-size:14.5px}
+  .dp-prato{font-size:15px;line-height:1.55}
+  .dp-troca{margin-top:10px;padding:9px 12px;border-radius:14px;background:var(--accent2);font-size:13px;line-height:1.5;color:var(--ink)}
+  .dp-troca b{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-bottom:3px}
+  .dp-troca div{padding:3px 0;border-top:0.5px solid rgba(0,0,0,.07)}.dp-troca b+div{border-top:0}
+  .dp-sug{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+  .dp-rolar{overflow-x:auto}
+  .dp-tab{width:100%;border-collapse:separate;border-spacing:6px;min-width:760px}
+  .dp-tab th{font-weight:500;font-size:13px;text-align:center;color:var(--ink);padding:4px}
+  .dp-tab th.today{color:var(--accent)}
+  .dp-tab th.dp-lin{text-align:left;font-family:var(--serif);font-size:14px;width:110px;vertical-align:top;padding-top:10px}
+  .dp-lin small{display:block;font-family:inherit;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .dp-tab td{vertical-align:top;width:13%}.dp-tab td.today .dp-cel{border-color:var(--accent);background:var(--accent2)}
+  .dp-cel{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:64px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.75);cursor:pointer}
+  .dp-cel.auto{font-style:italic;background:#fffaf3}.dp-cel:hover{border-color:var(--accent)}
+  .dp-vazio{color:var(--muted);font-size:18px}
+  #dc-t,#dc-s{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+  /* ===== polaroides maiores, com cara de foto revelada ===== */
+  @media(min-width:1001px){
+    .mural{top:126px!important;right:28px!important;width:392px!important;height:470px!important}
+    .mural .pol{position:absolute!important;box-sizing:border-box!important;background:#fffefc!important;border:1px solid rgba(0,0,0,.05)!important;border-radius:3px!important;backdrop-filter:none!important;box-shadow:0 12px 24px rgba(var(--sh),.28),0 2px 4px rgba(0,0,0,.07)!important;padding:11px 11px 0!important;transition:transform .3s ease}
+    .mural .pol::before{display:block!important;content:'';position:absolute;top:-11px;left:50%;width:68px;height:22px;margin-left:-34px;background:rgba(255,236,200,.82);border:1px solid rgba(201,169,110,.28);border-radius:2px;transform:rotate(-3deg);opacity:1!important;box-shadow:none;height:22px!important;width:68px!important}
+    .mural .pol.p1{left:0!important;top:6px!important;width:176px!important;height:226px!important;transform:rotate(-4deg)!important}
+    .mural .pol.p2{left:204px!important;top:30px!important;width:184px!important;height:240px!important;transform:rotate(3deg)!important}
+    .mural .pol.p3{left:34px!important;top:224px!important;width:170px!important;height:222px!important;transform:rotate(-2deg)!important}
+    .mural .pol .ph{width:100%!important;aspect-ratio:1!important;height:auto!important;border-radius:2px!important;background-color:var(--accent2)!important;opacity:1!important;font-size:42px!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+    .mural .postit{position:absolute!important;left:222px!important;top:296px!important;width:164px!important;height:auto!important;min-height:112px!important;padding:16px 14px!important;background:#fff4d6!important;border:1px solid rgba(201,169,110,.3)!important;border-radius:3px!important;backdrop-filter:none!important;box-shadow:0 10px 20px rgba(var(--sh),.22)!important;transform:rotate(2.5deg)!important;font-size:21px!important;line-height:1.35!important}
+    .mural.solo .postit{left:228px!important;top:10px!important}
+    .mural.solo{height:150px!important}
+  }
+
+  /* em telas baixas (notebooks) o mural diminui para não encostar na frase do dia */
+  @media(min-width:1001px) and (max-height:820px){.mural{transform:scale(.82);transform-origin:top right}}
+  @media(min-width:1001px) and (max-height:700px){.mural{transform:scale(.66);transform-origin:top right}}
 </style>
 </head>
 <body data-tela="inicio">
@@ -1003,9 +1046,8 @@
     <div id="d-hoje"></div>
   </div>
   <div class="card">
-    <h2>Plano semanal do nutricionista</h2>
-    <div class="hint" style="margin:0 0 10px">Digite em cada quadradinho o que está no plano. No campo menor, escreva as trocas permitidas.</div>
-    <div class="diet"><table id="d-tab"></table></div>
+    <div class="row cr-top"><div><h2>Plano semanal do nutricionista</h2><div class="hint" style="margin:2px 0 0">Veja o que comer em cada refeição. Toque em uma refeição para editar.</div></div><div class="cr-seg" id="dp-seg"><button data-v="dia">Dia</button><button data-v="semana">Semana</button></div></div>
+    <div id="dp-corpo" style="margin-top:12px"></div>
   </div>
   <div class="card" id="ds-card">
     <h2>Sugestões do nutricionista</h2>
@@ -1016,7 +1058,7 @@
       <button class="btn" id="ds-plano">Organizar como plano</button>
       <button class="btn ghost" id="ds-org">Organizar como sugestões</button>
       <button class="btn ghost" id="ds-hoje">💡 Sugerir os pratos de hoje</button>
-      <button class="btn ghost" id="ds-sem">Preencher a semana (só os vazios)</button>
+      <button class="btn ghost" id="ds-sem">Atualizar a semana com o plano</button>
     </div>
     <div class="msg" id="ds-msg"></div>
     <div class="hint" style="margin:10px 0 6px">Horário de cada refeição (o app preenche sozinho quando o PDF traz os horários):</div>
@@ -1043,7 +1085,7 @@
   <details><summary>Anotar gastos</summary><p>Em <b>Finanças → Gastos</b>, escreva do jeito que falaria: <i>coxinha 8,50</i> ou <i>mercado 154,90</i>. O app separa o valor e escolhe a categoria. Se errar, troque a categoria na lista. O limite do mês aparece com uma barra de progresso.</p></details>
   <details><summary>Caixinhas de poupança</summary><p>Em <b>Finanças → Caixinhas</b>, crie uma meta, como <i>Comprar um apê</i>: informe o valor total, o prazo (se quiser) e quanto pretende guardar por <b>mês</b> ou por <b>semana</b>. Toque em <b>Guardar</b> sempre que juntar um valor. O anel mostra quanto já foi e quanto falta, e a barra da meta do período muda de cor: <b>rosa</b> no começo, <b>amarelo</b> da metade em diante e <b>verde</b> quando a meta é batida. O app calcula também em quanto tempo você chega lá.</p></details>
   <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
-  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e mostra em <b>“Pode trocar por”</b> o prato completo dos próximos dias, para você trocar quando quiser. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
+  <details><summary>Plano do nutricionista</summary><p style="margin:8px 0 2px">O plano semanal tem duas visões: <b>Dia</b> (um cartão por refeição, com o prato completo e o que pode trocar) e <b>Semana</b> (um resumo). Toque em uma refeição para editar.</p><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e mostra em <b>“Pode trocar por”</b> o prato completo dos próximos dias, para você trocar quando quiser. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
   <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
   <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
   <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
@@ -1186,6 +1228,7 @@
   <div id="mu-fotos" style="margin-top:10px">
     <div class="row" style="align-items:center"><span class="hint" style="margin:0;min-width:86px">Polaroide 1</span><input type="file" id="mu-f1" accept="image/*"></div>
     <div class="row" style="align-items:center;margin-top:6px"><span class="hint" style="margin:0;min-width:86px">Polaroide 2</span><input type="file" id="mu-f2" accept="image/*"></div>
+    <div class="row" style="align-items:center;margin-top:6px"><span class="hint" style="margin:0;min-width:86px">Polaroide 3</span><input type="file" id="mu-f3" accept="image/*"></div>
     <button class="btn ghost" id="mu-rm" style="margin-top:6px">Remover as fotos dos polaroides</button>
   </div>
   <div class="hint">O recado e as fotos são só seus: cada pessoa tem o seu mural. Quem não quiser fotos pode deixar as molduras com coração ou esconder o mural.</div>
@@ -1417,7 +1460,7 @@ async function initStorage(){
   }
 }
 const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp','livros','frafav','auto'];
-const KEYS=['gastos','poupanca','contagem','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const KEYS=['gastos','poupanca','contagem','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','mural_f3','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -1677,19 +1720,62 @@ function sugerir(dia,i){
   for(let x=1;x<=cand.length*7&&outras.length<2;x++){const v=tx(x);if(v!==t&&!outras.includes(v))outras.push(v)}
   return {t,s:outras.join('\n')};
 }
+/* ---------- plano semanal: visão por dia (cartões) e visão da semana (resumo) ---------- */
+let dpView=innerWidth<1001?'dia':'semana',dpDia=new Date().getDay();
+function dpPratoHtml(t){
+  const itens=String(t||'').split(/\s\+\s/).map(x=>x.trim()).filter(Boolean);
+  return itens.length>1?'<ul class="dp-itens">'+itens.map(i=>'<li>'+escD(i)+'</li>').join('')+'</ul>':'<div class="dp-prato">'+escD(itens[0]||'')+'</div>';
+}
+function dpTrocasHtml(s){
+  const l=String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  return l.length?'<div class="dp-troca"><b>Pode trocar por</b>'+l.map(x=>'<div>'+escD(x)+'</div>').join('')+'</div>':'';
+}
 function renderDieta(){
-  const hj=new Date().getDay();
-  let h='<tr><th>Refeição</th>'+ORDEM.map(d=>`<th class="${d===hj?'today':''}">${DIAS[d]}${d===hj?' (hoje)':''}</th>`).join('')+'</tr>';
-  REF.forEach((r,i)=>{
-    h+=`<tr><th>${r}${dietaSug.h[i]?`<br><small>${dietaSug.h[i]}</small>`:''}</th>`+ORDEM.map(d=>{
-      const c=dieta[d+'_'+i]||{};
-      return `<td class="${d===hj?'today':''}"><textarea class="${c.auto?'auto':''}" title="${c.auto?'Sugestão a partir da lista do nutricionista':''}" data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><textarea class="sub" rows="2" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…">${(c.s||'').replace(/</g,'&lt;')}</textarea></td>`}).join('')+'</tr>';
-  });
-  $('#d-tab').innerHTML=h;
-  document.querySelectorAll('#d-tab [data-k]').forEach(el=>el.oninput=()=>{
-    const k=el.dataset.k;dieta[k]=dieta[k]||{};dieta[k][el.dataset.f]=el.value;delete dieta[k].auto;el.classList.remove('auto');save('dieta',dieta);renderHojeDieta();
-  });
+  const box=$('#dp-corpo');if(!box)return;
+  const hj=new Date().getDay(),seg=new Date();seg.setDate(seg.getDate()-((hj+6)%7));
+  const dataDia=i=>{const d=new Date(seg);d.setDate(seg.getDate()+i);return d.getDate()};
+  document.querySelectorAll('#dp-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===dpView));
+  let h='';
+  if(dpView==='dia'){
+    h+='<div class="crs">'+ORDEM.map((d,i)=>`<button data-d="${d}" class="${d===dpDia?'on':''}${d===hj?' hoje':''}"><small>${DIAS[d].slice(0,3)}</small><b>${dataDia(i)}</b></button>`).join('')+'</div>';
+    h+=`<h3 class="crd">${DIAS[dpDia]}${dpDia===hj?' · hoje':''}</h3>`;
+    h+=REF.map((r,i)=>{
+      const c=dieta[dpDia+'_'+i]||{},hora=dietaSug.h[i],fim=dietaSug.e[i];
+      return `<div class="dp-ref"><div class="dp-h">${hora?hora+(fim?'<small>até '+fim+'</small>':''):'<small>horário livre</small>'}</div><div class="dp-c ${c.auto?'auto':''}"><div class="dp-top"><b>${r}</b><button type="button" class="dp-ed" data-k="${dpDia}_${i}">✎ Editar</button></div>${c.t?dpPratoHtml(c.t)+dpTrocasHtml(c.s)+(c.auto?'<span class="dp-sug">💡 montado a partir do plano do nutricionista</span>':''):'<div class="hint" style="margin:0">Nada planejado. Toque em Editar para escrever.</div>'}</div></div>`;
+    }).join('');
+  }else{
+    h+='<div class="dp-rolar"><table class="dp-tab"><tr><th></th>'+ORDEM.map(d=>`<th class="${d===hj?'today':''}">${DIAS[d].slice(0,3)}${d===hj?' · hoje':''}</th>`).join('')+'</tr>';
+    REF.forEach((r,i)=>{
+      h+=`<tr><th class="dp-lin">${r}${dietaSug.h[i]?`<small>${dietaSug.h[i]}</small>`:''}</th>`+ORDEM.map(d=>{
+        const c=dieta[d+'_'+i]||{};
+        return `<td class="${d===hj?'today':''}"><div class="dp-cel ${c.auto?'auto':''}" data-k="${d}_${i}" title="${escD(c.t||'')}">${c.t?escD(c.t.replace(/\s\+\s/g,', ')):'<span class="dp-vazio">+</span>'}</div></td>`;
+      }).join('')+'</tr>';
+    });
+    h+='</table></div><div class="hint">Toque em uma refeição para ver tudo e editar.</div>';
+  }
+  box.innerHTML=h;
   renderHojeDieta();renderListasSug();
+}
+function editarCelula(k){
+  const c=dieta[k]||{},[d,i]=k.split('_').map(Number);
+  ppModal('<h2 class="ed-t">'+escD(REF[i])+' · '+DIAS[d]+'</h2><div class="ed-campos"><label class="ed-f"><span class="ed-l">O que comer</span><textarea id="dc-t" rows="5"></textarea></label><label class="ed-f"><span class="ed-l">Pode trocar por (um prato por linha)</span><textarea id="dc-s" rows="5"></textarea></label></div><div class="row ed-bt"><button class="btn" id="dc-ok">Salvar</button><button class="btn ghost" id="dc-c">Cancelar</button><button class="btn ghost" id="dc-l" style="color:var(--warn)">Limpar</button></div>');
+  $('#dc-t').value=c.t||'';$('#dc-s').value=c.s||'';
+  $('#dc-c').onclick=fecharEditor;
+  const grava=()=>{save('dieta',dieta);fecharEditor();renderDieta()};
+  $('#dc-ok').onclick=()=>{const t=$('#dc-t').value.trim(),s=$('#dc-s').value.trim();if(!t&&!s)delete dieta[k];else dieta[k]={t,s};grava()};
+  $('#dc-l').onclick=()=>{delete dieta[k];grava()};
+}
+$('#dp-seg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;dpView=b.dataset.v;renderDieta()};
+$('#dp-corpo').onclick=e=>{
+  const dd=e.target.closest('[data-d]');if(dd){dpDia=+dd.dataset.d;renderDieta();return}
+  const k=e.target.closest('[data-k]');if(k)editarCelula(k.dataset.k);
+};
+/* quem já tinha a semana preenchida por versões anteriores recebe a regra nova (uma opção por dia); o que foi escrito à mão nunca muda */
+function migrarDieta(){
+  if((dietaSug.v||0)>=2)return;
+  dietaSug.v=2;
+  try{if(dietaSug.m.some(l=>l.length)||dietaSug.b.some(l=>l.length))preencherDias(ORDEM)}catch(e){}
+  save('dieta_sug',dietaSug);
 }
 function renderHojeDieta(){
   const hj=new Date().getDay();
@@ -2343,10 +2429,10 @@ setInterval(()=>{   /* a frase muda sozinha a cada 2 minutos, só enquanto a tel
 },120000);
 function aplicarMural(){
   const mu=config.mural||{},modo=mu.modo||'recado',recado=(mu.recado!==undefined?mu.recado:RECADO_PADRAO).trim();
-  const f1=load('mural_f1',null),f2=load('mural_f2',null),el=$('#mural'),hero=document.querySelector('.hero');
-  const pol=f=>`<div class="pol"><div class="ph" ${f&&modo==='polaroides'?`style="background-image:url('${f}')"`:''}>${f&&modo==='polaroides'?'':'♡'}</div></div>`;
+  const f1=load('mural_f1',null),f2=load('mural_f2',null),f3=load('mural_f3',null),el=$('#mural'),hero=document.querySelector('.hero');
+  const pol=(f,i)=>`<div class="pol p${i}"><div class="ph" ${f&&modo==='polaroides'?`style="background-image:url('${f}')"`:''}>${f&&modo==='polaroides'?'':'♡'}</div></div>`;
   let h='';
-  if(modo==='polaroides'||modo==='coracoes')h+=pol(f1)+pol(f2);
+  if(modo==='polaroides'||modo==='coracoes')h+=pol(f1,1)+pol(f2,2)+pol(f3,3);
   if(modo!=='nenhum'&&recado)h+=`<div class="postit">${escD(recado)}</div>`;
   el.innerHTML=h;el.classList.toggle('solo',modo==='recado');hero.classList.toggle('com-mural',!!h);
   $('#mu-modo').value=modo;$('#mu-recado').value=mu.recado!==undefined?mu.recado:RECADO_PADRAO;
@@ -2369,12 +2455,12 @@ function aplicarFundo(){
 $('#cf-ini').onchange=e=>{config.inicio=e.target.value;save('config',config);aplicarMural()};
 $('#mu-modo').onchange=e=>{config.mural=Object.assign({},config.mural,{modo:e.target.value});save('config',config);aplicarMural()};
 $('#mu-recado').oninput=e=>{config.mural=Object.assign({},config.mural,{recado:e.target.value});save('config',config);aplicarMural()};
-[['mu-f1','mural_f1'],['mu-f2','mural_f2']].forEach(([id,k])=>$('#'+id).onchange=async e=>{
+[['mu-f1','mural_f1'],['mu-f2','mural_f2'],['mu-f3','mural_f3']].forEach(([id,k])=>$('#'+id).onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{save(k,await imagemParaJpeg(f,520,.75));aplicarMural()}catch{alert('Não consegui abrir essa imagem. Tente outra (JPG ou PNG).')}
   e.target.value='';
 });
-$('#mu-rm').onclick=()=>{removeKey('mural_f1');removeKey('mural_f2');aplicarMural()};
+$('#mu-rm').onclick=()=>{removeKey('mural_f1');removeKey('mural_f2');removeKey('mural_f3');aplicarMural()};
 $('#fd-file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{save('foto_fundo',await imagemParaJpeg(f,1400,.6));aplicarFundo()}catch{alert('Não consegui abrir essa imagem. Tente outra (JPG ou PNG).')}
@@ -3838,7 +3924,7 @@ if(sb&&lsGet('_nuvem')==='1'){
   };
 }
 
-renderGastos();renderDieta();showImg();renderAgenda();renderCiclo();renderBeleza();renderNotas();renderDesejos();
+renderGastos();migrarDieta();renderDieta();showImg();renderAgenda();renderCiclo();renderBeleza();renderNotas();renderDesejos();
 aplicarTema();aplicarFoto();aplicarMural();aplicarFundo();atualizarPilula();
 if(config._m){delete config._m;save('config',config)}
 saudacao();renderCapilar();renderMetas();renderSaude();renderRemedios();filmes.r();locais.r();renderInicio();

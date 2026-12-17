@@ -1,5 +1,12 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [6.1.0] — 2026-12-17
+### Plano semanal legível
+- A tabela de caixinhas pequenas foi substituída por **duas visões**: **Dia** (um cartão por refeição, com horário, o prato em lista e **Pode trocar por** em linhas separadas) e **Semana** (resumo em tabela, cada refeição em até quatro linhas). A edição abre numa **janela** com espaço de verdade. O que você escreveu à mão e todos os dados continuam iguais.
+- Quem já tinha a semana preenchida por versões anteriores recebe a regra nova (uma opção por dia, trocas como pratos completos) **sozinho, uma vez**; o que foi escrito à mão nunca é alterado. O botão agora se chama **Atualizar a semana com o plano**.
+### Polaroides maiores e mais bonitos
+- **Três polaroides** na tela inicial (antes eram dois), **bem maiores** (cerca de 180 x 230), com moldura branca, **fita adesiva**, sombra suave e leve inclinação. O recado virou um bilhete creme. Há um campo para a terceira foto em Configurações → Aparência. Em telas baixas o mural diminui sozinho.
+
 ## [6.0.0] — 2026-12-17
 ### Lupinha de cores e tema personalizado
 - Em **Configurações → Aparência → Criar o meu tema**: escolha uma cor e o app sugere **cinco paletas** que combinam (tom sobre tom, duas vizinhas, contraste suave e aquarela). No Chrome e no Edge do computador há também a **lupinha**, que aponta para qualquer cor da tela. A paleta escolhida vira o tema **"Meu tema"** e muda o app inteiro, inclusive a cena de fundo da tela inicial. Os seis temas que já existiam continuam.
