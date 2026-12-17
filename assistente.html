@@ -6,7 +6,7 @@
 <title>Meu Cantinho 🎀</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="2.1.1">
+<meta name="app-version" content="2.2.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -160,6 +160,14 @@
   .swatch.on{font-weight:700}
   .foto-topo{position:absolute;right:36px;top:20px;width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(var(--sh),.28);z-index:1;display:none}
   .foto-prev{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+  /* olhinho para mostrar a senha */
+  .pw-wrap{position:relative;display:block}
+  .row>.pw-wrap{flex:1 1 220px;min-width:0}
+  .pw-wrap input{width:100%;min-width:0;padding-right:48px}
+  .pw-wrap .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:19px;line-height:1;padding:8px;border-radius:10px;opacity:.75}
+  .pw-wrap .eye:hover,.pw-wrap .eye:focus-visible{opacity:1;background:var(--accent2)}
+  #login .pw-wrap{margin:6px 0}
+  #login .pw-wrap input{margin:0}
 
   /* ===== CAIXINHAS REDONDAS (como no modelo) ===== */
   .chk input[type=checkbox],.ck input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--accent);border-radius:50%;background:#fff;display:inline-grid;place-content:center;flex:none;cursor:pointer;margin:0}
@@ -413,13 +421,14 @@
     <div class="diet"><table id="d-tab"></table></div>
   </div>
   <div class="card">
-    <h2>Imagem original (Canva)</h2>
+    <h2>Plano original do nutricionista</h2>
     <div class="row">
-      <input type="file" id="d-file" accept="image/*">
-      <button class="btn ghost" id="d-rm">Remover imagem</button>
+      <input type="file" id="d-file" accept="image/*,application/pdf,.pdf">
+      <button class="btn ghost" id="d-rm">Remover plano</button>
     </div>
-    <div class="hint">Exporte o Canva como imagem (PNG/JPG) e envie aqui para consultar quando precisar.</div>
-    <img id="d-img" class="canva" style="display:none">
+    <div class="msg" id="d-msg"></div>
+    <div class="hint">Envie o plano em <b>PDF</b> ou em <b>imagem</b> (PNG/JPG), do jeito que o nutricionista mandou. Cada página do PDF vira uma imagem, guardada na sua conta, para você consultar quando precisar (até 10 páginas).</div>
+    <div id="d-imgs"></div>
   </div>
 </section>
 
@@ -582,12 +591,12 @@
     <button class="btn ghost" id="bk-exp">Baixar backup</button>
     <label class="btn ghost" style="cursor:pointer">Restaurar backup<input type="file" id="bk-imp" accept=".json" hidden></label>
   </div>
-  <div class="hint">Seus dados ficam guardados neste computador. Use o backup para levar tudo para outro aparelho ou como segurança.</div>
+  <div class="hint">Seus dados ficam neste aparelho e, com a sincronização ligada, também na sua conta. Use o backup como segurança extra ou para guardar uma cópia sua.</div>
 </div>
 
 </section>
 
-<div class="priv">🔒 Seus dados ficam apenas neste navegador, neste computador. Nada é enviado para a internet.</div>
+<div class="priv" id="priv">🔒 Seus dados ficam apenas neste navegador, neste computador. Nada é enviado para a internet.</div>
 </main>
 </div></div>
 
@@ -653,11 +662,27 @@ function traduz(m){
   if(/rate limit|too many/i.test(m))return 'Muitas tentativas. Espere um pouco e tente de novo.';
   return m;
 }
+/* olhinho: botão para mostrar/esconder o que foi digitado num campo de senha */
+function olhinho(inp){
+  if(!inp||inp.parentElement.classList.contains('pw-wrap'))return;
+  const w=document.createElement('span');w.className='pw-wrap';
+  inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+  const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁️';
+  b.title='Mostrar senha';b.setAttribute('aria-label','Mostrar senha');
+  b.onmousedown=e=>e.preventDefault();   /* não tira o cursor do campo */
+  b.onclick=()=>{
+    const ver=inp.type==='password';inp.type=ver?'text':'password';
+    b.textContent=ver?'🙈':'👁️';
+    const t=ver?'Esconder senha':'Mostrar senha';b.title=t;b.setAttribute('aria-label',t);
+  };
+  w.appendChild(b);
+}
 function telaLogin(){
   return new Promise(resolve=>{
     const d=document.createElement('div');d.id='login';
     d.innerHTML=`<div class="lg"><svg viewBox="0 0 120 70" width="110" height="64"><use href="#bow" width="120" height="70"/></svg><h2>Meu Cantinho</h2><p class="hint" id="lg-sub">Entre para acessar o seu cantinho.</p><input id="lg-email" type="email" placeholder="seu e-mail" autocomplete="email"><input id="lg-senha" type="password" placeholder="senha (mínimo 6 caracteres)" autocomplete="current-password"><input id="lg-cod" placeholder="código de convite" autocomplete="off" autocapitalize="characters" style="display:none"><div class="msg" id="lg-msg"></div><div class="row" style="justify-content:center"><button class="btn" id="lg-go">Entrar</button></div><button class="lnk" id="lg-troca" style="float:none;margin-top:12px">Tenho um código de convite · Criar conta</button><p class="hint" style="margin-top:8px">Acesso somente com convite.</p></div>`;
     document.body.appendChild(d);
+    olhinho(d.querySelector('#lg-senha'));
     let criar=false;
     const $d=s=>d.querySelector(s),msg=t=>{$d('#lg-msg').textContent=t};
     const modo=c=>{
@@ -888,18 +913,73 @@ function renderHojeDieta(){
   $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}:</b> ${x.c.t.replace(/</g,'&lt;')}${x.c.s?`<small>↔ Pode trocar por: ${x.c.s.replace(/</g,'&lt;')}</small>`:''}</div>`).join('')
    ||'<div class="hint">Preencha o plano abaixo e o cardápio de hoje aparece aqui.</div>';
 }
-/* imagem do canva (reduzida para caber no navegador) */
-function showImg(){const s=load('dieta_img',null),i=$('#d-img');if(s){i.src=s;i.style.display='block'}else i.style.display='none'}
-$('#d-file').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const img=new Image();img.onload=()=>{
-    const sc=Math.min(1,1000/img.width),c=document.createElement('canvas');
-    c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    try{save('dieta_img',c.toDataURL('image/jpeg',.7))}catch{alert('Imagem muito grande para guardar. Tente uma menor.')}
-    showImg();
-  };img.src=URL.createObjectURL(f);
+/* plano do nutricionista: imagem ou PDF (cada página vira uma imagem reduzida) */
+const PDFJS={
+  url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  sri:'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
+  worker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+  workerSri:'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2'
 };
-$('#d-rm').onclick=()=>{removeKey('dieta_img');showImg()};
+const MAX_PAG=10,LARG_PAG=1000;
+const paginasSalvas=()=>{const s=load('dieta_img',null);return !s?[]:Array.isArray(s)?s:[s]};   /* aceita o formato antigo (1 imagem) */
+function showImg(){
+  $('#d-imgs').innerHTML=paginasSalvas().map((s,i)=>`<img class="canva" src="${s}" alt="Plano alimentar, página ${i+1}">`).join('');
+}
+const msgPlano=(t,erro)=>{const m=$('#d-msg');m.style.color=erro?'var(--warn)':'var(--accent)';m.textContent=t};
+async function carregarPdfJs(){
+  if(window.pdfjsLib)return window.pdfjsLib;
+  await new Promise((ok,no)=>{
+    const s=document.createElement('script');s.src=PDFJS.url;s.integrity=PDFJS.sri;s.crossOrigin='anonymous';
+    s.onload=ok;s.onerror=()=>no(new Error('sem internet'));document.head.appendChild(s);
+  });
+  const r=await fetch(PDFJS.worker,{integrity:PDFJS.workerSri});
+  if(!r.ok)throw new Error('sem internet');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));
+  return window.pdfjsLib;
+}
+async function pdfParaImagens(file){
+  const lib=await carregarPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;   /* isEvalSupported:false = proteção contra PDF malicioso */
+  const n=Math.min(doc.numPages,MAX_PAG),paginas=[];
+  for(let i=1;i<=n;i++){
+    msgPlano('Lendo a página '+i+' de '+n+'…');
+    const pg=await doc.getPage(i),sc=LARG_PAG/pg.getViewport({scale:1}).width,v=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:ctx,viewport:v}).promise;
+    paginas.push(c.toDataURL('image/jpeg',.7));
+  }
+  return {paginas,total:doc.numPages};
+}
+function imagemParaJpeg(file){
+  return new Promise((ok,no)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const sc=Math.min(1,LARG_PAG/img.width),c=document.createElement('canvas');
+      c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.7));
+    };
+    img.onerror=()=>no(new Error('imagem'));img.src=URL.createObjectURL(file);
+  });
+}
+$('#d-file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const ehPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  msgPlano(ehPdf?'Lendo o PDF…':'Processando a imagem…');
+  try{
+    let paginas,total=1;
+    if(ehPdf){const r=await pdfParaImagens(f);paginas=r.paginas;total=r.total}
+    else paginas=[await imagemParaJpeg(f)];
+    save('dieta_img',paginas.length===1?paginas[0]:paginas);
+    showImg();
+    msgPlano('✔ Plano guardado ('+paginas.length+(paginas.length===1?' página':' páginas')+')'+(total>paginas.length?'. O PDF tem '+total+' páginas e guardei as '+paginas.length+' primeiras.':'.'));
+  }catch(err){
+    msgPlano(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou envie como imagem (PNG/JPG).':'Não consegui ler esse arquivo. Tente outro PDF ou envie como imagem (PNG/JPG).',true);
+  }
+  e.target.value='';
+};
+$('#d-rm').onclick=()=>{removeKey('dieta_img');showImg();msgPlano('')};
 
 /* ================= AGENDA ================= */
 let agenda=load('agenda',[]);
@@ -1369,8 +1449,10 @@ $('#cv-gerar').onclick=async()=>{
   carregarConvites();
 };
 
+olhinho($('#pw-nova'));
 /* sincronização: cartão em Configurações */
 if(sb&&lsGet('_nuvem')==='1'){
+  $('#priv').textContent='🔒 Seus dados ficam guardados na sua conta, protegidos pelo seu login, com uma cópia neste aparelho. Ninguém mais enxerga o que você anota dentro do app.';
   $('#nuvem-card').style.display='';
   $('#nuvem-info').textContent='Conectada como '+emailNuvem+'.';
   $('#nuvem-sync').onclick=async()=>{setStatus('☁️ Sincronizando…','var(--muted)');try{await nuvemFlush();if(await nuvemPull())location.reload()}catch(e){setStatus('⚠️ Sem conexão agora','var(--warn)')}};

@@ -1,5 +1,20 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [2.2.0] — 2026-12-17
+### Adicionado: plano do nutricionista em PDF
+- A tela **Dieta** agora aceita **PDF** além de imagem (PNG/JPG). Cada página do PDF é convertida numa imagem reduzida (até **10 páginas**) e guardada na conta, para consultar no celular sem precisar de leitor de PDF.
+- Avisa o andamento ("Lendo a página 2 de 3…") e o resultado. Se o PDF tiver mais de 10 páginas, guarda as 10 primeiras e informa.
+- Arquivo inválido ou sem internet (o PDF precisa baixar o leitor) mostra uma mensagem clara e **não apaga** o plano que já estava salvo.
+- Segurança: o leitor de PDF (pdf.js 3.11.174) é carregado com **verificação de integridade (SRI)**, e usa `isEvalSupported:false`, a proteção oficial contra PDFs maliciosos nessa série.
+- Planos já salvos (uma imagem) continuam aparecendo normalmente.
+
+## [2.1.2] — 2026-12-17
+### Adicionado
+- **Olhinho 👁️ para mostrar a senha** na tela de login e no campo de trocar senha. Toque para ver o que digitou e toque de novo (🙈) para esconder.
+
+### Corrigido
+- O rodapé e a dica de Backup diziam que os dados "ficam só neste computador" e que "nada é enviado para a internet". Com a sincronização ligada isso não é verdade. Agora o rodapé explica que os dados ficam na conta, protegidos pelo login, e que ninguém mais os enxerga dentro do app.
+
 ## [2.1.1] — 2026-12-17
 ### Corrigido: espaço vazio na tela
 - O conteúdo tinha largura máxima de 1100 px, o que deixava uma faixa rosa vazia à direita em telas largas (570 px numa tela de 1920 px). Agora ele **ocupa toda a largura** disponível.
