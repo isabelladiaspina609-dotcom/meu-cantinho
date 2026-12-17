@@ -1,5 +1,11 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.4.1] — 2026-12-17
+### Mural minimalista de verdade e saudação mais afastada das flores
+- Os quadrinhos do mural (molduras e recado) agora são **quadrados de vidro finos**, alinhados e sem inclinação, sem alfinete, sem sombra e com o coração bem discreto. O recado ficou menor, no mesmo estilo.
+- A **saudação "Olá, Bella! ♡" foi puxada para a esquerda** e o tamanho se ajusta à largura da tela, para o nome e o coração não encostarem mais nas flores, mesmo em telas menores.
+- Divisor de coração sob a frase ficou mais visível.
+
 ## [4.4.0] — 2026-12-17
 ### O fundo acompanha a cor do tema
 - A cena do fundo (flores, livros, vela, café e a gatinha) **muda de cor junto com o tema** (Rosé, Menininha, Lilás, Pêssego, Menta e Céu), mantendo o desenho. Só o fundo padrão muda de cor; uma foto de fundo própria nunca é alterada. No celular também.

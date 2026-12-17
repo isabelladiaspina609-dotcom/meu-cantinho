@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.4.0">
+<meta name="app-version" content="4.4.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -459,7 +459,7 @@
     html[data-inicio=limpa] body[data-tela=inicio] .hero h1::after{content:none}
     html[data-inicio=limpa] body[data-tela=inicio] .hero .date{display:none}
     html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{font-size:clamp(19px,1.8vw,27px);max-width:520px;line-height:1.35}
-    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag::after{content:'';display:block;width:300px;height:34px;margin-top:14px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='34' viewBox='0 0 300 34'><path d='M0 22Q60 14 128 20' stroke='%23b9a5ae' fill='none'/><path d='M172 20Q240 14 300 22' stroke='%23b9a5ae' fill='none'/><path d='M150 29C128 14 136 4 150 13C164 4 172 14 150 29Z' stroke='%23b9a5ae' fill='none' stroke-width='1.6'/></svg>") no-repeat left center}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag::after{content:'';display:block;width:300px;height:34px;margin-top:14px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='34' viewBox='0 0 300 34'><path d='M0 22Q60 14 128 20' stroke='%23b98a9c' fill='none'/><path d='M172 20Q240 14 300 22' stroke='%23b98a9c' fill='none'/><path d='M150 29C128 14 136 4 150 13C164 4 172 14 150 29Z' stroke='%23b98a9c' fill='none' stroke-width='1.6'/></svg>") no-repeat left center}
     html[data-inicio=limpa] body[data-tela=inicio] #inicio{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 470px)}
     .mural{top:92px!important;right:44px!important}
     .pol{width:120px;padding:7px 7px 28px}
@@ -555,6 +555,23 @@
     .mural.solo{top:130px!important}
     .mural.solo .postit{left:110px;top:0;transform:none}
     html[data-inicio=limpa] body[data-tela=inicio] .priv{position:fixed;left:290px;bottom:10px;max-width:520px;margin:0;padding:0;text-align:left;font-size:11px;line-height:1.35;color:var(--ink);opacity:.75;z-index:3;text-shadow:0 0 6px rgba(255,255,255,.7)}
+  }
+
+  /* ===== mural realmente minimalista + saudação longe das flores ===== */
+  @media(min-width:1001px){
+    html[data-inicio=limpa] body[data-tela=inicio] .hero{--gw:min(500px,calc(54vw - 358px));padding-left:56px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .sub{left:56px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero h1{width:var(--gw);font-size:clamp(40px,calc(var(--gw) / 6.2),92px);white-space:normal;line-height:1.05}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{width:calc(var(--gw) - 40px);margin:8px 20px 0;font-size:clamp(17px,calc(var(--gw) / 17.5),29px)}
+    .mural{top:132px!important;right:44px!important;width:210px!important;height:auto!important;min-height:0}
+    .mural .pol{position:absolute!important;top:0!important;width:100px!important;height:118px!important;transform:none!important;padding:5px 5px 0!important;background:rgba(255,255,255,.28)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:blur(8px)}
+    .mural .pol:nth-child(1){left:0!important}
+    .mural .pol:nth-child(2){left:110px!important}
+    .mural .pol::before{display:none!important}
+    .mural .pol .ph{height:100%!important;border-radius:8px;background-color:rgba(255,255,255,.3)!important;font-size:16px!important;opacity:.65}
+    .mural .postit{position:absolute!important;left:0!important;top:132px!important;width:210px!important;height:auto!important;min-height:0!important;padding:12px 16px!important;transform:none!important;background:rgba(255,255,255,.28)!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:12px!important;box-shadow:none!important;font-size:19px!important;line-height:1.4!important}
+    .mural.solo .postit{top:0!important}
+    .mural.solo{height:90px!important}
   }
 </style>
 </head>
