@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.5.0">
+<meta name="app-version" content="4.6.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -638,6 +638,34 @@
   .crev.ref{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:1px 6px}
   .crev.ref b{display:inline;font-size:11.5px}
   .crev.ref small{display:inline;font-size:11px}
+
+  /* ===== frase do dia menor e que troca sozinha ===== */
+  #fd-txt{transition:opacity .4s ease}
+  #fd-txt.troca{opacity:0}
+  @media(min-width:1001px){
+    html[data-inicio=limpa] body[data-tela=inicio] .frase-dia{width:min(520px,calc(100vw - 330px));height:92px;padding:0 24px 0 16px!important;border-radius:34px!important;gap:14px;bottom:30px}
+    .frase-dia .fd-ph{width:60px;height:60px}
+    .frase-dia .fd-c b{font-size:14px}
+    .frase-dia .fd-c p{font-size:clamp(15px,1.2vw,18px);margin-top:3px;line-height:1.35}
+    .fd-bow{width:68px;height:40px;right:16px;top:-12px}
+  }
+  @media(max-width:1000px){
+    .fd-ph{width:52px;height:52px}
+    .frase-dia{padding:12px 18px 12px 14px!important;border-radius:28px!important;gap:12px}
+    .frase-dia .fd-c p{font-size:15px;line-height:1.35}
+    .fd-bow{width:58px;height:34px;right:14px;top:-10px}
+  }
+
+  /* ===== polaroides um pouco maiores ===== */
+  @media(min-width:1001px){
+    .mural{width:320px!important}
+    .mural .pol:nth-child(1){left:0!important;width:142px!important;height:190px!important}
+    .mural .pol:nth-child(2){left:152px!important;top:10px!important;width:155px!important;height:236px!important}
+    .mural .pol:nth-child(1) .ph{height:124px!important}
+    .mural .pol:nth-child(2) .ph{height:172px!important}
+    .mural .postit{left:188px!important;top:264px!important}
+    .mural.solo .postit{left:188px!important;top:0!important}
+  }
 </style>
 </head>
 <body data-tela="inicio">
@@ -1361,12 +1389,14 @@ let dieta=load('dieta',{});
 let dietaSug=load('dieta_sug',null);
 if(!dietaSug||!Array.isArray(dietaSug.m))dietaSug={m:[[],[],[],[],[],[]]};
 dietaSug.m=REF.map((_,i)=>Array.isArray(dietaSug.m[i])?dietaSug.m[i]:[]);
+dietaSug.b=REF.map((_,i)=>Array.isArray(dietaSug.b)&&typeof dietaSug.b[i]==='string'?dietaSug.b[i]:'');   /* base do plano original: o que se repete todo dia */
 dietaSug.h=REF.map((_,i)=>Array.isArray(dietaSug.h)&&typeof dietaSug.h[i]==='string'?dietaSug.h[i]:'');   /* horário de cada refeição, ex.: 07:30 */
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const escD=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 /* sugestão do dia: roda pela lista do nutri, sem repetir em dias seguidos; troca = outro item da mesma lista */
 function sugerir(dia,i){
-  const p=dietaSug.m[i];if(!p.length)return null;
+  const p=dietaSug.m[i];if(!p.length){const b=dietaSug.b[i];return b?{t:b,s:''}:null}   /* sem lista de sugestões: repete o plano todo dia */
+  
   const sem=Math.floor(Date.now()/604800000),n=p.length,k=(ORDEM.indexOf(dia)+sem*3+i)%n;
   return {t:p[k],s:n>1?p[(k+1)%n]:''};
 }
@@ -1394,9 +1424,9 @@ function renderHojeDieta(){
 }
 /* ---- sugestões do nutricionista: colar texto -> organizar por refeição e dia ---- */
 const DIA_NOMES={domingo:0,dom:0,segunda:1,seg:1,terca:2,ter:2,quarta:3,qua:3,quinta:4,qui:4,sexta:5,sex:5,sabado:6,sab:6};
-const REF_PADROES=[[/^refeicao\s*1\b/,0],[/^refeicao\s*2\b/,1],[/^refeicao\s*3\b/,2],[/^refeicao\s*4\b/,3],[/^refeicao\s*5\b/,4],[/^refeicao\s*6\b/,5],[/^(pre.?treino|pos.?treino)\b/,3],[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
+const REF_PADROES=[[/^(merenda)\b/,3],[/^refeicao\s*1\b/,0],[/^refeicao\s*2\b/,1],[/^refeicao\s*3\b/,2],[/^refeicao\s*4\b/,3],[/^refeicao\s*5\b/,4],[/^refeicao\s*6\b/,5],[/^(pre.?treino|pos.?treino)\b/,3],[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
 const fmtHora=(hh,mm)=>{hh=+hh;mm=mm?+mm:0;return hh>23||mm>59?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
-const horaNoTexto=s=>{const m=String(s).match(/(?:^|[^\d])(\d{1,2})\s*(?:h|:|hs)\s*(\d{2})?(?!\d)/i);return m?fmtHora(m[1],m[2]):''};
+const horaNoTexto=s=>{const m=String(s).match(/(?:^|[^\d])(\d{1,2})\s*(?:h|hs)\s*(\d{2})?(?!\d)/i)||String(s).match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/);return m?fmtHora(m[1],m[2]):''};
 function parseCardapio(texto){
   const pool=REF.map(()=>[]),dias={},horas=REF.map(()=>'');let dia=null,ref=null,lidas=0;
   const add=(txt,alt)=>{
@@ -1419,12 +1449,16 @@ function parseCardapio(texto){
     if(mp){
       ref=mp[1];
       const th=horaLinha||horaNoTexto(limpa);if(th)horas[ref]=th;
-      const m=limpa.match(/^[^:\-–—]*[:\-–—]\s*(.+)$/);   /* "Almoço: arroz e feijão" */
-      if(m&&nz(m[1]).length>1&&!/^\d{1,2}\s*(h|hs|horas|:)?\s*\d{0,2}\s*(h|hs|min)?$/.test(nz(m[1]).trim()))add(m[1].trim());
+      const mm=n.match(mp[0]),resto=limpa.slice(mm?mm[0].length:0).replace(/^[\s:\-–—()]+/,'');
+      const semHora=resto.replace(/(?:às\s*)?(?:\b\d{1,2}\s*(?:h|hs)(?:\s*\d{2})?\b|\b\d{1,2}:\d{2}\b)/gi,' ').replace(/[()]/g,' ').replace(/\s+/g,' ').trim().replace(/^[\s:\-–—]+/,'');
+      const sh=semHora.replace(/^op[cç][aãoõ]+e?s?\s*\d*\s*[:.)\-–—]*\s*/i,'').trim();   /* tira "Opção 1:" mas guarda o prato que vem depois */
+      if(nz(sh).length>1)add(sh);
       return;
     }
     if(ref==null)return;                      /* texto solto, sem refeição: ignora */
-    add(/^ou\s/i.test(limpa)?limpa.replace(/^ou\s+/i,''):limpa,/^ou\s/i.test(limpa));
+    const item=limpa.replace(/^op[cç][aãoõ]+e?s?\s*\d*\s*[:.)\-–—]*\s*/i,'').trim();   /* tira "Opção 1:" */
+    if(!item||!/[a-zà-ú]{2}/i.test(item))return;
+    add(/^ou\s/i.test(item)?item.replace(/^ou\s+/i,''):item,/^ou\s/i.test(item));
   });
   return {pool,dias,lidas,horas};
 }
@@ -1440,20 +1474,21 @@ const msgSug=(t,erro)=>{const m=$('#ds-msg');m.style.color=erro?'var(--warn)':'v
 /* lê um texto do nutricionista, guarda a lista e já preenche a semana:
    dia explícito no texto -> vai para aquele dia; várias opções por refeição -> giram pelos dias;
    uma só opção por refeição -> repete igual todos os dias */
-function aplicarTextoNutri(texto){
+function aplicarTextoNutri(texto,modo){
   const r=parseCardapio(texto);
   if(!r.lidas)return null;
   let novas=0,celulas=0,mantidas=0;
-  r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
+  if(modo==='plano')r.pool.forEach((l,i)=>{if(l.length){dietaSug.b[i]=l.join(' ou ');novas++}});   /* plano original: vira o padrão de todos os dias */
+  else r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
   Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
   let nHoras=0;(r.horas||[]).forEach((x,i)=>{if(x){dietaSug.h[i]=x;nHoras++}});
   save('dieta_sug',dietaSug);save('dieta',dieta);
   const preench=preencherDias(ORDEM);
   const refeicoes=r.pool.filter(l=>l.length).length+new Set(Object.keys(r.dias).map(k=>k.split('_')[1])).size;
-  return {lidas:r.lidas,horas:nHoras,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
+  return {modo,lidas:r.lidas,horas:nHoras,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
 }
 function resumoNutri(x,origem){
-  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+(x.horas?'. Anotei o horário de '+x.horas+(x.horas===1?' refeição':' refeições'):'')+'. Confira na tabela acima e ajuste se quiser.';
+  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.modo==='plano'?'Coloquei o plano igual em todos os dias da semana (quando você enviar a lista de sugestões, passo a variar um prato por dia). ':x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com uma sugestão por dia, só com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+(x.horas?'. Anotei o horário de '+x.horas+(x.horas===1?' refeição':' refeições'):'')+'. Confira na tabela acima e ajuste se quiser.';
 }
 async function pdfTexto(file){
   const lib=await carregarPdfJs();
@@ -1562,7 +1597,14 @@ $('#d-file').onchange=async e=>{
     else paginas=[await imagemParaJpeg(f)];
     save('dieta_img',paginas.length===1?paginas[0]:paginas);
     showImg();
-    if(ehPdf){try{const tx=await pdfTexto(f);const xx=tx.replace(/\s/g,'').length>=30?aplicarTextoNutri(tx):null;if(xx){$('#ds-cola').value=tx.trim();msgSug(resumoNutri(xx,'PDF do plano lido'))}}catch(e){}}
+    let leitura='';
+    if(ehPdf){try{const tx=await pdfTexto(f);const tem=tx.replace(/\s/g,'').length>=30;
+      if(tem){$('#ds-cola').value=tx.trim();const xx=aplicarTextoNutri(tx,'plano');
+        leitura=xx?resumoNutri(xx,'PDF do plano lido'):'Li o PDF, mas não reconheci os nomes das refeições (Café da manhã, Almoço, Jantar…). O texto que li está na caixa de Sugestões do nutricionista, logo acima: ajuste e toque em Organizar, ou me mande esse texto.';
+      }else leitura='Esse PDF parece ser só uma imagem, sem texto, e eu ainda não consigo ler imagens. Digite o plano na tabela ou cole o texto na caixa de Sugestões do nutricionista.'}
+      catch(e){leitura='Guardei o plano, mas não consegui ler o texto dele.'}}
+    else leitura='Guardei a imagem, mas eu ainda não consigo ler texto de imagens. Digite o plano na tabela ou cole o texto na caixa de Sugestões do nutricionista.';
+    if(leitura){msgSug(leitura,!/lido/.test(leitura))}
     msgPlano('✔ Plano guardado ('+paginas.length+(paginas.length===1?' página':' páginas')+')'+(total>paginas.length?'. O PDF tem '+total+' páginas e guardei as '+paginas.length+' primeiras.':'.'));
   }catch(err){
     msgPlano(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou envie como imagem (PNG/JPG).':'Não consegui ler esse arquivo. Tente outro PDF ou envie como imagem (PNG/JPG).',true);
@@ -1817,6 +1859,12 @@ function aplicarFoto(){
 /* ---- mural do Início (polaroides + post-it), foto de fundo, relógio, sino e frase do dia ---- */
 const RECADO_PADRAO='Sonhe\nPlaneje\nConquiste ♡';
 const FRASES_DIA=['Você já conquistou tanto, e ainda vai conquistar muito mais.','Um passo de cada vez já é caminhar.','Descansar também faz parte do plano.','Cuidar de você não é luxo, é base.','Hoje basta fazer o seu melhor possível.','Você não precisa ter tudo resolvido para seguir em frente.','Pequenos hábitos constroem grandes mudanças.','Seja gentil com você, como seria com uma amiga.','Respire fundo: um dia de cada vez.','O que você planta com carinho floresce.','Você é capaz de mais do que imagina.','Celebre o que já deu certo.','Organizar o dia é um jeito de se cuidar.','Beba água, alongue o corpo, sorria um pouco.','Seus sonhos merecem um lugar na agenda.','Progresso não precisa ser perfeito.','Escolha hoje algo que te faça bem.','Nem toda pressa leva a algum lugar bom.','Você merece a calma que oferece aos outros.','Comece pequeno, mas comece.','Seu ritmo é o ritmo certo.','Dias leves também são conquistas.','Confie no seu caminho.','Faça algo bonito para você hoje.','O cuidado de hoje é a leveza de amanhã.','Está tudo bem recomeçar quantas vezes precisar.','Valorize a mulher que você está se tornando.','Um café quentinho e um respiro valem ouro.','Sua história está sendo escrita, e é linda.','Que o seu dia seja leve, produtivo e cheio de coisas boas.'];
+let frIdx=Math.floor(Math.random()*FRASES_DIA.length);   /* cada vez que abre, começa por uma frase diferente */
+setInterval(()=>{   /* a frase muda sozinha a cada 2 minutos, só enquanto a tela inicial está aberta */
+  if(document.hidden||document.body.dataset.tela!=='inicio')return;
+  const el=$('#fd-txt');if(!el)return;el.classList.add('troca');
+  setTimeout(()=>{frIdx=(frIdx+1)%FRASES_DIA.length;el.textContent=FRASES_DIA[frIdx];el.classList.remove('troca')},400);
+},120000);
 function aplicarMural(){
   const mu=config.mural||{},modo=mu.modo||'recado',recado=(mu.recado!==undefined?mu.recado:RECADO_PADRAO).trim();
   const f1=load('mural_f1',null),f2=load('mural_f2',null),el=$('#mural'),hero=document.querySelector('.hero');
@@ -1831,7 +1879,7 @@ function aplicarMural(){
   $('#cf-ini').value=config.inicio==='completa'?'completa':'limpa';
   const fto=load('foto_topo',null),ph=$('#fd-ph');
   ph.style.backgroundImage=fto?`url("${fto}")`:'';ph.textContent=fto?'':'♡';
-  $('#fd-txt').textContent=FRASES_DIA[Math.floor(Date.now()/86400000)%FRASES_DIA.length];
+  $('#fd-txt').textContent=FRASES_DIA[frIdx];
 }
 function aplicarFundo(){
   const f=load('foto_fundo',null)||(window.__fundoPadrao||null);

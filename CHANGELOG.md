@@ -1,5 +1,20 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.6.0] — 2026-12-17
+### Dieta: plano original repete todo dia; sugestões variam um prato por dia
+- **Plano original do nutricionista (PDF)**: o app lê o texto, preenche a tabela e **repete o mesmo plano em todos os dias da semana**. Se uma refeição tem mais de uma opção, mostra "opção 1 ou opção 2".
+- **Lista de sugestões**: quando ela é enviada, o app passa a deixar **uma sugestão por dia**, girando pela lista. Refeições sem sugestão continuam com o plano original.
+- O que a pessoa já escreveu à mão nunca é sobrescrito.
+- **Avisos claros** ao enviar o plano: diz se leu, quantos itens e horários achou, ou o motivo de não ter preenchido (PDF só de imagem, imagem, nomes de refeição não reconhecidos). O texto lido aparece na caixa de Sugestões para conferência.
+- **Leitor de PDF melhorado**: reconhece nomes em maiúsculas, "Merenda", "Opção 1/2" (guarda o prato), prato na mesma linha do nome da refeição, e não confunde "Opção 1:" com horário.
+### Mural
+- **Polaroides um pouco maiores** (142 x 190 e 155 x 236), sem encostar no recado nem na Frase do dia.
+
+## [4.5.1] — 2026-12-17
+### Frase do dia menor e que troca sozinha
+- O cartão da **Frase do dia** ficou bem menor (de 727 x 143 para 520 x 92 no computador; também menor no celular).
+- A **frase muda sozinha a cada 2 minutos**, com uma troca suave, enquanto a tela inicial está aberta. Cada vez que o app abre, começa por uma frase diferente.
+
 ## [4.5.0] — 2026-12-17
 ### Novo cronograma semanal (substitui a Agenda semanal)
 - **Cronograma que se repete toda semana**, como os que os psicólogos pedem: grade de horários com cada compromisso do tamanho da sua duração, em **3 visões**: **Semana** (grade), **Dia** (um dia por vez, padrão no celular) e **Lista**.
