@@ -6,7 +6,7 @@
 <title>Meu Cantinho 🎀</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="2.0.1">
+<meta name="app-version" content="2.1.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -85,16 +85,16 @@
 
   /* ===== DESIGN v2: menu lateral + painel ===== */
   :root{--bg:#fbe8ec;--card:rgba(255,255,255,.55);--ink:#6a2c43;--muted:#b0788c;--accent:#d9738f;--accent2:#fbd5de;--line:#f3c2cf;--warn:#c2456b;--serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
-  body{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(135deg,#fdf0f2,#f9d9e1 60%,#f7cfda);background-attachment:fixed}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(135deg,var(--pg1),var(--pg2) 60%,var(--pg3));background-attachment:fixed}
   h1,h2,h3{font-family:var(--serif)}
   .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-  .side{background:linear-gradient(180deg,#f6c4cf,#f9dae1);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;box-shadow:2px 0 18px rgba(217,115,143,.15)}
+  .side{background:linear-gradient(180deg,var(--sb1),var(--sb2));padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;box-shadow:2px 0 18px rgba(var(--sh),.15)}
   .logo{text-align:center;font-family:var(--serif);font-size:25px;color:var(--ink);line-height:1.05;margin-bottom:18px}
   .logo svg{width:110px;height:64px;display:block;margin:0 auto 6px}
   .side button.nv{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:12px 14px;border-radius:16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;font-size:15px}
   .side button.nv i{font-style:normal;width:22px;text-align:center;font-size:18px;color:var(--accent)}
-  .side button.nv.on{background:rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(217,115,143,.2);font-weight:600}
-  .side hr{border:0;border-top:1px solid rgba(106,44,67,.15);margin:10px 8px}
+  .side button.nv.on{background:rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(var(--sh),.2);font-weight:600}
+  .side hr{border:0;border-top:1px solid rgba(var(--inkrgb),.15);margin:10px 8px}
   .side .motto{margin-top:auto;text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);padding-top:14px}
   .content{min-width:0}
   .hero{position:relative;padding:28px 36px 10px;overflow:hidden;min-height:150px;text-align:left}
@@ -106,7 +106,7 @@
   #subnav{display:flex;gap:8px;padding:6px 36px 6px;flex-wrap:wrap}
   #subnav button{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
   #subnav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .card{background:var(--card)!important;backdrop-filter:blur(4px);border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 6px 20px rgba(217,115,143,.12)!important}
+  .card{background:var(--card)!important;backdrop-filter:blur(4px);border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 6px 20px rgba(var(--sh),.12)!important}
   .card h2{font-family:var(--serif);font-size:19px;font-weight:600}
   .btn.ghost{color:var(--ink)}
   .big-n{color:var(--accent);font-family:var(--serif)}
@@ -114,14 +114,14 @@
   .hello b{font-family:var(--serif);font-size:18px}
   .hello i{display:block;font-family:var(--serif);font-size:19px;margin:2px 0}
   .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
-  .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(217,115,143,.10)}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(var(--sh),.10)}
   .tile i{display:block;font-style:normal;font-size:26px;color:var(--accent)}
   .tile b{font-family:var(--serif);font-size:16px;display:block;margin-top:4px}
   .tile small{color:var(--muted)}
   .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .dash .card{margin:0}
   .ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}
-  .ring div{width:102px;height:102px;border-radius:50%;background:#fde9ee;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2;padding:6px}
+  .ring div{width:102px;height:102px;border-radius:50%;background:var(--tint);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2;padding:6px}
   .ring strong{font-family:var(--serif);font-size:30px;font-weight:500;display:block}
   .dtl{display:flex;justify-content:space-between;margin:14px 0 4px}
   .dtl .st{text-align:center;font-size:12px;width:33%}
@@ -132,7 +132,7 @@
   .cal .t{background:var(--accent);color:#fff;border-radius:50%;display:inline-block;width:28px;height:28px;line-height:28px}
   .mini{display:flex;align-items:flex-end;gap:5px;height:80px}
   .mini i{flex:1;background:var(--accent);border-radius:4px 4px 0 0;opacity:.8;min-height:3px}
-  .quote{background:linear-gradient(135deg,#f6b9c8,#fbd5de)!important;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:var(--ink);padding:20px}
+  .quote{background:linear-gradient(135deg,var(--q1),#fbd5de)!important;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:var(--ink);padding:20px}
   .lnk{font-size:13px;color:var(--accent);cursor:pointer;background:none;border:0;font:inherit;float:right}
   @media(max-width:1000px){.dash{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:850px){.app{grid-template-columns:1fr}.hero{padding:20px 18px 6px}.hero h1{font-size:34px}main,#subnav{padding-left:16px;padding-right:16px}}
@@ -147,6 +147,16 @@
   .grid-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:900px){.grid-eq{grid-template-columns:1fr}}
 
+  /* ===== TEMAS: valores do tema padrão (Rosa). O app troca estes valores ao escolher outro tema ===== */
+  :root{--pg1:#fdf0f2;--pg2:#f9d9e1;--pg3:#f7cfda;--sb1:#f6c4cf;--sb2:#f9dae1;--m1:#fff7f9;--m2:#fdecf0;--m3:#fbe4ea;--tint:#fde9ee;--q1:#f6b9c8;--sh:217,115,143;--inkrgb:106,44,67;--paper:255,246,248;--hello:250,205,217;--bow1:#f4aabd;--bow2:#e98aa4;--bow3:#e9a3b6}
+  .swatches{display:flex;gap:14px;flex-wrap:wrap}
+  .swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;font-size:12px;color:var(--ink);padding:2px}
+  .swatch i{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);display:block}
+  .swatch.on i{box-shadow:0 0 0 3px var(--accent)}
+  .swatch.on{font-weight:700}
+  .foto-topo{position:absolute;right:36px;top:20px;width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(var(--sh),.28);z-index:1;display:none}
+  .foto-prev{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+
   /* ===== CAIXINHAS REDONDAS (como no modelo) ===== */
   .chk input[type=checkbox],.ck input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--accent);border-radius:50%;background:#fff;display:inline-grid;place-content:center;flex:none;cursor:pointer;margin:0}
   .chk input[type=checkbox]::after,.ck input[type=checkbox]::after{content:'✓';font-size:13px;line-height:1;color:#fff;transform:scale(0);transition:transform .12s}
@@ -154,8 +164,8 @@
   .chk input[type=checkbox]:checked::after,.ck input[type=checkbox]:checked::after{transform:scale(1)}
 
   /* ===== LOGIN DA SINCRONIZAÇÃO ===== */
-  #login{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#fdf0f2,#f9d9e1);display:grid;place-items:center;padding:20px}
-  #login .lg{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(217,115,143,.25)}
+  #login{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,var(--pg1),var(--pg2));display:grid;place-items:center;padding:20px}
+  #login .lg{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(var(--sh),.25)}
   #login input{width:100%;margin:6px 0}
   #login h2{font-family:var(--serif);margin:6px 0;color:var(--ink)}
 
@@ -164,12 +174,12 @@
   @media(max-width:850px){
     .app{display:block}
     body{padding-bottom:calc(24px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-    .appbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(255,246,248,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .appbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(var(--paper),.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
     .appbar button{border:0;background:var(--accent2);color:var(--ink);width:44px;height:44px;border-radius:14px;font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0}
     .appbar b{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600;flex:1}
     .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:80%;max-width:310px;z-index:40;transform:translateX(-105%);transition:transform .25s ease;box-shadow:none;padding-top:max(22px,env(safe-area-inset-top))}
-    .side.open{transform:none;box-shadow:6px 0 30px rgba(106,44,67,.28)}
-    #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(106,44,67,.38);opacity:0;pointer-events:none;transition:opacity .25s}
+    .side.open{transform:none;box-shadow:6px 0 30px rgba(var(--inkrgb),.28)}
+    #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(var(--inkrgb),.38);opacity:0;pointer-events:none;transition:opacity .25s}
     #scrim.on{opacity:1;pointer-events:auto}
     .side button.nv{min-height:48px}
     /* tela inicial enxuta no celular */
@@ -180,7 +190,7 @@
     .hero .tag{font-size:15px}
     .hero .date{font-size:13px}
     .hero .sub{font-size:12px}
-    #subnav{position:sticky;top:0;z-index:10;overflow-x:auto;flex-wrap:nowrap;padding:8px 14px;background:rgba(253,240,242,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    #subnav{position:sticky;top:0;z-index:10;overflow-x:auto;flex-wrap:nowrap;padding:8px 14px;background:rgba(var(--paper),.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-overflow-scrolling:touch;scrollbar-width:none}
     #subnav::-webkit-scrollbar{display:none}
     #subnav button{white-space:nowrap;flex:none;min-height:42px}
     main{padding:10px 14px 24px}
@@ -207,15 +217,16 @@
     input[type=file]{max-width:100%;min-width:0;width:100%;font-size:14px!important}
     html,body{overflow-x:hidden}
     /* visual igual ao do computador: clarinho, com o laço no topo */
-    body{background:linear-gradient(180deg,#fff7f9 0%,#fdecf0 50%,#fbe4ea 100%);background-attachment:scroll}
+    body{background:linear-gradient(180deg,var(--m1) 0%,var(--m2) 50%,var(--m3) 100%);background-attachment:scroll}
     .card{background:rgba(255,255,255,.80)!important}
     .card table.cal{display:table;overflow:visible}
     .cal td,.cal th{padding:6px 0}
     .hero svg.deco{display:block;width:165px;height:84px;right:-14px;top:2px;opacity:.95}
+    .foto-topo{width:80px;height:80px;right:16px;top:8px;border-width:3px}
     .hero h1{font-size:34px}
-    .hello{background:linear-gradient(90deg,rgba(250,205,217,.8),rgba(255,255,255,.7))}
+    .hello{background:linear-gradient(90deg,rgba(var(--hello),.8),rgba(255,255,255,.7))}
     .tile{background:rgba(255,255,255,.82)}
-    #subnav{background:rgba(255,246,248,.94)}
+    #subnav{background:rgba(var(--paper),.94)}
     .hero{padding-top:10px}
     #subnav{top:calc(60px + env(safe-area-inset-top))}
     .chk input[type=checkbox]{width:24px;height:24px}
@@ -225,10 +236,10 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="bow" viewBox="0 0 120 70">
-    <path d="M60 35C40 3 4 6 8 32C11 58 42 56 60 35Z" fill="#f4aabd" stroke="#d9738f" stroke-width="2"/>
-    <path d="M60 35C80 3 116 6 112 32C109 58 78 56 60 35Z" fill="#f4aabd" stroke="#d9738f" stroke-width="2"/>
-    <path d="M56 44C48 58 44 66 36 68M64 44C72 58 76 66 84 68" fill="none" stroke="#d9738f" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="60" cy="35" rx="9" ry="11" fill="#e98aa4" stroke="#d9738f" stroke-width="2"/>
+    <path d="M60 35C40 3 4 6 8 32C11 58 42 56 60 35Z" style="fill:var(--bow1,#f4aabd);stroke:var(--accent,#d9738f)" stroke-width="2"/>
+    <path d="M60 35C80 3 116 6 112 32C109 58 78 56 60 35Z" style="fill:var(--bow1,#f4aabd);stroke:var(--accent,#d9738f)" stroke-width="2"/>
+    <path d="M56 44C48 58 44 66 36 68M64 44C72 58 76 66 84 68" fill="none" style="stroke:var(--accent,#d9738f)" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="60" cy="35" rx="9" ry="11" style="fill:var(--bow2,#e98aa4);stroke:var(--accent,#d9738f)" stroke-width="2"/>
   </symbol>
 </defs></svg>
 <div class="app">
@@ -254,16 +265,17 @@
   <b id="ab-titulo">Meu Cantinho ♡</b>
 </div>
 <header class="hero">
+  <img id="foto-topo" class="foto-topo" alt="Minha foto">
   <div class="date" id="hoje"></div>
   <h1 id="ola">Olá, Bella! ♡</h1>
   <div class="tag">Um dia de cada vez. Cuide de você!</div>
   <div class="sub" id="status">Carregando seus dados…</div>
   <svg class="deco" viewBox="0 0 380 190" aria-hidden="true">
     <use href="#bow" x="150" y="10" width="210" height="122" transform="rotate(10 255 70)"/>
-    <text x="60" y="50" font-size="26" fill="#e9a3b6">♡</text>
-    <text x="110" y="150" font-size="18" fill="#e9a3b6">♡</text>
-    <text x="340" y="40" font-size="22" fill="#e9a3b6">♡</text>
-    <text x="300" y="170" font-size="26" fill="#f0b6c6">♡</text>
+    <text x="60" y="50" font-size="26" style="fill:var(--bow3,#e9a3b6)">♡</text>
+    <text x="110" y="150" font-size="18" style="fill:var(--bow3,#e9a3b6)">♡</text>
+    <text x="340" y="40" font-size="22" style="fill:var(--bow3,#e9a3b6)">♡</text>
+    <text x="300" y="170" font-size="26" style="fill:var(--bow3,#f0b6c6)">♡</text>
   </svg>
 </header>
 <div id="subnav"></div>
@@ -513,6 +525,19 @@
 
 <section id="config">
 <div class="card">
+  <h2>🎨 Aparência</h2>
+  <div class="hint" style="margin:0 0 10px">Tema de cores</div>
+  <div id="tema-lista" class="swatches"></div>
+  <label style="display:block;margin-top:16px">Frase do topo <input id="cf-frase" maxlength="80" style="width:100%;margin-top:4px" placeholder="Um dia de cada vez. Cuide de você!"></label>
+  <div class="hint" style="margin:16px 0 6px">Foto do topo</div>
+  <div class="row" style="align-items:center">
+    <img id="foto-prev" class="foto-prev" alt="" style="display:none">
+    <input type="file" id="foto-file" accept="image/*">
+    <button class="btn ghost" id="foto-rm">Remover foto</button>
+  </div>
+  <div class="hint">A foto aparece no topo, no lugar do laço, e fica guardada só na sua conta. Ela é cortada em quadrado e reduzida automaticamente.</div>
+</div>
+<div class="card">
   <h2>Perfil</h2>
   <div class="row">
     <label>Meu nome <input id="cf-nome" maxlength="30"></label>
@@ -704,10 +729,12 @@ async function initStorage(){
     addEventListener('online',()=>nuvemFlush());
   }catch(e){
     sb=null;
+    /* sem conexão e nunca entrou neste aparelho: não abre o app (só quem já fez login pode usar offline) */
+    if(lsGet('_nuvem')!=='1')await telaBloqueio('Sem conexão','Conecte-se à internet para entrar no Meu Cantinho.');
     setStatus(lsGet('_nuvem')==='1'?'⚠️ Sem internet — salvo aqui e envio depois':'💾 Salvando neste aparelho',lsGet('_nuvem')==='1'?'var(--warn)':'var(--muted)');
   }
 }
-const KEYS=['gastos','dieta','dieta_img','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim'];
+const KEYS=['gastos','dieta','dieta_img','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo'];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -1030,12 +1057,51 @@ $('#bk-imp').onchange=e=>{
 /* ================= PERFIL / METAS / CAPILAR / PAINEL INÍCIO ================= */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-let config=Object.assign({nome:'Bella',limite:1000,sintoma:'Dor de cabeça'},load('config',{}));
+let config=Object.assign({nome:'Bella',limite:1000,sintoma:'Dor de cabeça',tema:'rosa',frase:''},load('config',{}));
 let metas=load('metas',[]);
 let capilar=load('capilar',[{n:'Hidratação',d:7,u:null},{n:'Nutrição',d:14,u:null},{n:'Reconstrução',d:21,u:null}]);
 let dietaOk=load('dietaOk',{});
 
+/* ---- aparência: temas, frase e foto do topo ---- */
+const FRASE_PADRAO='Um dia de cada vez. Cuide de você!';
+const TEMAS={
+  rosa:{n:'Rosa',v:{accent:'#d9738f',accent2:'#fbd5de',line:'#f3c2cf',ink:'#6a2c43',muted:'#b0788c',warn:'#c2456b',pg1:'#fdf0f2',pg2:'#f9d9e1',pg3:'#f7cfda',sb1:'#f6c4cf',sb2:'#f9dae1',m1:'#fff7f9',m2:'#fdecf0',m3:'#fbe4ea',tint:'#fde9ee',q1:'#f6b9c8',sh:'217,115,143',inkrgb:'106,44,67',paper:'255,246,248',hello:'250,205,217',bow1:'#f4aabd',bow2:'#e98aa4',bow3:'#e9a3b6'}},
+  lilas:{n:'Lilás',v:{accent:'#9b72cf',accent2:'#ebe0fa',line:'#d9c8f0',ink:'#3f2d5c',muted:'#8d7aab',warn:'#c2456b',pg1:'#f8f3fd',pg2:'#eadcf8',pg3:'#e2d0f3',sb1:'#dcc8f2',sb2:'#ebe0fa',m1:'#fbf8fe',m2:'#f3ecfb',m3:'#ece1f8',tint:'#f1e8fb',q1:'#d9c3f0',sh:'155,114,207',inkrgb:'63,45,92',paper:'250,246,254',hello:'220,200,245',bow1:'#cbb0ea',bow2:'#b18ddb',bow3:'#cdb6ea'}},
+  pessego:{n:'Pêssego',v:{accent:'#e8875a',accent2:'#fde2d3',line:'#f6cdb8',ink:'#6a3a2a',muted:'#b58470',warn:'#c2456b',pg1:'#fff5ef',pg2:'#fde3d3',pg3:'#fad6c2',sb1:'#f9cdb5',sb2:'#fde3d3',m1:'#fff9f5',m2:'#feeee3',m3:'#fce5d6',tint:'#fdeadf',q1:'#f7bfa3',sh:'232,135,90',inkrgb:'106,58,42',paper:'255,247,242',hello:'250,208,186',bow1:'#f6b595',bow2:'#ee9467',bow3:'#f2b99d'}},
+  menta:{n:'Menta',v:{accent:'#3f9c8a',accent2:'#d8f1ea',line:'#b9e0d6',ink:'#25544a',muted:'#6f9e94',warn:'#c2456b',pg1:'#f1fbf8',pg2:'#d9f1ea',pg3:'#c9ebe1',sb1:'#b9e3d8',sb2:'#d8f1ea',m1:'#f7fdfb',m2:'#e7f7f2',m3:'#dff3ec',tint:'#e3f5ef',q1:'#a8dccf',sh:'63,156,138',inkrgb:'37,84,74',paper:'244,252,249',hello:'178,225,212',bow1:'#9fd6c8',bow2:'#6fbcaa',bow3:'#a9d8cc'}},
+  ceu:{n:'Céu',v:{accent:'#5b8fd6',accent2:'#dce9fb',line:'#c3d8f3',ink:'#2b4468',muted:'#7792b5',warn:'#c2456b',pg1:'#f2f7fe',pg2:'#dce9fb',pg3:'#cddff7',sb1:'#c3d9f5',sb2:'#dce9fb',m1:'#f8fbff',m2:'#eaf2fd',m3:'#e0ecfb',tint:'#e6eefb',q1:'#aecaf0',sh:'91,143,214',inkrgb:'43,68,104',paper:'246,250,255',hello:'185,210,243',bow1:'#a9c6ee',bow2:'#7ea8e3',bow3:'#b2cbee'}}
+};
+function aplicarTema(){
+  const t=TEMAS[config.tema]||TEMAS.rosa,st=document.documentElement.style;
+  Object.entries(t.v).forEach(([k,v])=>st.setProperty('--'+k,v));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v.pg2;
+  $('#tema-lista').innerHTML=Object.entries(TEMAS).map(([id,x])=>`<button class="swatch ${id===(TEMAS[config.tema]?config.tema:'rosa')?'on':''}" data-t="${id}" title="${x.n}"><i style="background:linear-gradient(135deg,${x.v.accent2} 0 50%,${x.v.accent} 50% 100%)"></i>${x.n}</button>`).join('');
+  document.querySelectorAll('#tema-lista [data-t]').forEach(b=>b.onclick=()=>{config.tema=b.dataset.t;save('config',config);aplicarTema()});
+}
+function aplicarFoto(){
+  const f=load('foto_topo',null),img=$('#foto-topo'),prev=$('#foto-prev'),deco=document.querySelector('.hero svg.deco');
+  img.style.display=f?'block':'none';prev.style.display=f?'block':'none';
+  if(f){img.src=f;prev.src=f}
+  if(deco)deco.style.display=f?'none':'';
+}
+$('#cf-frase').value=config.frase||'';
+$('#cf-frase').oninput=e=>{config.frase=e.target.value;save('config',config);saudacao()};
+$('#foto-file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const L=360,c=document.createElement('canvas');c.width=c.height=L;
+    const s=Math.min(img.width,img.height),sx=(img.width-s)/2,sy=(img.height-s)/2;
+    c.getContext('2d').drawImage(img,sx,sy,s,s,0,0,L,L);
+    save('foto_topo',c.toDataURL('image/jpeg',.82));aplicarFoto();URL.revokeObjectURL(img.src);
+  };
+  img.onerror=()=>alert('Não consegui abrir essa imagem. Tente outra (JPG ou PNG).');
+  img.src=URL.createObjectURL(f);
+};
+$('#foto-rm').onclick=()=>{removeKey('foto_topo');$('#foto-file').value='';aplicarFoto()};
+
 function saudacao(){
+  $('.hero .tag').textContent=(config.frase||'').trim()||FRASE_PADRAO;
   $('#ola').textContent='Olá, '+config.nome+'! ♡';
   $('#hoje').textContent=cap(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+' ♡';
 }
@@ -1349,6 +1415,7 @@ if(sb&&lsGet('_nuvem')==='1'){
 }
 
 renderGastos();renderDieta();showImg();renderAgenda();renderCiclo();renderBeleza();renderNotas();renderDesejos();
+aplicarTema();aplicarFoto();
 saudacao();renderCapilar();renderMetas();renderSaude();renderRemedios();filmes.r();locais.r();renderInicio();
 }
 initStorage().then(startApp);

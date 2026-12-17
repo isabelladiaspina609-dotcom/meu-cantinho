@@ -1,5 +1,15 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [2.1.0] — 2026-12-17
+### Adicionado: Aparência (Configurações)
+- **Temas de cores:** Rosa (padrão), Lilás, Pêssego, Menta e Céu. Mudam menu lateral, fundo, cartões, laço, calendário e a cor do navegador no celular. A escolha fica salva na conta.
+- **Frase do topo editável.**
+- **Foto do topo:** enviada pelo celular ou computador, cortada em círculo e reduzida automaticamente. Substitui o laço e fica guardada só na conta da pessoa. Botão para remover.
+
+### Alterado
+- Cores fixas do visual viraram variáveis (base para os temas). O tema Rosa continua idêntico ao anterior.
+- **Mais seguro:** se a biblioteca de login não carregar (sem internet) e o aparelho nunca tiver feito login, o app não abre mais em modo local. Mostra "Sem conexão". Quem já entrou antes continua usando offline.
+
 ## [2.0.1] — 2026-12-17
 ### Ativado
 - **Sincronização e login ligados:** o app agora aponta para o projeto Supabase pessoal (URL e chave *publishable*, que é pública por definição). A tela de login com código de convite passa a valer no site.
