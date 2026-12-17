@@ -1,5 +1,15 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.4.0] — 2026-12-17
+### O fundo acompanha a cor do tema
+- A cena do fundo (flores, livros, vela, café e a gatinha) **muda de cor junto com o tema** (Rosé, Menininha, Lilás, Pêssego, Menta e Céu), mantendo o desenho. Só o fundo padrão muda de cor; uma foto de fundo própria nunca é alterada. No celular também.
+- O item ativo do menu, o título da Frase do dia e as sombras agora seguem a cor do tema.
+### Mural mais minimalista
+- Por padrão, o mural mostra **só o recado**, em um cartão de vidro leve. Polaroides só aparecem quando a pessoa escolhe "Polaroides com as minhas fotos" (ou as molduras com coração), e estão menores, translúcidas e sem sombra pesada.
+### Ajustes
+- Nas telas que não são o Início, a data não fica mais escondida atrás da busca.
+- O aviso de privacidade, que passava por cima da imagem no Início, virou uma linha pequena no canto inferior.
+
 ## [4.3.1] — 2026-12-17
 ### Lista de compras
 - O botão **"Limpar comprados"** passou a se chamar **"Limpar lista de compras"**. Ao tocar: se houver itens já comprados, pergunta primeiro se quer apagar só eles; se cancelar, pergunta se quer apagar a lista inteira (com a quantidade de itens). Nada é apagado sem confirmação.
