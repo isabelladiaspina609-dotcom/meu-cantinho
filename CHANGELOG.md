@@ -1,5 +1,11 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.7.0] — 2026-12-17
+### Editar compromisso, busca de verdade e Ajuda
+- **Editar compromisso** no cronograma: ao tocar num compromisso abre uma janela para mudar o nome, o dia, o início e o fim, ou apagar. O app confere o horário (fim depois do início).
+- **Busca de verdade** no topo ("Pesquisar no Bella Vie"): procura em gastos, cronograma, notas, desejos, receitas prontas e em todos os cadastros (closet, viagens, documentos, presentes e outros). Mostra os resultados enquanto você digita; tocar leva à tela certa. Se não achar, oferece pedir ideias ao Espelho meu. No celular, a busca abre pela lupa ao lado do nome da tela.
+- **Ajuda**: nova tela no menu, com 10 assuntos (primeiros passos, gastos, cronograma, plano do nutricionista, receitas, pesquisa, tela inicial, conta e backup, privacidade e o que fazer se algo não funcionar).
+
 ## [4.6.0] — 2026-12-17
 ### Dieta: plano original repete todo dia; sugestões variam um prato por dia
 - **Plano original do nutricionista (PDF)**: o app lê o texto, preenche a tabela e **repete o mesmo plano em todos os dias da semana**. Se uma refeição tem mais de uma opção, mostra "opção 1 ou opção 2".

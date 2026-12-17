@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.6.0">
+<meta name="app-version" content="4.7.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -666,6 +666,29 @@
     .mural .postit{left:188px!important;top:264px!important}
     .mural.solo .postit{left:188px!important;top:0!important}
   }
+
+  /* ===== busca, ajuda e edição ===== */
+  .busca-topo{position:absolute}
+  .busca-res{position:absolute;top:calc(100% + 8px);left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 12px 32px rgba(var(--sh),.22);padding:8px;max-height:62vh;overflow:auto;z-index:60}
+  .busca-res[hidden]{display:none}
+  .br-i{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:12px;font:inherit;color:var(--ink);cursor:pointer}
+  .br-i:hover,.br-i:focus-visible{background:var(--accent2)}
+  .br-i b{display:block;font-weight:500;font-size:14px}
+  .br-i small{display:block;font-size:12px;color:var(--muted)}
+  .br-esp{border-top:0.5px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px}
+  .br-vazio{padding:10px 12px;font-size:13px;color:var(--muted)}
+  .busca-btn{display:none}
+  @media(max-width:1000px){
+    .busca-btn{display:block;margin-left:auto;border:0;background:transparent;font-size:20px;padding:6px 10px;cursor:pointer}
+    .busca-topo.on{display:flex;align-items:center;gap:8px;position:fixed;top:60px;left:12px;right:12px;z-index:60;padding:4px 6px 4px 14px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 8px 24px rgba(var(--sh),.2)}
+    .busca-topo.on input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;outline:none;padding:10px 4px;min-width:0}
+    .busca-topo.on button[type=submit]{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+    .busca-topo.on>span{display:none}
+  }
+  #ajuda details{border-top:0.5px solid var(--line);padding:10px 2px}
+  #ajuda summary{cursor:pointer;font-weight:500;font-size:15px;color:var(--ink)}
+  #ajuda details p{margin:8px 0 2px;line-height:1.6;font-size:14px;color:var(--ink)}
+  @media(min-width:1001px){.side button.nv[data-g=ajuda]{font-size:15px;height:42px}.side button.nv[data-g=ajuda] svg.ic{width:24px;height:24px}}
 </style>
 </head>
 <body data-tela="inicio">
@@ -699,6 +722,7 @@
     <button class="nv" data-g="metas"><i>◎</i>Metas &amp; Futuro</button>
   </div>
   <hr>
+  <button class="nv" data-g="ajuda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Ajuda</button>
   <button class="nv" data-g="config"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Configurações</button>
   <button class="nv" data-g="admin" id="nv-admin" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>Administração</button>
   <div class="motto keep-heart">✦ Você consegue ♡</div>
@@ -707,9 +731,10 @@
 <div class="appbar">
   <button id="menu-btn" aria-label="Abrir menu">☰</button>
   <b id="ab-titulo">Bella Vie ♡</b>
+  <button type="button" id="busca-btn" class="busca-btn" aria-label="Pesquisar">🔍</button>
 </div>
 <header class="hero keep-heart">
-  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu… ♡" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
+  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pesquisar no Bella Vie… ♡" aria-label="Pesquisar no Bella Vie"><button type="submit" aria-label="Buscar">➜</button><div class="busca-res" id="busca-res" hidden></div></form>
   <div class="pilula keep-heart" id="pilula"><div class="pl-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg><div><small id="pl-dia"></small><b id="pl-h"></b></div></div><button type="button" id="pl-sino" aria-label="Ver lembretes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
   <div class="mural" id="mural" aria-hidden="true"></div>
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
@@ -885,6 +910,21 @@
 </section>
 
 <!-- ========== AGENDA ========== -->
+<section id="ajuda">
+  <div class="card"><h2>Ajuda</h2><div class="hint" style="margin:0 0 10px">Toque em um assunto para ver como funciona.</div>
+  <details open><summary>Primeiros passos</summary><p>Em <b>Configurações → Aparência</b> você escolhe o tema de cores, a frase do topo, a foto do topo, o mural e a foto de fundo. Em <b>Perfil</b>, o seu nome, o limite de gastos e o sintoma que quer acompanhar. Tudo pode ser mudado depois.</p></details>
+  <details><summary>Anotar gastos</summary><p>Em <b>Finanças → Gastos</b>, escreva do jeito que falaria: <i>coxinha 8,50</i> ou <i>mercado 154,90</i>. O app separa o valor e escolhe a categoria. Se errar, troque a categoria na lista. O limite do mês aparece com uma barra de progresso.</p></details>
+  <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
+  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela, <b>repete o plano em todos os dias</b> e anota os horários das refeições. Depois envie a <b>lista de sugestões</b> (PDF ou texto colado) para passar a ter <b>uma sugestão por dia</b>. O que você escreve à mão nunca é apagado. Só PDFs com texto podem ser lidos.</p></details>
+  <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
+  <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
+  <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
+  <details><summary>Conta, sincronização e backup</summary><p>Com a sua conta, os dados ficam guardados na nuvem e aparecem em qualquer aparelho. Em <b>Configurações</b> há o botão <b>Baixar backup</b>, uma cópia sua em arquivo, e o <b>Restaurar backup</b>.</p></details>
+  <details><summary>Privacidade</summary><p>Seus dados ficam na sua conta, protegidos pelo login. Ninguém vê o que você anota dentro do app. Em <b>Configurações → Privacidade</b> há o botão para apagar todos os seus dados.</p></details>
+  <details><summary>Algo não funcionou?</summary><p>Aperte <b>Ctrl+F5</b> (no celular, feche e abra o navegador) para carregar a versão mais nova. Depois confira em <b>Configurações → Sobre o app → Verificar atualização</b>. Se continuar, anote o que aconteceu e avise quem cuida do app.</p></details>
+  </div>
+</section>
+
 <section id="agenda">
   <div class="card">
     <div class="row cr-top"><div><h2>Meu cronograma semanal</h2><div class="hint" style="margin:2px 0 0">Sua rotina, que se repete toda semana.</div></div>
@@ -1272,6 +1312,7 @@ const GROUPS={
   financeiro:[['gastos','Gastos'],['mod:comp','Compras'],['desejos','Lista de desejos']],
   organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes']],
   viagens:[['mod:viag','Viagens']],
+  ajuda:[['ajuda','Ajuda']],
   diario:[['notas','Meu diário'],['mod:memo','Memórias'],['mod:peq','Pequenas coisas'],['mod:cartas','Cartas ao futuro']],
   saude:[['enxaqueca','Meu dia & sintomas'],['remedios','Remédios']],
   sonhos:[['mod:dwmpl','Passeios'],['mod:dwmid','Ideias'],['locais','Lugares'],['mod:dwmexp','Experiências'],['filmes','Filmes e séries']],
@@ -1712,8 +1753,30 @@ $('#cr-corpo').onclick=e=>{
   const rf=e.target.closest('[data-ref]');
   if(rf){const i=+rf.dataset.ref,d=window.__crDia;alert(REF[i]+(dietaSug.h[i]?' · '+dietaSug.h[i]:'')+'\n\nPara mudar o horário, vá em Alimentação, Sugestões do nutricionista.');return}
   const ev=e.target.closest('[data-id]');
-  if(ev){const x=agenda.find(a=>String(a.id)===ev.dataset.id);if(x&&confirm('Apagar "'+x.titulo+'" do cronograma?')){agenda=agenda.filter(a=>a!==x);save('agenda',agenda);renderAgenda()}}
+  if(ev){const x=agenda.find(a=>String(a.id)===ev.dataset.id);if(x)editarCompromisso(x)}
 };
+function editarCompromisso(x){
+  const ed=$('#ed');
+  ed.innerHTML=`<div class="ed-in"><button class="mu-x" id="cre-x" aria-label="Fechar">✕</button><h2 class="ed-t">Editar compromisso</h2>
+   <div class="ed-campos"><label class="ed-f"><span class="ed-l">O quê</span><input id="cre-t" maxlength="80"></label>
+   <label class="ed-f"><span class="ed-l">Dia</span><select id="cre-d">${ORDEM.map(d=>`<option value="${d}">${DIAS[d]}</option>`).join('')}</select></label>
+   <div class="row"><label class="ed-f" style="flex:1"><span class="ed-l">Início</span><input type="time" id="cre-i"></label><label class="ed-f" style="flex:1"><span class="ed-l">Fim</span><input type="time" id="cre-f"></label></div></div>
+   <div class="hint">Deixe o horário em branco para um compromisso do dia todo.</div><div class="msg" id="cre-m"></div>
+   <div class="row ed-bt"><button class="btn" id="cre-s">Salvar</button><button class="btn ghost" id="cre-c">Cancelar</button><button class="btn ghost" id="cre-a" style="color:var(--warn)">Apagar</button></div></div>`;
+  $('#cre-t').value=x.titulo;$('#cre-d').value=String(x.dia);$('#cre-i').value=x.ini||'';$('#cre-f').value=x.fim||'';
+  ed.classList.add('on');document.body.classList.add('sem-rolagem');
+  $('#cre-x').onclick=$('#cre-c').onclick=fecharEditor;
+  $('#cre-a').onclick=()=>{if(!confirm('Apagar "'+x.titulo+'" do cronograma?'))return;agenda=agenda.filter(a=>a!==x);save('agenda',agenda);fecharEditor();renderAgenda()};
+  $('#cre-s').onclick=()=>{
+    const t=$('#cre-t').value.trim(),i=$('#cre-i').value,f=$('#cre-f').value,m=$('#cre-m');m.style.color='var(--warn)';
+    if(!t){m.textContent='Escreva o nome do compromisso.';return}
+    if(f&&!i){m.textContent='Informe também o horário de início.';return}
+    if(i&&f&&f<=i){m.textContent='O fim precisa ser depois do início.';return}
+    x.titulo=t.charAt(0).toUpperCase()+t.slice(1);x.dia=+$('#cre-d').value;
+    if(i)x.ini=i;else delete x.ini;if(f)x.fim=f;else delete x.fim;
+    save('agenda',agenda);fecharEditor();renderAgenda();
+  };
+}
 $('#a-add').onclick=addEvento;
 $('#a-in').onkeydown=e=>{if(e.key==='Enter')addEvento()};
 
@@ -1913,7 +1976,44 @@ function atualizarPilula(){
 }
 $('#pl-sino').onclick=()=>showSec('inicio','inicio');
 $('#pl-perfil').onclick=()=>showSec('config','config');
-$('#busca-topo').onsubmit=e=>{e.preventDefault();const q=$('#bt-in').value.trim();$('#bt-in').value='';irParaEspelho(q)};
+/* busca de verdade: gastos, cronograma, notas, desejos, receitas e todos os cadastros */
+function buscarTudo(q){
+  const t=norm(q.trim());if(t.length<2)return [];
+  const ok=s=>norm(String(s||'')).includes(t),R=[],add=(tipo,titulo,sub,ir)=>R.push({tipo,titulo:titulo||'(sem título)',sub:sub||'',ir});
+  gastos.filter(g=>ok(g.desc)||ok(g.cat)).slice(0,3).forEach(g=>add('Gastos',g.desc,brl(g.valor)+' · '+g.cat,()=>showSec('gastos','financeiro')));
+  agenda.filter(e=>ok(e.titulo)).slice(0,3).forEach(e=>add('Cronograma',e.titulo,DIAS[e.dia]+(e.ini?' · '+e.ini:''),()=>{window.__crDia=e.dia;showSec('agenda','organizacao')}));
+  notas.filter(x=>ok(x.t)||ok(x.c)).slice(0,3).forEach(x=>add('Notas',x.t,(x.c||'').slice(0,50),()=>showSec('notas','diario')));
+  desejos.filter(d=>ok(d.t)).slice(0,3).forEach(d=>add('Desejos',d.t,d.v?brl(d.v):'',()=>showSec('desejos','financeiro')));
+  Object.keys(MODS).filter(m=>!MODS[m].virtual).forEach(m=>{
+    const M=MODS[m];let c=0;
+    for(const it of itensDe(m)){if(c>=3)break;
+      const txt=Object.values(it).filter(v=>typeof v==='string'&&v.length<400&&!/^(data:|https?:)/.test(v)).join(' ');
+      if(!ok(txt))continue;c++;
+      const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]==='mod:'+m));
+      add(M.t,it[M.titulo]||it.nome,'',()=>{showSec('mod:'+m,g);buscaTxt=q;const b=$('#mo-busca');if(b)b.value=q;renderModuloLista()});
+    }});
+  PRONTAS.filter(r=>ok(r.nome)||r.ingr.some(i=>ok(i.t))).slice(0,3).forEach(r=>add('Receitas prontas',r.nome,r.tempo+' min',()=>verReceita(r,true)));
+  return R.slice(0,14);
+}
+let buscaRes=[];
+function mostrarBusca(){
+  const q=$('#bt-in').value,box=$('#busca-res');
+  if(q.trim().length<2){box.hidden=true;return}
+  buscaRes=buscarTudo(q);
+  box.innerHTML=(buscaRes.length?buscaRes.map((r,i)=>'<button type="button" class="br-i" data-i="'+i+'"><b>'+escD(r.titulo)+'</b><small>'+escD(r.tipo)+(r.sub?' · '+escD(r.sub):'')+'</small></button>').join(''):'<div class="br-vazio">Nada encontrado nos seus dados.</div>')+'<button type="button" class="br-i br-esp" data-esp="1"><b>✧ Pedir ideias ao Espelho meu</b><small>“'+escD(q.trim())+'”</small></button>';
+  box.hidden=false;
+}
+$('#bt-in').oninput=mostrarBusca;
+$('#busca-res').onclick=e=>{
+  const b=e.target.closest('.br-i');if(!b)return;
+  const q=$('#bt-in').value.trim();$('#busca-res').hidden=true;$('#busca-topo').classList.remove('on');
+  if(b.dataset.esp){$('#bt-in').value='';irParaEspelho(q);return}
+  const r=buscaRes[+b.dataset.i];if(r)r.ir();
+};
+$('#busca-topo').onsubmit=e=>{e.preventDefault();const q=$('#bt-in').value.trim();if(!q)return;const r=buscarTudo(q);$('#busca-res').hidden=true;$('#busca-topo').classList.remove('on');if(r.length)r[0].ir();else{$('#bt-in').value='';irParaEspelho(q)}};
+document.addEventListener('click',e=>{if(!e.target.closest('#busca-topo')&&!e.target.closest('#busca-btn')){$('#busca-res').hidden=true}});
+$('#bt-in').onkeydown=e=>{if(e.key==='Escape'){$('#busca-res').hidden=true;$('#busca-topo').classList.remove('on')}};
+$('#busca-btn').onclick=()=>{const f=$('#busca-topo');f.classList.toggle('on');if(f.classList.contains('on'))$('#bt-in').focus()};
 setInterval(atualizarPilula,30000);
 $('#cf-frase').value=config.frase||'';
 $('#cf-frase').oninput=e=>{config.frase=e.target.value;save('config',config);saudacao()};
