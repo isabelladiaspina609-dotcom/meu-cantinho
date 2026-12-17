@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.7.1">
+<meta name="app-version" content="4.9.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -689,6 +689,24 @@
   #ajuda summary{cursor:pointer;font-weight:500;font-size:15px;color:var(--ink)}
   #ajuda details p{margin:8px 0 2px;line-height:1.6;font-size:14px;color:var(--ink)}
   @media(min-width:1001px){.side button.nv[data-g=ajuda]{font-size:15px;height:42px}.side button.nv[data-g=ajuda] svg.ic{width:24px;height:24px}}
+
+  /* ===== menu "Mais" no mesmo padrão dos itens principais ===== */
+  .side .mais-box{margin:2px 0 4px}
+  .side .mais-box .nv{padding-left:14px!important;font-size:inherit}
+  @media(min-width:1001px){
+    .side .mais-box .nv{font-family:var(--serif);font-size:20px!important;height:54px;padding:0 16px!important;gap:16px;border-radius:22px}
+    .side .mais-box .nv svg.ic{width:30px;height:30px;stroke-width:1.4}
+  }
+
+  /* o menu não espreme os itens quando o Mais abre: ele rola e todos ficam do mesmo tamanho */
+  .side>*{flex-shrink:0}
+  @media(min-width:1001px){
+    .side.mais-on button.nv,.side.mais-on .nv-mais{height:46px}
+    html[data-enfeites] .side.mais-on button.nv.on{height:50px}
+    .side.mais-on button.nv[data-g=config],.side.mais-on button.nv[data-g=ajuda],.side.mais-on button.nv#nv-admin{height:40px}
+    .side.mais-on .logo{margin-bottom:22px}
+    .side.mais-on button.nv[data-g=inicio]{margin-bottom:8px}
+  }
 </style>
 </head>
 <body data-tela="inicio">
@@ -713,13 +731,13 @@
   <button class="nv" data-g="viagens"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7z"/><path d="M21 4L10 14"/></svg>Viagens</button>
   <button class="nv-mais" id="nv-mais" type="button" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Mais</button>
   <div class="mais-box">
-    <button class="nv" data-g="espelho"><i>✧</i>Espelho meu</button>
-    <button class="nv" data-g="estilo"><i>❦</i>Estilo &amp; Closet</button>
-    <button class="nv" data-g="alimentacao"><i>❀</i>Alimentação</button>
-    <button class="nv" data-g="saude"><i>✚</i>Saúde diária</button>
-    <button class="nv" data-g="diario"><i>✎</i>Meu Diário</button>
-    <button class="nv" data-g="inspiracoes"><i>❥</i>Inspirações</button>
-    <button class="nv" data-g="metas"><i>◎</i>Metas &amp; Futuro</button>
+    <button class="nv" data-g="espelho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v6M9 22h6"/></svg>Espelho meu</button>
+    <button class="nv" data-g="estilo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v2L3.5 15.4A1.5 1.5 0 0 0 4.4 18h15.2a1.5 1.5 0 0 0 .9-2.6L12 9"/></svg>Estilo &amp; Closet</button>
+    <button class="nv" data-g="alimentacao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8C10 6 6 7 6 12c0 4 2 8 4 8 1 0 1.5-.6 2-.6s1 .6 2 .6c2 0 4-4 4-8 0-5-4-6-6-4z"/><path d="M12 8c0-2 1-3 3-4"/></svg>Alimentação</button>
+    <button class="nv" data-g="saude"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.2 0L12 7.2l-1.6-1.6a5 5 0 1 0-7.2 7.2L12 21l8.8-8.2a5 5 0 0 0 0-7.2z"/></svg>Saúde diária</button>
+    <button class="nv" data-g="diario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Meu Diário</button>
+    <button class="nv" data-g="inspiracoes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Inspirações</button>
+    <button class="nv" data-g="metas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Metas &amp; Futuro</button>
   </div>
   <hr>
   <button class="nv" data-g="ajuda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Ajuda</button>
@@ -884,7 +902,7 @@
   <div class="card" id="ds-card">
     <h2>Sugestões do nutricionista</h2>
     <div class="hint" style="margin:0 0 10px">Cole aqui o texto que o nutri mandou e toque em <b>Organizar como plano</b> (o plano original, que repete todo dia) ou em <b>Organizar como sugestões</b> (uma lista de ideias, um prato por dia). Eu separo por refeição e, se houver dia da semana no texto, já preencho a tabela. Depois posso <b>sugerir os pratos do dia</b>, <u>sempre usando só o que ele passou</u>.</div>
-    <div class="row" style="align-items:center;margin-bottom:8px"><input type="file" id="ds-file" accept="application/pdf,.pdf"><span class="hint" style="margin:0">Envie o <b>PDF</b> do nutricionista: eu leio e já preencho a semana.</span></div>
+    <div class="row" style="align-items:center;margin-bottom:8px"><input type="file" id="ds-file" accept="application/pdf,.pdf,image/*"><span class="hint" style="margin:0">Envie o <b>PDF, a foto ou o print</b> do nutricionista: eu leio e já preencho a semana.</span></div>
     <textarea id="ds-cola" rows="6" placeholder="Exemplo:&#10;Café da manhã: pão integral com ovo; iogurte com frutas&#10;Almoço&#10;- arroz, feijão e frango grelhado&#10;- ou peixe assado com legumes&#10;Segunda-feira&#10;Jantar: sopa de legumes"></textarea>
     <div class="row" style="margin:8px 0">
       <button class="btn" id="ds-plano">Organizar como plano</button>
@@ -905,7 +923,7 @@
       <button class="btn ghost" id="d-rm">Remover plano</button>
     </div>
     <div class="msg" id="d-msg"></div>
-    <div class="hint">Envie o plano em <b>PDF</b> ou em <b>imagem</b> (PNG/JPG), do jeito que o nutricionista mandou. Cada página do PDF vira uma imagem, guardada na sua conta, para você consultar quando precisar (até 10 páginas).</div>
+    <div class="hint">Envie o plano em <b>PDF</b> ou em <b>imagem</b> (foto ou print), do jeito que o nutricionista mandou. Eu leio o texto e preencho a semana. Cada página do PDF vira uma imagem, guardada na sua conta, para você consultar quando precisar (até 10 páginas).</div>
     <div id="d-imgs"></div>
   </div>
 </section>
@@ -916,7 +934,7 @@
   <details open><summary>Primeiros passos</summary><p>Em <b>Configurações → Aparência</b> você escolhe o tema de cores, a frase do topo, a foto do topo, o mural e a foto de fundo. Em <b>Perfil</b>, o seu nome, o limite de gastos e o sintoma que quer acompanhar. Tudo pode ser mudado depois.</p></details>
   <details><summary>Anotar gastos</summary><p>Em <b>Finanças → Gastos</b>, escreva do jeito que falaria: <i>coxinha 8,50</i> ou <i>mercado 154,90</i>. O app separa o valor e escolhe a categoria. Se errar, troque a categoria na lista. O limite do mês aparece com uma barra de progresso.</p></details>
   <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
-  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela, <b>repete o plano em todos os dias</b> e anota os horários das refeições. Depois envie a <b>lista de sugestões</b> (PDF ou texto colado) para passar a ter <b>uma sugestão por dia</b>. O que você escreve à mão nunca é apagado. Só PDFs com texto podem ser lidos.</p></details>
+  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e deixa as outras em <b>“Pode trocar por”</b>. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
   <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
   <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
   <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
@@ -1431,18 +1449,43 @@ let dieta=load('dieta',{});
 let dietaSug=load('dieta_sug',null);
 if(!dietaSug||!Array.isArray(dietaSug.m))dietaSug={m:[[],[],[],[],[],[]]};
 dietaSug.m=REF.map((_,i)=>Array.isArray(dietaSug.m[i])?dietaSug.m[i]:[]);
-dietaSug.b=REF.map((_,i)=>Array.isArray(dietaSug.b)&&typeof dietaSug.b[i]==='string'?dietaSug.b[i]:'');   /* base do plano original: o que se repete todo dia */
+dietaSug.b=REF.map((_,i)=>{const v=Array.isArray(dietaSug.b)?dietaSug.b[i]:null;return Array.isArray(v)?v:(typeof v==='string'&&v?[v]:[])});   /* opções do plano original, por refeição */
 dietaSug.bs=REF.map((_,i)=>Array.isArray(dietaSug.bs)&&typeof dietaSug.bs[i]==='string'?dietaSug.bs[i]:'');   /* trocas permitidas do plano base */
 dietaSug.e=REF.map((_,i)=>Array.isArray(dietaSug.e)&&typeof dietaSug.e[i]==='string'?dietaSug.e[i]:'');   /* fim de cada refeição */
 dietaSug.h=REF.map((_,i)=>Array.isArray(dietaSug.h)&&typeof dietaSug.h[i]==='string'?dietaSug.h[i]:'');   /* horário de cada refeição, ex.: 07:30 */
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const escD=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 /* sugestão do dia: roda pela lista do nutri, sem repetir em dias seguidos; troca = outro item da mesma lista */
+/* uma refeição do plano vira opções: grupos separados por "— ou —" e listas "A, B ou C". Cada dia usa uma opção e as outras viram troca. */
+function opcoesDe(c,extra){
+  const partes=c.split(' — '),head=partes[0].trim(),tail=partes.slice(1).join(' — ').trim();
+  let label='',lista=head;const m=head.match(/^([^:]{2,24}):\s*(.+)$/);if(m){label=m[1].trim();lista=m[2]}
+  let opts=[lista];
+  if(/\s+ou\s+/i.test(lista))opts=lista.split(/\s*,\s*|\s+ou\s+/i).map(x=>x.trim()).filter(Boolean);
+  ((extra||{})[nz(label||opts[0])]||[]).forEach(x=>{if(!opts.some(o=>nz(o)===nz(x)))opts.push(x)});
+  return {label,opts,tail};
+}
+function mapaTrocas(bs){
+  const mp={};String(bs||'').split(';').forEach(e=>{const m=e.match(/^\s*([^:]+):\s*(.+)$/);if(m)mp[nz(m[1].trim())]=m[2].split(/\s*,\s*|\s+ou\s+/i).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean)});
+  return mp;
+}
+function variarGrupo(g,k,extra){
+  const comps=g.split(/\s\+\s/).map(c=>c.trim()).filter(Boolean),trocas=[];
+  const t=comps.map((c,j)=>{
+    const o=opcoesDe(c,extra),n=o.opts.length,m=n?(k+j)%n:0,esc=o.opts[m]||c;
+    if(n>1){const outros=o.opts.filter((_,x)=>x!==m),txt=outros.slice(0,3).join(', ')+(outros.length>3?'…':'');trocas.push(comps.length===1&&!o.label?txt:esc+' → '+txt)}
+    return (o.label?o.label+': ':'')+esc+(o.tail?' — '+o.tail:'');
+  }).join(' + ');
+  return {t,trocas};
+}
 function sugerir(dia,i){
-  const p=dietaSug.m[i];if(!p.length){const b=dietaSug.b[i];return b?{t:b,s:dietaSug.bs[i]||''}:null}   /* sem lista de sugestões: repete o plano todo dia */
-  
-  const sem=Math.floor(Date.now()/604800000),n=p.length,k=(ORDEM.indexOf(dia)+sem*3+i)%n;
-  return {t:p[k],s:n>1?p[(k+1)%n]:''};
+  const m=dietaSug.m[i],b=dietaSug.b[i]||[],cand=m.length?m:b;
+  if(!cand.length)return null;
+  const sem=Math.floor(Date.now()/604800000),di=Math.max(0,ORDEM.indexOf(dia)),base=di+sem*3+i,k=base%cand.length;
+  const extra=m.length?{}:mapaTrocas(dietaSug.bs[i]),g=variarGrupo(cand[k],base,extra);
+  const outros=cand.filter((_,x)=>x!==k).map(x=>variarGrupo(x,base,extra).t);
+  let s=[...(outros.length?[outros.join(' · ')]:[]),...g.trocas].join(' · ');if(s.length>240)s=s.slice(0,237)+'…';
+  return {t:g.t,s};
 }
 function renderDieta(){
   const hj=new Date().getDay();
@@ -1555,7 +1598,7 @@ function aplicarTextoNutri(texto,modo){
   const r=parseCardapio(texto,modo==='plano'?'plano':'sug');
   if(!r.lidas)return null;
   let novas=0,celulas=0,mantidas=0;
-  if(modo==='plano')r.pool.forEach((l,i)=>{if(l.length){dietaSug.b[i]=l.join(' ou ');dietaSug.bs[i]=r.trocas[i].filter(Boolean).join('; ');novas++}});   /* plano original: vira o padrão de todos os dias */
+  if(modo==='plano')r.pool.forEach((l,i)=>{if(l.length){dietaSug.b[i]=l.slice();dietaSug.bs[i]=r.trocas[i].filter(Boolean).join('; ');novas++}});   /* plano original: vira o padrão de todos os dias */
   else r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
   Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
   let nHoras=0;(r.horas||[]).forEach((x,i)=>{if(x){dietaSug.h[i]=x;dietaSug.e[i]=(r.fins&&r.fins[i])||'';nHoras++}});
@@ -1565,7 +1608,7 @@ function aplicarTextoNutri(texto,modo){
   return {modo,lidas:r.lidas,horas:nHoras,novas,celulas,mantidas,preench,umaOpcao:r.pool.every(l=>l.length<=1)&&!Object.keys(r.dias).length};
 }
 function resumoNutri(x,origem){
-  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.modo==='plano'?'Coloquei o plano igual em todos os dias da semana (quando você enviar a lista de sugestões, passo a variar um prato por dia). ':x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com uma sugestão por dia, só com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+(x.horas?'. Anotei o horário de '+x.horas+(x.horas===1?' refeição':' refeições'):'')+'. Confira na tabela acima e ajuste se quiser.';
+  return '✔ '+origem+': '+x.lidas+' item(ns) lido(s). '+(x.modo==='plano'?'Montei a semana escolhendo uma opção por dia entre as que o nutri passou; as outras ficam em “Pode trocar por”. ':x.umaOpcao?'Cada refeição tinha uma só opção, então repeti igual em todos os dias. ':'Preenchi a semana com uma sugestão por dia, só com o que o nutri passou. ')+(x.preench+x.celulas)+' campo(s) preenchido(s)'+(x.mantidas?'; '+x.mantidas+' que você já tinha escrito foram mantidos':'')+(x.horas?'. Anotei o horário de '+x.horas+(x.horas===1?' refeição':' refeições'):'')+'. Confira na tabela acima e ajuste se quiser.';
 }
 async function pdfTexto(file){
   const lib=await carregarPdfJs();
@@ -1580,6 +1623,79 @@ async function pdfTexto(file){
   }
   return out;
 }
+/* ---------- ler foto, print ou PDF de imagem (OCR), tudo no navegador ---------- */
+const OCR={
+  lib:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',libSri:'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',
+  worker:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',workerSri:'sha384-zxn+VqofFzXpH99dUb3fa4ywoSBQJPy6/6oEaJHPlblZXr53a0g1Jl6720vgSzB7',
+  core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/tesseract-core-lstm.wasm.js',coreSri:'sha384-EKWY5JDwphQoyxhvYU7eaCcyQ0EdV6fZK3L2vzfZcv2ichRdNd6pSnyWPNv6fMuR',
+  lang:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/por@1.0.0/4.0.0_best_int'
+};
+async function carregarOcr(aviso){
+  if(!window.Tesseract){
+    aviso('Baixando o leitor de imagens (cerca de 6 MB, só na primeira vez)…');
+    await new Promise((ok,no)=>{const s=document.createElement('script');s.src=OCR.lib;s.integrity=OCR.libSri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>no(new Error('sem internet'));document.head.appendChild(s)});
+  }
+  const blob=async(url,sri)=>{const r=await fetch(url,{integrity:sri});if(!r.ok)throw new Error('sem internet');return URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}))};
+  const w=await blob(OCR.worker,OCR.workerSri),c=await blob(OCR.core,OCR.coreSri);
+  const PT={'loading tesseract core':'Preparando o leitor…','initializing tesseract':'Preparando o leitor…','loading language traineddata':'Baixando o idioma português…','initializing api':'Preparando o leitor…','recognizing text':'Lendo o texto'};
+  return window.Tesseract.createWorker('por',1,{workerPath:w,workerBlobURL:false,corePath:c+'#core.js',langPath:OCR.lang,
+    logger:m=>{if(m&&m.status)aviso((PT[m.status]||'Lendo…')+(m.status==='recognizing text'?' '+Math.round((m.progress||0)*100)+'%':''))}});
+}
+/* deixa a imagem mais fácil de ler: tamanho bom, tons de cinza e contraste */
+function prepararParaOcr(fonte,larg,alt){
+  const alvo=Math.min(2600,Math.max(1800,larg)),esc=alvo/larg,c=document.createElement('canvas');
+  c.width=Math.round(larg*esc);c.height=Math.round(alt*esc);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(fonte,0,0,c.width,c.height);
+  const im=x.getImageData(0,0,c.width,c.height),d=im.data,hist=new Uint32Array(256);let soma=0;
+  for(let i=0;i<d.length;i+=4){const g=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);d[i]=d[i+1]=d[i+2]=g;hist[g]++;soma+=g}
+  const total=d.length/4,escuro=soma/total<110;
+  let acum=0,lo=0,hi=255;for(let v=0;v<256;v++){acum+=hist[v];if(acum>=total*.02){lo=v;break}}
+  acum=0;for(let v=255;v>=0;v--){acum+=hist[v];if(acum>=total*.02){hi=v;break}}
+  const f=255/Math.max(1,hi-lo);
+  for(let i=0;i<d.length;i+=4){let g=(d[i]-lo)*f;g=g<0?0:g>255?255:g;if(escuro)g=255-g;d[i]=d[i+1]=d[i+2]=g}
+  x.putImageData(im,0,0);return c;
+}
+/* erros comuns do OCR em comidas e medidas: g lido como 9, I maiúsculo lido como l */
+function corrigirOcr(t){return t.replace(/(\d{2,3})9\)/g,'$1g)').replace(/(\d)9\b(?=\s*(?:ou|\n|$))/g,'$1g').replace(/\blogurte/g,'Iogurte').replace(/\blogurt/g,'Iogurt')}
+async function ocrCanvases(canvases,aviso){
+  const w=await carregarOcr(aviso);let texto='';
+  try{for(let i=0;i<canvases.length;i++){
+    if(canvases.length>1)aviso('Lendo a página '+(i+1)+' de '+canvases.length+'…');
+    const {data}=await w.recognize(canvases[i]);texto+=corrigirOcr(data.text)+'\n';
+  }}finally{try{await w.terminate()}catch(e){}}
+  return texto;
+}
+async function ocrDeImagem(file,aviso){
+  const bmp=await createImageBitmap(file);
+  const c=prepararParaOcr(bmp,bmp.width,bmp.height);try{bmp.close()}catch(e){}
+  return ocrCanvases([c],aviso);
+}
+async function ocrDePdf(file,aviso){
+  const lib=await carregarPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
+  const cs=[];
+  for(let i=1;i<=Math.min(doc.numPages,MAX_PAG);i++){
+    aviso('Abrindo a página '+i+'…');
+    const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=2000/v1.width,v=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:v}).promise;
+    cs.push(prepararParaOcr(c,c.width,c.height));
+  }
+  return ocrCanvases(cs,aviso);
+}
+/* PDF com texto: lê direto. PDF só de imagem, foto ou print: lê com OCR */
+async function textoDoArquivo(f,aviso){
+  const ehPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  if(ehPdf){
+    const t=await pdfTexto(f);
+    if(t.replace(/\s/g,'').length>=30)return {texto:t,via:'pdf'};
+    aviso('Esse PDF é uma imagem. Vou ler a imagem, pode levar um minuto…');
+    return {texto:await ocrDePdf(f,aviso),via:'ocr'};
+  }
+  aviso('Vou ler o texto da imagem, pode levar um minuto…');
+  return {texto:await ocrDeImagem(f,aviso),via:'ocr'};
+}
 $('#ds-plano').onclick=()=>{
   const x=aplicarTextoNutri($('#ds-cola').value,'plano');
   if(!x){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
@@ -1592,17 +1708,15 @@ $('#ds-org').onclick=()=>{
 };
 $('#ds-file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  const ehPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
-  if(!ehPdf){msgSug('Para eu ler sozinha, o arquivo precisa ser PDF com texto. Imagens eu não consigo ler: cole o texto abaixo.',true);e.target.value='';return}
-  msgSug('Lendo o PDF…');
+  msgSug('Lendo o arquivo…');
   try{
-    const t=await pdfTexto(f);
-    if(t.replace(/\s/g,'').length<30){msgSug('Esse PDF parece ser só uma imagem (sem texto), e eu não consigo ler imagens. Se você conseguir copiar o texto do PDF, cole abaixo e toque em Organizar.',true);e.target.value='';return}
-    $('#ds-cola').value=t.trim();
-    const x=aplicarTextoNutri(t);
-    msgSug(x?resumoNutri(x,'PDF lido'):'Li o PDF, mas não achei nomes de refeição (Café da manhã, Almoço, Jantar…). O texto que li está na caixa abaixo: ajuste e toque em Organizar.',!x);
+    const r=await textoDoArquivo(f,t=>msgSug(t));
+    if(r.texto.replace(/\s/g,'').length<30){msgSug('Não consegui ler texto nesse arquivo. Tente outro, ou cole o texto na caixa abaixo.',true);e.target.value='';return}
+    $('#ds-cola').value=r.texto.trim();
+    const x=aplicarTextoNutri(r.texto);
+    msgSug(x?resumoNutri(x,r.via==='ocr'?'Imagem lida':'PDF lido')+(r.via==='ocr'?' Como foi lido de uma imagem, confira os itens.':''):'Li o arquivo, mas não achei nomes de refeição (Café da manhã, Almoço, Jantar…). O texto que li está na caixa abaixo: ajuste e toque em Organizar como sugestões.',!x);
   }catch(err){
-    msgSug(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou cole o texto abaixo.':'Não consegui ler esse PDF. Tente outro ou cole o texto abaixo.',true);
+    msgSug(err&&err.message==='sem internet'?'Para ler imagens eu preciso de internet na primeira vez. Conecte-se e tente de novo, ou cole o texto abaixo.':'Não consegui ler esse arquivo. Tente outro ou cole o texto abaixo.',true);
   }
   e.target.value='';
 };
@@ -1680,13 +1794,13 @@ $('#d-file').onchange=async e=>{
     save('dieta_img',paginas.length===1?paginas[0]:paginas);
     showImg();
     let leitura='';
-    if(ehPdf){try{const tx=await pdfTexto(f);const tem=tx.replace(/\s/g,'').length>=30;
-      if(tem){$('#ds-cola').value=tx.trim();const xx=aplicarTextoNutri(tx,'plano');
-        leitura=xx?resumoNutri(xx,'PDF do plano lido'):'Li o PDF, mas não reconheci os nomes das refeições (Café da manhã, Almoço, Jantar…). O texto que li está na caixa de Sugestões do nutricionista, logo acima: ajuste e toque em Organizar, ou me mande esse texto.';
-      }else leitura='Esse PDF parece ser só uma imagem, sem texto, e eu ainda não consigo ler imagens. Digite o plano na tabela ou cole o texto na caixa de Sugestões do nutricionista.'}
-      catch(e){leitura='Guardei o plano, mas não consegui ler o texto dele.'}}
-    else leitura='Guardei a imagem, mas eu ainda não consigo ler texto de imagens. Digite o plano na tabela ou cole o texto na caixa de Sugestões do nutricionista.';
-    if(leitura){msgSug(leitura,!/lido/.test(leitura))}
+    try{
+      const r=await textoDoArquivo(f,t=>msgSug(t));
+      if(r.texto.replace(/\s/g,'').length<30)leitura='Guardei o plano, mas não consegui ler texto nele. Digite o plano na tabela ou cole o texto na caixa de Sugestões do nutricionista.';
+      else{$('#ds-cola').value=r.texto.trim();const xx=aplicarTextoNutri(r.texto,'plano');
+        leitura=xx?resumoNutri(xx,r.via==='ocr'?'Imagem do plano lida':'PDF do plano lido')+(r.via==='ocr'?' Como foi lido de uma imagem, confira os itens.':''):'Li o arquivo, mas não reconheci os nomes das refeições. O texto que li está na caixa de Sugestões do nutricionista, logo acima: confira, ajuste e toque em Organizar como plano.'}
+    }catch(err){leitura=err&&err.message==='sem internet'?'Guardei o plano, mas para ler imagens eu preciso de internet na primeira vez. Conecte-se e envie de novo.':'Guardei o plano, mas não consegui ler o texto dele.'}
+    if(leitura){msgSug(leitura,!/lid[oa]/.test(leitura))}
     msgPlano('✔ Plano guardado ('+paginas.length+(paginas.length===1?' página':' páginas')+')'+(total>paginas.length?'. O PDF tem '+total+' páginas e guardei as '+paginas.length+' primeiras.':'.'));
   }catch(err){
     msgPlano(err&&err.message==='sem internet'?'Para ler PDF eu preciso de internet. Conecte-se e tente de novo, ou envie como imagem (PNG/JPG).':'Não consegui ler esse arquivo. Tente outro PDF ou envie como imagem (PNG/JPG).',true);

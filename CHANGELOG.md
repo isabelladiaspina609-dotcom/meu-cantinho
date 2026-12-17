@@ -1,5 +1,21 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.9.0] — 2026-12-17
+### Plano: uma opção por dia e as outras como troca
+- Onde o nutricionista escreve **"A ou B"** (ou "— ou —", ou listas como "Arroz, Batata ou Abobrinha"), o app **escolhe uma opção por dia**, variando ao longo da semana, e coloca as **outras opções em "Pode trocar por"**. As "Alternativas" do plano (ex.: feijão: ervilha, grão-de-bico, lentilha) entram como trocas.
+- Funciona com o prato todo: cada item do almoço varia por conta própria (frango ou boi, arroz ou batata ou abobrinha, os legumes e as folhas), sempre só com o que o nutri liberou.
+- Todas as refeições, do café da manhã à ceia, entram na tabela.
+- Quando existe uma lista de sugestões, ela continua mandando.
+### Menu
+- Os itens do **Mais** agora seguem o mesmo padrão dos principais: mesma letra, mesmo tamanho, ícones de linha e mesmo espaçamento. Com o Mais aberto o menu **rola**, em vez de espremer os itens.
+
+## [4.8.0] — 2026-12-17
+### Leitura de foto, print e PDF de imagem
+- O app agora **lê o texto de fotos, prints e PDFs feitos de imagem** (OCR em português), tanto no envio do **Plano original** quanto na caixa de **Sugestões do nutricionista**. O resultado passa pelo mesmo leitor de plano: preenche a semana, os horários e o cronograma.
+- **Tudo no aparelho**: a imagem não é enviada para lugar nenhum. Na primeira vez baixa o leitor (cerca de 6 MB); o programa é verificado por assinatura de integridade (SRI), como o leitor de PDF, e o idioma vem de uma versão fixa e imutável.
+- A imagem é preparada antes da leitura (tamanho, tons de cinza, contraste, fundo escuro invertido) e há correções para erros comuns ("g" lido como "9", "Iogurte" lido com L).
+- Avisos de progresso ("Baixando o leitor…", "Lendo o texto 40%") e aviso para conferir os itens, já que leitura de imagem pode errar uma letra.
+
 ## [4.7.1] — 2026-12-17
 ### Leitor do plano do nutricionista entende o formato real
 - Títulos com **emojis** (🌅 Desjejum, ☀️ ALMOÇO, 🍎 LANCHE DA TARDE…) e com **barra** ("ALMOÇO | 12:00 às 12:30").
