@@ -1,5 +1,17 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.0.0] — 2026-12-17
+### Nova tela inicial (inspirada no modelo da Bella) e menu enxuto
+- **Início limpo** (padrão): saudação, frase do topo, **mural** e cartão **Frase do dia** (30 frases que giram por dia; usa a sua foto do topo, se houver). Os cartões antigos continuam disponíveis em **Configurações → Aparência → Tela inicial → Completa**.
+- **Mural do Início** (computador): duas molduras de polaroide e um **post-it com o seu recado**. Cada pessoa tem o seu: pode usar as próprias fotos, deixar as molduras com coraçõezinhos, mostrar só o recado ou esconder tudo.
+- **Foto de fundo** opcional: com ela, os cartões e o menu viram **vidro fosco**. Sem foto, fundo rosa com reflexo de luz de janela.
+- **Topo de vidro** (computador): busca que leva ao Espelho meu, data e hora, sino com o número de lembretes dos próximos 7 dias e atalho para as Configurações.
+- **Menu com 8 itens**: Início, Rotina, Beleza, Finanças, Receitas, Sonhos, Viagens e **Mais** (Espelho meu, Estilo & Closet, Alimentação, Saúde diária, Meu Diário, Inspirações, Metas & Futuro). Viagens passou a ter menu próprio. Nomes mais curtos.
+### Ideias já nas telas vazias
+- Em vez de um botão, as telas vazias (Meu livro de receitas, Looks, Ideias, Passeios, Presentes, Viagens e Wishlist de beleza) mostram **"Ideias para começar"**, com botão Adicionar (ou Ver e salvar). As ideias giram a cada dia.
+- **Fotos da internet** nas receitas (Wikimedia Commons) e nos destinos (Wikipédia). Só o nome do prato ou do lugar é consultado.
+- Novas chaves sincronizadas: `mural_f1`, `mural_f2`, `foto_fundo`.
+
 ## [3.5.0] — 2026-12-17
 ### Novo: Espelho meu
 - Nova tela **Espelho meu** (menu lateral, logo abaixo do Início): você escreve o que quer ("look para jantar", "passeio sozinha", "presente para mãe", "viagem de praia no frio", "receita com ovo") e ela mostra ideias, agrupadas por tela. **Adicionar** abre o editor já preenchido, para você conferir e salvar.

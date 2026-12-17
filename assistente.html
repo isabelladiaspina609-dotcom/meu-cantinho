@@ -6,7 +6,7 @@
 <title>Meu Cantinho</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="3.5.0">
+<meta name="app-version" content="4.0.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Cantinho">
@@ -215,6 +215,55 @@
   .mc-img{position:relative;aspect-ratio:4/5;background:var(--accent2);display:grid;place-items:center;overflow:hidden}
   .mc-img>img{width:100%;height:100%;object-fit:cover;display:block}
   .mc-0{font-size:46px;opacity:.55}
+  /* menu: 7 itens + "Mais" */
+  .side .mais-box{display:none}
+  .side.mais-on .mais-box{display:block}
+  .nv-mais{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;font:inherit;color:var(--ink);padding:10px 14px;border-radius:14px;cursor:pointer;text-align:left}
+  .nv-mais i{width:20px;text-align:center;font-style:normal;opacity:.8}
+  .nv-mais:hover{background:rgba(255,255,255,.35)}
+  .side.mais-on .nv-mais{background:rgba(255,255,255,.35)}
+  .side .mais-box .nv{padding-left:24px;font-size:.94em}
+  /* topo de vidro (só computador): data/hora, sino e perfil */
+  .pilula{display:none}
+  .mural{display:none}
+  @media(min-width:1001px){
+    .pilula{display:flex;align-items:center;gap:6px;position:absolute;top:14px;right:30px;z-index:3;padding:5px 8px 5px 16px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(var(--sh),.12)}
+    .pilula #pl-hora{font-size:14px;color:var(--ink);margin-right:6px;white-space:nowrap}
+    .pilula button{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);cursor:pointer;font-size:15px;padding:0}
+    .pilula #pl-n{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;border-radius:9px;background:var(--accent);color:#fff;font-size:10.5px;line-height:16px;text-align:center;padding:0 3px}
+    body[data-tela=inicio] .hero.com-mural{min-height:230px}
+    body[data-tela=inicio] .hero.com-mural .mural{display:flex}
+    body[data-tela=inicio] .hero.com-mural svg.deco{display:none}
+  }
+  .mural{position:absolute;right:36px;top:64px;gap:14px;align-items:flex-start;pointer-events:none}
+  .pol{position:relative;width:96px;background:#fff;padding:6px 6px 22px;border-radius:3px;box-shadow:0 8px 18px rgba(var(--sh),.28);transform:rotate(-4deg)}
+  .pol+.pol{transform:rotate(3deg);margin-top:14px}
+  .pol::before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .pol .ph{width:100%;aspect-ratio:1;background:var(--accent2) center/cover no-repeat;display:grid;place-items:center;color:var(--accent);font-size:28px}
+  .postit{width:124px;min-height:116px;box-sizing:border-box;background:#fff8df;padding:16px 12px 12px;transform:rotate(2deg);box-shadow:0 8px 18px rgba(var(--sh),.22);font-family:Georgia,"Times New Roman",serif;font-style:italic;text-align:center;white-space:pre-line;color:var(--ink);align-self:flex-end;display:grid;place-items:center;font-size:17px;line-height:1.35}
+  /* com foto de fundo: tudo vira vidro fosco */
+  body.com-fundo{background:linear-gradient(rgba(255,247,249,.36),rgba(255,247,249,.56)),var(--fundo-img) center/cover fixed!important}
+  body.com-fundo .card{background:rgba(255,255,255,.58)!important;backdrop-filter:blur(14px) saturate(1.15)}
+  body.com-fundo .side{background:rgba(255,236,242,.55)!important;backdrop-filter:blur(16px) saturate(1.1)}
+  body.com-fundo .appbar{background:rgba(255,255,255,.6);backdrop-filter:blur(12px)}
+  /* tela inicial limpa (padrão): só saudação, mural e frase do dia */
+  html[data-inicio=limpa] #inicio .hello,html[data-inicio=limpa] #i-tiles,html[data-inicio=limpa] #i-dash{display:none!important}
+  html[data-inicio=completa] #frase-dia{display:none}
+  .frase-dia{display:flex;align-items:center;gap:16px;max-width:720px;margin-left:auto;padding:16px 22px!important;border-radius:26px!important}
+  .frase-dia b{font-size:13px;letter-spacing:.04em;color:var(--accent);font-weight:600}
+  .frase-dia p{margin:4px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--ink)}
+  .fd-ph{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent2) center/cover no-repeat;display:grid;place-items:center;color:var(--accent);font-size:26px;border:3px solid rgba(255,255,255,.8)}
+  .busca-topo{display:none}
+  @media(min-width:1001px){
+    .hero{padding-top:78px}
+    .busca-topo{display:flex;align-items:center;gap:8px;position:absolute;top:14px;left:36px;width:min(420px,38vw);z-index:3;padding:4px 6px 4px 16px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(var(--sh),.12)}
+    .busca-topo input{flex:1;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);outline:none;padding:8px 4px;min-width:0}
+    .busca-topo button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);cursor:pointer;color:var(--accent);padding:0}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero{min-height:300px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero h1{font-size:60px}
+    html[data-inicio=limpa] body[data-tela=inicio] .hero .tag{font-size:22px;max-width:420px}
+  }
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.26) 40% 47%,transparent 47% 58%,rgba(255,255,255,.16) 58% 63%,transparent 63%)}
   .esp-h{margin:0 0 10px;font-size:15px}
   .esp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
   .esp-c{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.6)}
@@ -378,7 +427,7 @@
   }
 </style>
 </head>
-<body>
+<body data-tela="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="bow" viewBox="0 0 120 70">
     <path d="M60 35C40 3 4 6 8 32C11 58 42 56 60 35Z" style="fill:var(--bow1,#f4aabd);stroke:var(--accent,#d9738f)" stroke-width="2"/>
@@ -391,19 +440,23 @@
 <aside class="side">
   <div class="logo"><svg viewBox="0 0 120 70"><use href="#bow" width="120" height="70"/></svg>meu<br>cantinho ♡</div>
   <button class="nv on" data-g="inicio"><i>⌂</i>Início</button>
-  <button class="nv" data-g="espelho"><i>✧</i>Espelho meu</button>
-  <button class="nv" data-g="beleza"><i>✧</i>Beleza &amp; Autocuidado</button>
-  <button class="nv" data-g="estilo"><i>❦</i>Estilo &amp; Closet</button>
-  <button class="nv" data-g="alimentacao"><i>❀</i>Alimentação</button>
+  <button class="nv" data-g="organizacao"><i>▦</i>Rotina</button>
+  <button class="nv" data-g="beleza"><i>✧</i>Beleza</button>
+  <button class="nv" data-g="financeiro"><i>❖</i>Finanças</button>
   <button class="nv" data-g="receitas"><i>✿</i>Receitas</button>
-  <button class="nv" data-g="financeiro"><i>❖</i>Financeiro</button>
-  <button class="nv" data-g="organizacao"><i>▦</i>Organização</button>
-  <button class="nv" data-g="diario"><i>✎</i>Meu Diário</button>
-  <button class="nv" data-g="saude"><i>✚</i>Saúde diária</button>
-  <button class="nv" data-g="sonhos"><i>✦</i>Date With Myself</button>
-  <button class="nv" data-g="inspiracoes"><i>❥</i>Inspirações</button>
+  <button class="nv" data-g="sonhos"><i>✦</i>Sonhos</button>
+  <button class="nv" data-g="viagens"><i>✈</i>Viagens</button>
+  <button class="nv-mais" id="nv-mais" type="button" aria-expanded="false"><i>···</i>Mais</button>
+  <div class="mais-box">
+    <button class="nv" data-g="espelho"><i>✧</i>Espelho meu</button>
+    <button class="nv" data-g="estilo"><i>❦</i>Estilo &amp; Closet</button>
+    <button class="nv" data-g="alimentacao"><i>❀</i>Alimentação</button>
+    <button class="nv" data-g="saude"><i>✚</i>Saúde diária</button>
+    <button class="nv" data-g="diario"><i>✎</i>Meu Diário</button>
+    <button class="nv" data-g="inspiracoes"><i>❥</i>Inspirações</button>
+    <button class="nv" data-g="metas"><i>◎</i>Metas &amp; Futuro</button>
+  </div>
   <hr>
-  <button class="nv" data-g="metas"><i>◎</i>Metas &amp; Futuro</button>
   <button class="nv" data-g="config"><i>⚙</i>Configurações</button>
   <button class="nv" data-g="admin" id="nv-admin" style="display:none"><i>♛</i>Administração</button>
   <div class="motto">sonhe, cuide,<br>conquiste ♡</div>
@@ -414,6 +467,9 @@
   <b id="ab-titulo">Meu Cantinho ♡</b>
 </div>
 <header class="hero">
+  <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true">🔍</span><input id="bt-in" placeholder="Pedir ideias ao Espelho meu…" aria-label="Pedir ideias ao Espelho meu"><button type="submit" aria-label="Buscar">➜</button></form>
+  <div class="pilula" id="pilula"><span id="pl-hora"></span><button type="button" id="pl-sino" aria-label="Ver lembretes">🔔<b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações">👤</button></div>
+  <div class="mural" id="mural" aria-hidden="true"></div>
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
   <div class="date" id="hoje"></div>
   <h1 id="ola">Olá! ♡</h1>
@@ -432,6 +488,7 @@
 
 <!-- ========== INÍCIO ========== -->
 <section id="inicio" class="on">
+  <div class="card frase-dia" id="frase-dia"><div class="fd-ph" id="fd-ph">♡</div><div><b>Frase do dia</b><p id="fd-txt"></p></div></div>
   <div class="hello"><b>♥ Seu cantinho de hoje</b><i>Pequenos passos, grandes mudanças.</i>Organize seu dia e acompanhe suas conquistas.</div>
   <div class="tiles" id="i-tiles"></div>
   <div class="dash" id="i-dash"></div>
@@ -703,6 +760,19 @@
     <button class="btn ghost" id="foto-rm">Remover foto</button>
   </div>
   <div class="hint">A foto aparece no topo, no lugar do laço, e fica guardada só na sua conta. Ela é cortada em quadrado e reduzida automaticamente.</div>
+  <div class="hint" style="margin:18px 0 6px">Mural do Início <small>(aparece no computador)</small></div>
+  <label class="ed-f" style="margin-bottom:14px"><span class="ed-l">Tela inicial</span><select id="cf-ini"><option value="limpa">Limpa (saudação, mural e frase do dia)</option><option value="completa">Completa (com todos os cartões)</option></select></label>
+  <label class="ed-f"><span class="ed-l">O que mostrar no mural</span><select id="mu-modo"><option value="coracoes">Molduras com coraçõezinhos (sem fotos)</option><option value="polaroides">Polaroides com as minhas fotos</option><option value="recado">Só o recado</option><option value="nenhum">Nada</option></select></label>
+  <label style="display:block;margin-top:10px">Recado do post-it <textarea id="mu-recado" rows="3" maxlength="60" style="width:100%;margin-top:4px" placeholder="Sonhe&#10;Planeje&#10;Conquiste"></textarea></label>
+  <div id="mu-fotos" style="margin-top:10px">
+    <div class="row" style="align-items:center"><span class="hint" style="margin:0;min-width:86px">Polaroide 1</span><input type="file" id="mu-f1" accept="image/*"></div>
+    <div class="row" style="align-items:center;margin-top:6px"><span class="hint" style="margin:0;min-width:86px">Polaroide 2</span><input type="file" id="mu-f2" accept="image/*"></div>
+    <button class="btn ghost" id="mu-rm" style="margin-top:6px">Remover as fotos dos polaroides</button>
+  </div>
+  <div class="hint">O recado e as fotos são só seus: cada pessoa tem o seu mural. Quem não quiser fotos pode deixar as molduras com coração ou esconder o mural.</div>
+  <div class="hint" style="margin:18px 0 6px">Foto de fundo</div>
+  <div class="row" style="align-items:center"><input type="file" id="fd-file" accept="image/*"><button class="btn ghost" id="fd-rm">Remover fundo</button></div>
+  <div class="hint">Com uma foto de fundo, os cartões e o menu viram vidro fosco. Prefira uma foto clara e sem texto. Ela é reduzida automaticamente e fica guardada só na sua conta.</div>
 </div>
 <div class="card">
   <h2>Perfil</h2>
@@ -928,7 +998,7 @@ async function initStorage(){
   }
 }
 const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp'];
-const KEYS=['gastos','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const KEYS=['gastos','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -954,7 +1024,8 @@ const GROUPS={
   alimentacao:[['dieta','Plano alimentar']],
   receitas:[['mod:rec','Meu livro'],['mod:gela','O que tenho na geladeira?'],['mod:prontas','Receitas prontas'],['mod:lcomp','Lista de compras']],
   financeiro:[['gastos','Gastos'],['mod:comp','Compras'],['desejos','Lista de desejos']],
-  organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes'],['mod:viag','Viagens']],
+  organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes']],
+  viagens:[['mod:viag','Viagens']],
   diario:[['notas','Meu diário'],['mod:memo','Memórias'],['mod:peq','Pequenas coisas'],['mod:cartas','Cartas ao futuro']],
   saude:[['enxaqueca','Meu dia & sintomas'],['remedios','Remédios']],
   sonhos:[['mod:dwmpl','Passeios'],['mod:dwmid','Ideias'],['locais','Lugares'],['mod:dwmexp','Experiências'],['filmes','Filmes e séries']],
@@ -969,6 +1040,8 @@ function showSec(id,g){
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===sid));
   document.querySelectorAll('.side .nv').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
   const btnG=[...document.querySelectorAll('.side .nv')].find(b=>b.dataset.g===g);
+  document.body.dataset.tela=id;
+  if(btnG&&btnG.closest('.mais-box'))maisAbrir(true);
   $('#ab-titulo').textContent=g==='inicio'||!btnG?'Meu Cantinho ♡':btnG.lastChild.textContent.trim();
   menu(false);
   const subs=GROUPS[g];
@@ -980,6 +1053,8 @@ function showSec(id,g){
   scrollTo(0,0);
 }
 document.querySelectorAll('.side .nv').forEach(b=>b.onclick=()=>showSec(GROUPS[b.dataset.g][0][0],b.dataset.g));
+function maisAbrir(on){const s=$('.side');s.classList.toggle('mais-on',on);$('#nv-mais').setAttribute('aria-expanded',on?'true':'false')}
+$('#nv-mais').onclick=()=>maisAbrir(!$('.side').classList.contains('mais-on'));
 /* menu lateral (gaveta) no celular */
 function menu(on){$('.side').classList.toggle('open',on);$('#scrim').classList.toggle('on',on)}
 $('#menu-btn').onclick=()=>menu(true);
@@ -1414,6 +1489,55 @@ function aplicarFoto(){
   if(f){img.src=f;prev.src=f}
   if(deco)deco.style.display=f?'none':'';
 }
+/* ---- mural do Início (polaroides + post-it), foto de fundo, relógio, sino e frase do dia ---- */
+const RECADO_PADRAO='Sonhe\nPlaneje\nConquiste ♡';
+const FRASES_DIA=['Você já conquistou tanto, e ainda vai conquistar muito mais.','Um passo de cada vez já é caminhar.','Descansar também faz parte do plano.','Cuidar de você não é luxo, é base.','Hoje basta fazer o seu melhor possível.','Você não precisa ter tudo resolvido para seguir em frente.','Pequenos hábitos constroem grandes mudanças.','Seja gentil com você, como seria com uma amiga.','Respire fundo: um dia de cada vez.','O que você planta com carinho floresce.','Você é capaz de mais do que imagina.','Celebre o que já deu certo.','Organizar o dia é um jeito de se cuidar.','Beba água, alongue o corpo, sorria um pouco.','Seus sonhos merecem um lugar na agenda.','Progresso não precisa ser perfeito.','Escolha hoje algo que te faça bem.','Nem toda pressa leva a algum lugar bom.','Você merece a calma que oferece aos outros.','Comece pequeno, mas comece.','Seu ritmo é o ritmo certo.','Dias leves também são conquistas.','Confie no seu caminho.','Faça algo bonito para você hoje.','O cuidado de hoje é a leveza de amanhã.','Está tudo bem recomeçar quantas vezes precisar.','Valorize a mulher que você está se tornando.','Um café quentinho e um respiro valem ouro.','Sua história está sendo escrita, e é linda.','Que o seu dia seja leve, produtivo e cheio de coisas boas.'];
+function aplicarMural(){
+  const mu=config.mural||{},modo=mu.modo||'coracoes',recado=(mu.recado!==undefined?mu.recado:RECADO_PADRAO).trim();
+  const f1=load('mural_f1',null),f2=load('mural_f2',null),el=$('#mural'),hero=document.querySelector('.hero');
+  const pol=f=>`<div class="pol"><div class="ph" ${f&&modo==='polaroides'?`style="background-image:url('${f}')"`:''}>${f&&modo==='polaroides'?'':'♡'}</div></div>`;
+  let h='';
+  if(modo==='polaroides'||modo==='coracoes')h+=pol(f1)+pol(f2);
+  if(modo!=='nenhum'&&recado)h+=`<div class="postit">${escD(recado)}</div>`;
+  el.innerHTML=h;hero.classList.toggle('com-mural',!!h);
+  $('#mu-modo').value=modo;$('#mu-recado').value=mu.recado!==undefined?mu.recado:RECADO_PADRAO;
+  $('#mu-fotos').style.display=modo==='polaroides'?'block':'none';
+  document.documentElement.dataset.inicio=config.inicio==='completa'?'completa':'limpa';
+  $('#cf-ini').value=config.inicio==='completa'?'completa':'limpa';
+  const fto=load('foto_topo',null),ph=$('#fd-ph');
+  ph.style.backgroundImage=fto?`url("${fto}")`:'';ph.textContent=fto?'':'♡';
+  $('#fd-txt').textContent=FRASES_DIA[Math.floor(Date.now()/86400000)%FRASES_DIA.length];
+}
+function aplicarFundo(){
+  const f=load('foto_fundo',null);
+  document.body.classList.toggle('com-fundo',!!f);
+  document.body.style.setProperty('--fundo-img',f?`url("${f}")`:'none');
+}
+$('#cf-ini').onchange=e=>{config.inicio=e.target.value;save('config',config);aplicarMural()};
+$('#mu-modo').onchange=e=>{config.mural=Object.assign({},config.mural,{modo:e.target.value});save('config',config);aplicarMural()};
+$('#mu-recado').oninput=e=>{config.mural=Object.assign({},config.mural,{recado:e.target.value});save('config',config);aplicarMural()};
+[['mu-f1','mural_f1'],['mu-f2','mural_f2']].forEach(([id,k])=>$('#'+id).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{save(k,await imagemParaJpeg(f,520,.75));aplicarMural()}catch{alert('Não consegui abrir essa imagem. Tente outra (JPG ou PNG).')}
+  e.target.value='';
+});
+$('#mu-rm').onclick=()=>{removeKey('mural_f1');removeKey('mural_f2');aplicarMural()};
+$('#fd-file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{save('foto_fundo',await imagemParaJpeg(f,1400,.6));aplicarFundo()}catch{alert('Não consegui abrir essa imagem. Tente outra (JPG ou PNG).')}
+  e.target.value='';
+};
+$('#fd-rm').onclick=()=>{removeKey('foto_fundo');aplicarFundo()};
+function atualizarPilula(){
+  const d=new Date();
+  $('#pl-hora').textContent=cap(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  let n=0;try{n=lembretes().filter(x=>x.n<=7).length}catch(e){}
+  const b=$('#pl-n');b.hidden=!n;b.textContent=n>9?'9+':n;
+}
+$('#pl-sino').onclick=()=>showSec('inicio','inicio');
+$('#pl-perfil').onclick=()=>showSec('config','config');
+$('#busca-topo').onsubmit=e=>{e.preventDefault();const q=$('#bt-in').value.trim();$('#bt-in').value='';irParaEspelho(q)};
+setInterval(atualizarPilula,30000);
 $('#cf-frase').value=config.frase||'';
 $('#cf-frase').oninput=e=>{config.frase=e.target.value;save('config',config);saudacao()};
 $('#foto-file').onchange=e=>{
@@ -1963,9 +2087,9 @@ function renderModuloLista(){
   if(M.vista==='cal'){renderCalendario(box,todos);return}
   const l=ordenar(M,filtrar(M,todos));
   if(!l.length){
-    const pedir=!todos.length&&ESP_Q[modAtual];
-    box.innerHTML=`<div class="card" style="text-align:center;color:var(--muted)">${todos.length?'Nada por aqui com esse filtro.':esc(M.vazio||'Nada por aqui ainda.')}${pedir?`<div style="margin-top:10px"><button class="btn ghost" id="pedir-esp">✧ Pedir ideias ao Espelho meu</button></div>`:''}</div>`;
-    const pb=$('#pedir-esp');if(pb)pb.onclick=()=>irParaEspelho(ESP_Q[modAtual]);
+    const ideias=!todos.length?ideiasVazias(modAtual):'';
+    box.innerHTML=`<div class="card" style="text-align:center;color:var(--muted)">${todos.length?'Nada por aqui com esse filtro.':esc(M.vazio||'Nada por aqui ainda.')}</div>`+ideias;
+    if(ideias)ligarIdeiasVazias(box,modAtual);
     return;
   }
   let h='';
@@ -2514,7 +2638,7 @@ function mostrarEspelho(){
     const i=espRes.push({e})-1,M=MODS[e.mod];
     return `<div class="esp-c"><div class="esp-ph" data-w="${esc(e.wiki||'')}"></div><div class="esp-b"><b>${esc(e.nome)}</b>${e.nota?`<small>${esc(e.nota)}</small>`:''}<span class="esp-m">${esc(M.t)}${e.cat?' · '+esc(e.cat):''}</span></div><button class="btn" data-add="${i}">Adicionar</button></div>`;
   };
-  const cartaoR=(ri)=>{const p=PRONTAS[ri],i=espRes.push({rec:ri})-1;return `<div class="esp-c"><div class="esp-b"><b>${esc(p.nome)}</b><small>${p.tempo} min · ${esc(p.rend)}</small><span class="esp-m">Receitas · ${esc(p.cat)}</span></div><button class="btn ghost" data-rec="${i}">Ver receita</button></div>`};
+  const cartaoR=(ri)=>{const p=PRONTAS[ri],i=espRes.push({rec:ri})-1;return `<div class="esp-c"><div class="esp-ph" data-prato="${esc(p.nome)}"></div><div class="esp-b"><b>${esc(p.nome)}</b><small>${p.tempo} min · ${esc(p.rend)}</small><span class="esp-m">Receitas · ${esc(p.cat)}</span></div><button class="btn ghost" data-rec="${i}">Ver receita</button></div>`};
   let h='';
   if(q&&!r.itens.length&&!r.receitas.length)h+=`<div class="card" style="color:var(--muted)">Não achei uma ideia pronta para “${esc(q)}”. Tente palavras como <i>look, passeio, presente, viagem, praia, frio, receita, beleza</i> — ou use os links de busca abaixo.</div>`;
   if(!q)h+=`<div class="hint" style="margin:6px 4px">Ideias de hoje</div>`;
@@ -2535,7 +2659,7 @@ function mostrarEspelho(){
     const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]==='mod:'+m));
     showSec('mod:'+m,g);abrirEditor(m,null,extra);
   };
-  espFotosWiki(box);
+  espFotosWiki(box);espFotosPratos(box);
 }
 async function espFotosWiki(box){
   for(const ph of [...box.querySelectorAll('.esp-ph[data-w]')].filter(x=>x.dataset.w).slice(0,8)){
@@ -2546,6 +2670,57 @@ async function espFotosWiki(box){
     }catch(e){}
   }
 }
+/* ---------- ideias já na tela vazia (receitas com foto da internet, looks, passeios, presentes, destinos, beleza) ---------- */
+const FOTO_CACHE=(()=>{try{return JSON.parse(localStorage.getItem('cache_fotos')||'{}')}catch{return {}}})();
+async function fotoDoPrato(nome){
+  if(FOTO_CACHE[nome])return FOTO_CACHE[nome];
+  const n=norm(nome).split(/\s+/);
+  for(const q of [...new Set([nome,n.slice(0,2).join(' '),n[0]])]){
+    try{
+      const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json&origin=*');
+      if(!r.ok)continue;
+      const pg=Object.values(((await r.json()).query||{}).pages||{}).sort((a,b)=>a.index-b.index);
+      const u=pg.map(x=>x.imageinfo&&x.imageinfo[0]&&x.imageinfo[0].thumburl).find(x=>x&&/^https:\/\/upload\.wikimedia\.org\//.test(x));
+      if(u){FOTO_CACHE[nome]=u;try{localStorage.setItem('cache_fotos',JSON.stringify(FOTO_CACHE))}catch{}return u}
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,300));
+  }
+  return '';
+}
+async function espFotosPratos(box){
+  for(const ph of [...box.querySelectorAll('.esp-ph[data-prato]')].slice(0,8)){
+    const u=await fotoDoPrato(ph.dataset.prato);
+    if(u&&ph.isConnected)ph.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+    await new Promise(r=>setTimeout(r,250));
+  }
+}
+const IV_FONTE={looks:'looks',dwmid:'dwmid',dwmpl:'dwmid',pres:'pres',viag:'viag',bwish:'bwish'};
+let ivLista=[];
+function ideiasVazias(m){
+  ivLista=[];const dia=Math.floor(Date.now()/86400000);
+  const gira=(a,k)=>{const i=(dia*k)%a.length;return [...a.slice(i),...a.slice(0,i)].slice(0,6)};
+  let cards='';
+  if(m==='rec'){
+    cards=gira(PRONTAS.map((_,i)=>i),5).map(i=>{const p=PRONTAS[i],k=ivLista.push({rec:i})-1;return `<div class="esp-c"><div class="esp-ph" data-prato="${esc(p.nome)}"></div><div class="esp-b"><b>${esc(p.nome)}</b><small>${p.tempo} min · ${esc(p.rend)}</small><span class="esp-m">${esc(p.cat)}</span></div><button class="btn ghost" data-iv="${k}">Ver e salvar</button></div>`}).join('');
+  }else if(IV_FONTE[m]){
+    cards=gira(ESP.filter(e=>e.mod===IV_FONTE[m]),3).map(e=>{const k=ivLista.push({e})-1;return `<div class="esp-c"><div class="esp-ph" data-w="${esc(e.wiki||'')}"></div><div class="esp-b"><b>${esc(e.nome)}</b>${e.nota?`<small>${esc(e.nota)}</small>`:''}${e.cat?`<span class="esp-m">${esc(e.cat)}</span>`:''}</div><button class="btn" data-iv="${k}">Adicionar</button></div>`}).join('');
+  }
+  if(!cards)return '';
+  return `<div class="card"><h3 class="esp-h">Ideias para começar</h3><div class="esp-l">${cards}</div><div class="row" style="margin-top:12px"><button class="btn ghost" id="iv-mais">✧ Ver mais ideias no Espelho meu</button></div>${m==='rec'||m==='viag'?'<div class="hint" style="margin-top:8px">As fotos vêm da internet (Wikimedia/Wikipédia). Só o nome do prato ou do lugar é consultado.</div>':''}</div>`;
+}
+function ligarIdeiasVazias(box,m){
+  const mais=box.querySelector('#iv-mais');if(mais)mais.onclick=()=>irParaEspelho(ESP_Q[m]||'');
+  box.onclick=ev=>{
+    const b=ev.target.closest('[data-iv]');if(!b)return;
+    const x=ivLista[+b.dataset.iv];
+    if(x.rec!==undefined){verReceita(PRONTAS[x.rec],true);return}
+    const e=x.e,extra={nome:e.nome};
+    if(e.cat&&(MODS[m].cats||[]).includes(e.cat))extra.cat=e.cat;
+    if(m==='looks'&&e.nota)extra.nota=e.nota;
+    abrirEditor(m,null,extra);
+  };
+  espFotosPratos(box);espFotosWiki(box);
+}
 function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho()}
 
 /* ---------- lembretes (aparecem no Início) ---------- */
@@ -2554,7 +2729,7 @@ function lembretes(){
   load('m_docs',[]).forEach(x=>{if(x.venc){const n=diffD(HJ,x.venc);if(n<=(+x.antes||30))add(x.venc,'📄 '+x.nome+(n<0?' venceu':' vence'),'mod:docs','organizacao')}});
   load('m_datas',[]).forEach(x=>{if(x.data){const d=proxAnual(x.data),n=diffD(HJ,d);if(n<=(+x.antes||14))add(d,'🎂 '+x.nome+(x.pessoa?' ('+x.pessoa+')':''),'mod:datas','organizacao')}});
   load('m_bcal',[]).forEach(x=>{if(x.data&&!x.feito){const n=diffD(HJ,x.data);if(n<=(+x.antes||1))add(x.data,'💅 '+x.nome+(x.hora?' às '+x.hora:''),'mod:bcal','beleza')}});
-  load('m_viag',[]).forEach(x=>{if(x.ini&&x.status!=='Concluída'){const n=diffD(HJ,x.ini);if(n>=0&&n<=30)add(x.ini,'✈️ Viagem: '+x.nome,'mod:viag','organizacao')}});
+  load('m_viag',[]).forEach(x=>{if(x.ini&&x.status!=='Concluída'){const n=diffD(HJ,x.ini);if(n>=0&&n<=30)add(x.ini,'✈️ Viagem: '+x.nome,'mod:viag','viagens')}});
   load('m_pres',[]).forEach(x=>{if(x.quando&&x.status!=='Entregue'){const n=diffD(HJ,x.quando);if(n<=7)add(x.quando,'🎁 '+x.nome+' para '+x.pessoa,'mod:pres','organizacao')}});
   load('m_comp',[]).forEach(x=>{if(x.prazo&&x.status==='Entregue'){const n=diffD(HJ,x.prazo);if(n>=0&&n<=5)add(x.prazo,'📦 Prazo de troca: '+x.nome,'mod:comp','financeiro')}});
   load('m_cartas',[]).forEach(x=>{if(x.abrir&&x.abrir<=HJ&&!x.lida)add(x.abrir,'💌 Uma carta para você já pode ser aberta','mod:cartas','diario')});
@@ -2672,7 +2847,7 @@ if(sb&&lsGet('_nuvem')==='1'){
 }
 
 renderGastos();renderDieta();showImg();renderAgenda();renderCiclo();renderBeleza();renderNotas();renderDesejos();
-aplicarTema();aplicarFoto();
+aplicarTema();aplicarFoto();aplicarMural();aplicarFundo();atualizarPilula();
 if(config._m){delete config._m;save('config',config)}
 saudacao();renderCapilar();renderMetas();renderSaude();renderRemedios();filmes.r();locais.r();renderInicio();
 if(!config.ok&&!config.nome)boasVindas();   /* primeira entrada de uma conta nova: cada pessoa escolhe nome, limite, tema… */
