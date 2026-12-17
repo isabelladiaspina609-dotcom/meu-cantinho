@@ -1,5 +1,13 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [2.1.1] — 2026-12-17
+### Corrigido: espaço vazio na tela
+- O conteúdo tinha largura máxima de 1100 px, o que deixava uma faixa rosa vazia à direita em telas largas (570 px numa tela de 1920 px). Agora ele **ocupa toda a largura** disponível.
+- O painel do Início distribui os cartões sozinho em quantas colunas couberem (4 em tela grande).
+- **Configurações** e **Administração** passaram a usar colunas que se ajustam à tela (3 em tela grande, 1 no celular), para os cartões não ficarem esticados.
+- Em telas largas, os campos de texto de uma linha têm largura máxima, para não ficarem gigantes.
+- Verificado em 1920, 1536, 1366, 1024, 768 e 375 px, em todas as telas: sem faixa vazia e sem barra de rolagem lateral.
+
 ## [2.1.0] — 2026-12-17
 ### Adicionado: Aparência (Configurações)
 - **Temas de cores:** Rosa (padrão), Lilás, Pêssego, Menta e Céu. Mudam menu lateral, fundo, cartões, laço, calendário e a cor do navegador no celular. A escolha fica salva na conta.
