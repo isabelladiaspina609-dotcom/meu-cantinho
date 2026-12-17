@@ -1,5 +1,45 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [3.1.0] — 2026-12-17
+### Visual: o meio termo entre delicado e elegante
+- **Novo tema padrão "Rosé":** rosé poeirento, creme e marfim, com vinho no texto e um fio **dourado** de detalhe. O rosa antigo continua disponível como tema **"Menininha"**. Quem já usava o app é mudada para o Rosé uma única vez e pode voltar quando quiser.
+- **Enfeites discretos (padrão):** sem laço grande no topo, sem corações espalhados, sem emoji no começo dos títulos, logo em letras espaçadas com fio dourado, título "Olá" sem itálico, cartões com cantos e sombras mais suaves, cartão de boas-vindas escondido.
+- Opção **Enfeites: Românticos** em Configurações → Aparência, para voltar aos laços, corações e emojis.
+- O título da aba do navegador perdeu o emoji.
+
+### Adicionado: Meu Livro de Receitas (módulo 14)
+- **Menu "Receitas":** Meu livro, O que tenho na geladeira?, Receitas prontas e Lista de compras.
+- **Meu livro:** receitas com foto, categoria, tempo de preparo, dificuldade, rendimento, **ingredientes com quantidade**, **modo de preparo em passos numerados**, avaliação ★, favoritas ♥ e anotações. Tela de leitura com ingredientes que você vai marcando enquanto cozinha.
+- **Busca por nome ou ingrediente** (também nas listas de ingredientes) e **filtros de tempo** (até 15 min, 30 min, 1 h, mais de 1 h) e **dificuldade**, além das categorias.
+- **O que tenho na geladeira?:** você informa os ingredientes (digitando ou tocando nas sugestões) e recebe receitas do seu livro e do catálogo, ordenadas pelas que exigem menos compras. Entende plural ("ovos"), sinônimos ("espaguete" = macarrão) e produtos compostos (leite ≠ leite condensado). Modos: posso fazer agora, faltam até 2, qualquer uma. Opção de já ter sal, água, óleo e pimenta. Botão "🛒 O que falta".
+- **Receitas prontas:** catálogo embutido, em português, com 30 receitas clássicas. Funciona sem internet e sem enviar nada para fora. Toque para ler e salve no seu livro.
+- **Lista de compras:** itens com quantidade, setor e origem, marcar comprados, limpar comprados e **integração**: botão "Lista de compras" em qualquer receita e "O que falta" na geladeira (sem duplicar itens).
+- Planejamento de API externa: não necessária por ora. Uma receita online (ex.: TheMealDB, em inglês) fica como etapa futura opcional.
+
+### Corrigido
+- Ao gravar a migração do visual durante a abertura, o app podia travar. A gravação agora acontece no fim da abertura.
+
+## [3.0.0] — 2026-12-17
+### Adicionado: 13 novos espaços (23 cadastros), todos com adicionar, editar, excluir e salvamento
+Um **motor único de cadastros** (busca, filtros por categoria, cartões ou lista, editor, fotos, listas internas) alimenta todos os módulos, com o mesmo visual do app. Nada do que já existia foi alterado.
+
+- **Estilo & Closet** (menu novo): Closet virtual (peças com foto e categorias), Looks (montagem com as peças do closet, em colagem), Wishlist de beleza (foto, preço, link, prioridade, comprado), Meus perfumes (foto, marca, família olfativa, avaliação ★, favoritos) e Quero experimentar.
+- **Beleza & Autocuidado:** **Calendário de beleza** com grade do mês, repetição (semanal, quinzenal, mensal…), "Feito ✓" que avança para a próxima data e **histórico**.
+- **Financeiro:** **Compras** (loja, produto, valor, data, status Aguardando/Enviado/Entregue/Devolvido, prazo e motivo de troca ou devolução, total do mês).
+- **Organização:** **Documentos** (categoria, vencimento, onde está guardado), **Datas especiais** (repetem todo ano), **Presentes** (ideia, comprado, embrulhado, entregue) e **Viagens** (roteiro, checklist da mala, documentos necessários, orçamento com total, lugares a visitar).
+- **Meu Diário:** **Memórias** (foto, data, agrupadas por mês e ano), **Pequenas coisas da vida** (elogios, momentos felizes, conquistas, gratidão, coisas boas do dia) e **Cartas ao eu do futuro** (ficam lacradas 🔒 até a data escolhida).
+- **Date With Myself** (antes "Filmes & Lugares"): **Passeios**, **Ideias de programas**, **Experiências** (com foto), além de Lugares e Filmes e séries que já existiam.
+- **Inspirações** (menu novo): **mural em colunas** com painéis personalizados (Looks, Decoração, Cabelo, Viagens, Maquiagem, Lifestyle e os que você criar). Fotos por upload, **colar (Ctrl+V)**, **arrastar e soltar** ou endereço de imagem (https). Favoritos, busca e tela cheia com notas.
+- **Metas & Futuro:** **Meu futuro** (metas acadêmicas e profissionais com progresso), **Cursos**, **Faculdades e carreiras** (com interesse ★), **Plano de carreira** (etapas) e **Conquistas**.
+- **Lembretes** no Início: documentos a vencer, datas especiais, cuidados de beleza, viagens, presentes, prazo de troca e cartas prontas para abrir.
+
+### Como as fotos são guardadas
+- Cada foto é reduzida (640 px) e guardada como um item separado na conta. Os módulos com foto são **baixados só ao abrir**, e a sincronização principal não carrega fotos. As fotos esperam no aparelho só enquanto não sobem, e depois liberam o espaço.
+- Limite de 150 itens por módulo. Backup e restauração incluem todos os módulos e fotos. "Apagar todos os meus dados" também apaga as fotos.
+
+### Alterado
+- Menu: novo item **Estilo & Closet** e **Inspirações**; **Date With Myself** e **Metas & Futuro** substituem os nomes antigos. Abas internas rolam para o lado no celular.
+
 ## [2.2.0] — 2026-12-17
 ### Adicionado: plano do nutricionista em PDF
 - A tela **Dieta** agora aceita **PDF** além de imagem (PNG/JPG). Cada página do PDF é convertida numa imagem reduzida (até **10 páginas**) e guardada na conta, para consultar no celular sem precisar de leitor de PDF.
