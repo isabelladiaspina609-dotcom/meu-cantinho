@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.9.0">
+<meta name="app-version" content="4.9.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -707,6 +707,8 @@
     .side.mais-on .logo{margin-bottom:22px}
     .side.mais-on button.nv[data-g=inicio]{margin-bottom:8px}
   }
+
+  .diet textarea.sub{width:100%;min-height:46px;height:46px;margin-top:4px;font-size:12px;padding:5px 8px;background:#fbfaf6;color:var(--muted);resize:vertical;line-height:1.3}
 </style>
 </head>
 <body data-tela="inicio">
@@ -934,7 +936,7 @@
   <details open><summary>Primeiros passos</summary><p>Em <b>Configurações → Aparência</b> você escolhe o tema de cores, a frase do topo, a foto do topo, o mural e a foto de fundo. Em <b>Perfil</b>, o seu nome, o limite de gastos e o sintoma que quer acompanhar. Tudo pode ser mudado depois.</p></details>
   <details><summary>Anotar gastos</summary><p>Em <b>Finanças → Gastos</b>, escreva do jeito que falaria: <i>coxinha 8,50</i> ou <i>mercado 154,90</i>. O app separa o valor e escolhe a categoria. Se errar, troque a categoria na lista. O limite do mês aparece com uma barra de progresso.</p></details>
   <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
-  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e deixa as outras em <b>“Pode trocar por”</b>. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
+  <details><summary>Plano do nutricionista</summary><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e mostra em <b>“Pode trocar por”</b> o prato completo dos próximos dias, para você trocar quando quiser. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
   <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
   <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
   <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
@@ -1481,11 +1483,13 @@ function variarGrupo(g,k,extra){
 function sugerir(dia,i){
   const m=dietaSug.m[i],b=dietaSug.b[i]||[],cand=m.length?m:b;
   if(!cand.length)return null;
-  const sem=Math.floor(Date.now()/604800000),di=Math.max(0,ORDEM.indexOf(dia)),base=di+sem*3+i,k=base%cand.length;
-  const extra=m.length?{}:mapaTrocas(dietaSug.bs[i]),g=variarGrupo(cand[k],base,extra);
-  const outros=cand.filter((_,x)=>x!==k).map(x=>variarGrupo(x,base,extra).t);
-  let s=[...(outros.length?[outros.join(' · ')]:[]),...g.trocas].join(' · ');if(s.length>240)s=s.slice(0,237)+'…';
-  return {t:g.t,s};
+  const sem=Math.floor(Date.now()/604800000),di=Math.max(0,ORDEM.indexOf(dia)),base=di+sem*3+i;
+  const extra=m.length?{}:mapaTrocas(dietaSug.bs[i]);
+  const tx=x=>variarGrupo(cand[(base+x)%cand.length],base+x,extra).t;
+  const t=tx(0),outras=[];
+  /* a troca é o prato completo que o app sugere para os próximos dias: dá para comer um deles hoje */
+  for(let x=1;x<=cand.length*7&&outras.length<2;x++){const v=tx(x);if(v!==t&&!outras.includes(v))outras.push(v)}
+  return {t,s:outras.join('\n')};
 }
 function renderDieta(){
   const hj=new Date().getDay();
@@ -1493,7 +1497,7 @@ function renderDieta(){
   REF.forEach((r,i)=>{
     h+=`<tr><th>${r}${dietaSug.h[i]?`<br><small>${dietaSug.h[i]}</small>`:''}</th>`+ORDEM.map(d=>{
       const c=dieta[d+'_'+i]||{};
-      return `<td class="${d===hj?'today':''}"><textarea class="${c.auto?'auto':''}" title="${c.auto?'Sugestão a partir da lista do nutricionista':''}" data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><input class="sub" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…" value="${(c.s||'').replace(/"/g,'&quot;')}"></td>`}).join('')+'</tr>';
+      return `<td class="${d===hj?'today':''}"><textarea class="${c.auto?'auto':''}" title="${c.auto?'Sugestão a partir da lista do nutricionista':''}" data-k="${d}_${i}" data-f="t" placeholder="O que comer">${(c.t||'').replace(/</g,'&lt;')}</textarea><textarea class="sub" rows="2" data-k="${d}_${i}" data-f="s" placeholder="Pode trocar por…">${(c.s||'').replace(/</g,'&lt;')}</textarea></td>`}).join('')+'</tr>';
   });
   $('#d-tab').innerHTML=h;
   document.querySelectorAll('#d-tab [data-k]').forEach(el=>el.oninput=()=>{
@@ -1505,7 +1509,7 @@ function renderHojeDieta(){
   const hj=new Date().getDay();
   const itens=REF.map((r,i)=>{const c=dieta[hj+'_'+i]||{};if(c.t)return {r,i,c,sug:!!c.auto};const s=sugerir(hj,i);return s?{r,i,c:s,sug:true}:null}).filter(Boolean);
   const tem=itens.some(x=>x.sug);
-  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}${dietaSug.h[x.i]?' · '+dietaSug.h[x.i]:''}:</b> ${escD(x.c.t)}${x.sug?' <span class="sug-tag">💡 sugestão</span>':''}${x.c.s?`<small>↔ Pode trocar por: ${escD(x.c.s)}</small>`:''}</div>`).join('')
+  $('#d-hoje').innerHTML=itens.map(x=>`<div class="hoje-item"><b>${x.r}${dietaSug.h[x.i]?' · '+dietaSug.h[x.i]:''}:</b> ${escD(x.c.t)}${x.sug?' <span class="sug-tag">💡 sugestão</span>':''}${x.c.s?`<small>↔ Pode trocar por: ${escD(x.c.s).replace(/\n/g,' · ')}</small>`:''}</div>`).join('')
    +(tem?'<div class="hint" style="margin-top:8px">💡 Sugestões montadas só com o que o seu nutricionista passou. Para fixar, use “Sugerir os pratos de hoje”.</div>':'')
    ||'<div class="hint">Preencha o plano abaixo, ou cole as sugestões do nutricionista, e o cardápio de hoje aparece aqui.</div>';
 }

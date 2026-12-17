@@ -1,5 +1,10 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.9.1] — 2026-12-17
+### "Pode trocar por" com pratos de verdade
+- O campo **"Pode trocar por"** deixou de mostrar setas e listas soltas ("Frango → Boi · Lentilha → …"). Agora traz **o prato completo dos próximos dois dias**, montado só com o que o nutri passou. Ex.: hoje Frango + Lentilha + Abobrinha…; trocar por: "Boi + Feijão + Mandioquinha…" ou "Frango + Ervilha + Abóbora…".
+- O campo virou uma caixa de duas linhas, que cabe o prato inteiro.
+
 ## [4.9.0] — 2026-12-17
 ### Plano: uma opção por dia e as outras como troca
 - Onde o nutricionista escreve **"A ou B"** (ou "— ou —", ou listas como "Arroz, Batata ou Abobrinha"), o app **escolhe uma opção por dia**, variando ao longo da semana, e coloca as **outras opções em "Pode trocar por"**. As "Alternativas" do plano (ex.: feijão: ervilha, grão-de-bico, lentilha) entram como trocas.
