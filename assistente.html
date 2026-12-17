@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="5.0.0">
+<meta name="app-version" content="6.0.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -747,10 +747,67 @@
   #enxaqueca .formgrid input,#enxaqueca .formgrid select{border:0;background:transparent;font-size:16px;color:var(--ink);padding:2px 0;outline:none;width:100%}
   #s-checks{display:flex;flex-wrap:wrap;gap:8px}
   #s-checks label,#s-checks .chk{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);font-size:13px;margin:0}
+  /* ===== Bella Vie 6: scrapbook delicado, abas novas, mensagens e animações ===== */
+  @keyframes suave{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  main section.on{animation:suave .35s ease both}
+  .card{transition:box-shadow .25s ease,transform .25s ease}
+  .btn,.chip,.swatch,.nv{transition:transform .15s ease,background .2s ease,box-shadow .2s ease}
+  .btn:active{transform:scale(.97)}
+  .g-bar i,.anel circle{transition:width .6s ease,stroke-dasharray .6s ease}
+  /* detalhes de papelaria: fio dourado sob os títulos, textura de papel e fita adesiva */
+  .card>h2::after{content:'';display:block;width:34px;height:2px;margin-top:7px;border-radius:2px;background:var(--gold,#c9a96e);opacity:.85}
+  .card.mod-top>.row h2::after,.card.g-resumo h2::after,.frase-dia h2::after{display:none}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .pp-card,.ct-c.ct-prim{position:relative}
+  .pp-card::before{content:'';position:absolute;top:-8px;left:22px;width:70px;height:18px;background:rgba(255,236,200,.65);border:1px solid rgba(201,169,110,.25);transform:rotate(-3deg);border-radius:2px}
+  /* mensagem delicada */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(var(--sh),.25);color:var(--ink);font-family:var(--serif);font-size:16px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* início: próximos compromissos e metas */
+  .ini-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;max-width:620px;margin:4px 0 14px}
+  html[data-inicio=completa] .ini-cards{display:none}
+  .ini-c{margin:0!important;padding:14px 16px!important}
+  .ini-c h3{margin:0 0 8px;font-size:15px;font-family:var(--serif)}
+  .ini-l{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+  .ini-l b{display:block;font-weight:500;font-size:14px}.ini-l small{display:block;font-size:12px;color:var(--muted)}
+  .ini-m{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .m-prog{margin:0 0 12px}
+  /* contagem regressiva */
+  .ct-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+  .ct-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);cursor:pointer;font:inherit;color:var(--ink)}
+  .ct-c:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--sh),.15)}
+  .ct-prim{background:var(--accent2);grid-column:span 1;border-color:var(--accent)}
+  .ct-emo{font-size:26px}.ct-nome{font-weight:500;font-size:15px}
+  .ct-n{font-family:var(--serif);font-size:44px;line-height:1.1;color:var(--accent)}
+  .ct-un{font-size:13px;color:var(--muted);margin-top:-4px}
+  .ct-c small{color:var(--muted);font-size:11.5px;margin-top:6px}
+  td.marc{position:relative;cursor:pointer}
+  td.marc .pt{position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+  /* mural de memórias */
+  .mural-par{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 16px;padding:10px 4px 20px}
+  .polx{position:relative;display:flex;flex-direction:column;gap:4px;padding:10px 10px 12px;background:#fffdfb;border:1px solid rgba(0,0,0,.06);border-radius:4px;box-shadow:0 6px 16px rgba(var(--sh),.2);cursor:pointer;font:inherit;color:var(--ink);text-align:left;transition:transform .25s ease}
+  .polx.r0{transform:rotate(-2deg)}.polx.r1{transform:rotate(1.5deg)}.polx.r2{transform:rotate(-1deg)}.polx.r3{transform:rotate(2.2deg)}
+  .polx:hover{transform:rotate(0) translateY(-4px) scale(1.02);z-index:2}
+  .polx-fita{position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgba(255,236,200,.75);border:1px solid rgba(201,169,110,.25);transform:rotate(-2deg)}
+  .polx-f{display:block;aspect-ratio:1;background:var(--accent2) center/cover no-repeat;border-radius:2px}
+  .polx-nota{display:grid;place-items:center;padding:12px;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.4;text-align:center;background:#fff8df;color:var(--ink)}
+  .polx b{font-weight:500;font-size:14px;font-family:var(--serif)}.polx small{color:var(--muted);font-size:12px}
+  /* lupinha de cores */
+  .lupa-cor{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .lupa-cor input{width:44px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .lupa-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .lupa-pal{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7);cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+  .lupa-pal.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent2)}
+  .lupa-pal:hover{transform:translateY(-2px)}
+  .lupa-faixa{display:flex;width:100%;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+  .lupa-faixa i{flex:1}
+  .lupa-pal b{font-weight:500;font-size:13.5px}.lupa-pal small{font-size:11.5px;color:var(--muted);line-height:1.3}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-tela="inicio">
 <div class="fundo-cena" id="fundo-cena" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="bow" viewBox="0 0 120 70">
     <path d="M60 35C40 3 4 6 8 32C11 58 42 56 60 35Z" style="fill:var(--bow1,#f4aabd);stroke:var(--accent,#d9738f)" stroke-width="2"/>
@@ -775,7 +832,9 @@
     <button class="nv" data-g="estilo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v2L3.5 15.4A1.5 1.5 0 0 0 4.4 18h15.2a1.5 1.5 0 0 0 .9-2.6L12 9"/></svg>Estilo &amp; Closet</button>
     <button class="nv" data-g="alimentacao"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8C10 6 6 7 6 12c0 4 2 8 4 8 1 0 1.5-.6 2-.6s1 .6 2 .6c2 0 4-4 4-8 0-5-4-6-6-4z"/><path d="M12 8c0-2 1-3 3-4"/></svg>Alimentação</button>
     <button class="nv" data-g="saude"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.2 0L12 7.2l-1.6-1.6a5 5 0 1 0-7.2 7.2L12 21l8.8-8.2a5 5 0 0 0 0-7.2z"/></svg>Saúde diária</button>
+    <button class="nv" data-g="autocuidado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4 0-7-3-7-6 3 0 5 1 7 3 2-2 4-3 7-3 0 3-3 6-7 6z"/><path d="M12 17c-2-2-3-5 0-9 3 4 2 7 0 9z"/></svg>Meu autocuidado</button>
     <button class="nv" data-g="diario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Meu Diário</button>
+    <button class="nv" data-g="leitura"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Cantinho da leitura</button>
     <button class="nv" data-g="inspiracoes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Inspirações</button>
     <button class="nv" data-g="metas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Metas &amp; Futuro</button>
   </div>
@@ -814,6 +873,7 @@
 <!-- ========== INÍCIO ========== -->
 <section id="inicio" class="on">
   <div class="card frase-dia keep-heart" id="frase-dia"><div class="fd-ph" id="fd-ph">♡</div><div class="fd-c"><b>✦ Frase do dia ♡</b><p id="fd-txt"></p></div><svg class="fd-bow" viewBox="0 0 120 70" aria-hidden="true"><use href="#bow" width="120" height="70"/></svg></div>
+  <div class="ini-cards" id="ini-cards"></div>
   <div class="hello"><b>♥ Seu cantinho de hoje</b><i>Pequenos passos, grandes mudanças.</i>Organize seu dia e acompanhe suas conquistas.</div>
   <div class="tiles" id="i-tiles"></div>
   <div class="dash" id="i-dash"></div>
@@ -928,7 +988,7 @@
 <section id="poupanca">
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
-      <div><h2 style="margin:0">Minhas caixinhas</h2><div class="hint" style="margin:2px 0 0">Guarde para um sonho: um apê, uma viagem, uma reserva…</div></div>
+      <div><h2 style="margin:0">Cofrinho dos sonhos</h2><div class="hint" style="margin:2px 0 0">Suas caixinhas de poupança: um apê, uma viagem, uma reserva…</div></div>
       <button class="btn" id="pp-nova">+ Nova caixinha</button>
     </div>
     <div class="pp-total" id="pp-total"></div>
@@ -988,7 +1048,11 @@
   <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
   <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
   <details><summary>Conta, sincronização e backup</summary><p>Com a sua conta, os dados ficam guardados na nuvem e aparecem em qualquer aparelho. Em <b>Configurações</b> há o botão <b>Baixar backup</b>, uma cópia sua em arquivo, e o <b>Restaurar backup</b>.</p></details>
-  <details><summary>Privacidade</summary><p>Seus dados ficam na sua conta, protegidos pelo login. Ninguém vê o que você anota dentro do app. Em <b>Configurações → Privacidade</b> há o botão para apagar todos os seus dados.</p></details>
+  <details><summary>Cantinho da leitura</summary><p>Em <b>Mais → Cantinho da leitura</b> ficam seus <b>livros</b> (quero ler, lendo, lido, com nota em estrelas) e as <b>frases favoritas</b>.</p></details>
+  <details><summary>Contagem regressiva e Mural de memórias</summary><p>Em <b>Rotina → Contagem regressiva</b> você vê quantos dias faltam para aniversários, viagens, presentes e eventos. As datas e viagens que você já cadastrou aparecem sozinhas, e há um calendário com pontinhos nos dias marcados. Em <b>Mais → Meu Diário → Mural de memórias</b>, as suas memórias viram polaroides.</p></details>
+  <details><summary>Meu autocuidado</summary><p>Em <b>Mais → Meu autocuidado</b>, cadastre consultas, cuidados com você, atividades que fazem bem e lembretes. Eles podem se repetir e aparecem nos lembretes da tela inicial.</p></details>
+  <details><summary>Criar o meu tema de cores</summary><p>Em <b>Configurações → Aparência → Criar o meu tema</b>, escolha uma cor (no computador, a <b>lupinha</b> aponta para qualquer cor da tela). O app sugere cinco paletas que combinam com ela. Toque em uma para usar.</p></details>
+  <details><summary>Privacidade</summary><p>Seus dados ficam na sua conta, protegidos pelo login. Dentro do app, só você vê o que anota; por ser um serviço na internet, quem administra o servidor tem acesso técnico ao banco de dados. Em <b>Configurações → Privacidade</b> há o botão para apagar todos os seus dados.</p></details>
   <details><summary>Algo não funcionou?</summary><p>Aperte <b>Ctrl+F5</b> (no celular, feche e abra o navegador) para carregar a versão mais nova. Depois confira em <b>Configurações → Sobre o app → Verificar atualização</b>. Se continuar, anote o que aconteceu e avise quem cuida do app.</p></details>
   </div>
 </section>
@@ -1105,6 +1169,7 @@
   <h2>🎨 Aparência</h2>
   <div class="hint" style="margin:0 0 10px">Tema de cores</div>
   <div id="tema-lista" class="swatches"></div>
+  <div id="lupa-box"></div>
   <label class="ed-f" style="margin-top:16px"><span class="ed-l">Enfeites</span><select id="cf-enf"><option value="discretos">Discretos (elegante)</option><option value="romanticos">Românticos (laços, corações e emojis)</option></select></label>
   <label style="display:block;margin-top:16px">Frase do topo <input id="cf-frase" maxlength="80" style="width:100%;margin-top:4px" placeholder="Um dia de cada vez. Cuide de você!"></label>
   <div class="hint" style="margin:16px 0 6px">Foto do topo</div>
@@ -1155,7 +1220,7 @@
 </div>
 <div class="card">
   <h2>🔒 Privacidade e meus dados</h2>
-  <div class="hint" style="margin:0 0 10px">Seus dados (gastos, saúde, ciclo, notas…) ficam neste aparelho e, se a sincronização estiver ligada, na sua conta do Supabase, que só abre com o seu login. Nada é vendido ou compartilhado. Você pode baixar tudo em "Backup" ou apagar tudo aqui, a qualquer momento.</div>
+  <div class="hint" style="margin:0 0 10px">Seus dados (gastos, saúde, ciclo, notas…) ficam neste aparelho e, com a sincronização ligada, também na sua conta, que só abre com o seu login. Dentro do app, só você vê o que anota. Por ser um serviço na internet, quem administra o servidor do Bella Vie tem, tecnicamente, acesso ao banco de dados, por isso evite guardar números de documentos. Nada é vendido nem usado em anúncios. Alguns recursos usam a internet: fotos de destinos e de receitas (só o nome do lugar ou do prato é consultado) e a leitura de PDF e de imagens (só baixa o programa de leitura; o seu arquivo não sai do aparelho). Você pode baixar tudo em "Backup" ou apagar tudo aqui, a qualquer momento.</div>
   <button class="btn ghost" id="apagar-tudo" style="color:var(--warn)">Apagar todos os meus dados</button>
 </div>
 <div class="card">
@@ -1174,7 +1239,7 @@
 
 </section>
 
-<div class="priv" id="priv">🔒 Seus dados ficam apenas neste navegador, neste computador. Nada é enviado para a internet.</div>
+<div class="priv" id="priv">🔒 Seus dados ficam apenas neste navegador. Só saem do aparelho nos recursos que usam a internet (fotos de destinos e receitas, leitura de PDF e imagens).</div>
 </main>
 </div></div>
 
@@ -1351,8 +1416,8 @@ async function initStorage(){
     setStatus(lsGet('_nuvem')==='1'?'⚠️ Sem internet — salvo aqui e envio depois':'💾 Salvando neste aparelho',lsGet('_nuvem')==='1'?'var(--warn)':'var(--muted)');
   }
 }
-const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp'];
-const KEYS=['gastos','poupanca','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp','livros','frafav','auto'];
+const KEYS=['gastos','poupanca','contagem','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -1378,10 +1443,12 @@ const GROUPS={
   alimentacao:[['dieta','Plano alimentar']],
   receitas:[['mod:rec','Meu livro'],['mod:gela','O que tenho na geladeira?'],['mod:prontas','Receitas prontas'],['mod:lcomp','Lista de compras']],
   financeiro:[['gastos','Gastos'],['poupanca','Caixinhas'],['mod:comp','Compras'],['desejos','Lista de desejos']],
-  organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes']],
+  organizacao:[['agenda','Agenda semanal'],['mod:docs','Documentos'],['mod:datas','Datas especiais'],['mod:pres','Presentes'],['mod:contagem','Contagem regressiva']],
   viagens:[['mod:viag','Viagens']],
   ajuda:[['ajuda','Ajuda']],
-  diario:[['notas','Meu diário'],['mod:memo','Memórias'],['mod:peq','Pequenas coisas'],['mod:cartas','Cartas ao futuro']],
+  leitura:[['mod:livros','Livros'],['mod:frafav','Frases favoritas']],
+  autocuidado:[['mod:auto','Meu autocuidado']],
+  diario:[['notas','Meu diário'],['mod:memo','Memórias'],['mod:mural','Mural de memórias'],['mod:peq','Pequenas coisas'],['mod:cartas','Cartas ao futuro']],
   saude:[['enxaqueca','Meu dia & sintomas'],['remedios','Remédios']],
   sonhos:[['mod:dwmpl','Passeios'],['mod:dwmid','Ideias'],['locais','Lugares'],['mod:dwmexp','Experiências'],['filmes','Filmes e séries']],
   inspiracoes:[['mod:insp','Meu mural']],
@@ -1550,7 +1617,7 @@ function ppDepositar(c){
   $('#pd-d').value=iso(new Date());$('#pd-c').onclick=fecharEditor;
   const grava=sinal=>{const v=numBR($('#pd-v').value),m=$('#pd-msg');m.style.color='var(--warn)';if(!(v>0)){m.textContent='Informe um valor.';return}
     if(sinal<0&&v>ppGuardado(c)){m.textContent='Você tem só '+brl(ppGuardado(c))+' guardados aqui.';return}
-    c.dep.push({id:Date.now(),v:sinal*v,d:$('#pd-d').value||iso(new Date())});save('poupanca',poup);fecharEditor();renderPoupanca()};
+    const antes=ppNoPeriodo(c),jaTinha=ppGuardado(c)>=c.meta;c.dep.push({id:Date.now(),v:sinal*v,d:$('#pd-d').value||iso(new Date())});save('poupanca',poup);fecharEditor();renderPoupanca();if(sinal>0){if(!jaTinha&&ppGuardado(c)>=c.meta)mimo('Você alcançou a meta da caixinha! 🎉');else if(c.aporte>0&&antes<c.aporte&&ppNoPeriodo(c)>=c.aporte)mimo('Meta '+(c.ritmo==='semana'?'da semana':'do mês')+' batida! 🎉');else mimo()}};
   $('#pd-g').onclick=()=>grava(1);$('#pd-r').onclick=()=>grava(-1);
 }
 $('#pp-nova').onclick=()=>ppEditar(null);
@@ -2118,7 +2185,7 @@ function renderBeleza(){
     $('#b-'+p).innerHTML=rotina[p].map((it,i)=>{const k=p+i,on=(feitos[HJ]||{})[k];
       return `<div class="chk ${on?'done':''}"><input type="checkbox" data-k="${k}" ${on?'checked':''}><span style="flex:1">${it.replace(/</g,'&lt;')}</span><button class="x" data-p="${p}" data-i="${i}">✕</button></div>`}).join('');
   });
-  document.querySelectorAll('#beleza input[type=checkbox]').forEach(c=>c.onchange=()=>{feitos[HJ]=feitos[HJ]||{};feitos[HJ][c.dataset.k]=c.checked;save('feitos',feitos);renderBeleza()});
+  document.querySelectorAll('#beleza input[type=checkbox]').forEach(c=>c.onchange=()=>{feitos[HJ]=feitos[HJ]||{};feitos[HJ][c.dataset.k]=c.checked;save('feitos',feitos);if(c.checked)mimo();renderBeleza()});
   document.querySelectorAll('#beleza .x').forEach(b=>b.onclick=()=>{rotina[b.dataset.p].splice(+b.dataset.i,1);save('rotina',rotina);renderBeleza()});
   const n=agua[HJ]||0;
   $('#b-agua').innerHTML=Array.from({length:8},(_,i)=>`<span class="glass ${i<n?'on':''}" data-n="${i+1}">🥛</span>`).join('')+`<div class="pill" style="margin-top:8px">${n} de 8 copos</div>`;
@@ -2141,7 +2208,7 @@ function renderDesejos(){
   const falta=desejos.filter(d=>!d.ok).reduce((a,d)=>a+(d.v||0),0);
   $('#w-tot').textContent='Falta comprar: '+brl(falta);
   $('#w-list').innerHTML=desejos.map(d=>`<div class="chk ${d.ok?'done':''}"><input type="checkbox" data-id="${d.id}" ${d.ok?'checked':''}><span style="flex:1">${d.t.replace(/</g,'&lt;')}</span><b>${d.v?brl(d.v):''}</b><button class="x" data-id="${d.id}">✕</button></div>`).join('')||'<div class="hint">Sua lista está vazia 🎀</div>';
-  document.querySelectorAll('#w-list input').forEach(c=>c.onchange=()=>{desejos.find(d=>d.id==c.dataset.id).ok=c.checked;save('desejos',desejos);renderDesejos()});
+  document.querySelectorAll('#w-list input').forEach(c=>c.onchange=()=>{desejos.find(d=>d.id==c.dataset.id).ok=c.checked;save('desejos',desejos);if(c.checked)mimo();renderDesejos()});
   document.querySelectorAll('#w-list .x').forEach(b=>b.onclick=()=>{desejos=desejos.filter(d=>d.id!=b.dataset.id);save('desejos',desejos);renderDesejos()});
 }
 function addDesejo(){
@@ -2190,13 +2257,74 @@ const TEMAS={
   menta:{n:'Menta',v:{fhue:'152deg',fsat:'1',accent:'#3f9c8a',accent2:'#d8f1ea',line:'#b9e0d6',ink:'#25544a',muted:'#6f9e94',warn:'#c2456b',pg1:'#f1fbf8',pg2:'#d9f1ea',pg3:'#c9ebe1',sb1:'#b9e3d8',sb2:'#d8f1ea',m1:'#f7fdfb',m2:'#e7f7f2',m3:'#dff3ec',tint:'#e3f5ef',q1:'#a8dccf',sh:'63,156,138',inkrgb:'37,84,74',paper:'244,252,249',hello:'178,225,212',bow1:'#9fd6c8',bow2:'#6fbcaa',bow3:'#a9d8cc'}},
   ceu:{n:'Céu',v:{fhue:'-140deg',fsat:'1.05',accent:'#5b8fd6',accent2:'#dce9fb',line:'#c3d8f3',ink:'#2b4468',muted:'#7792b5',warn:'#c2456b',pg1:'#f2f7fe',pg2:'#dce9fb',pg3:'#cddff7',sb1:'#c3d9f5',sb2:'#dce9fb',m1:'#f8fbff',m2:'#eaf2fd',m3:'#e0ecfb',tint:'#e6eefb',q1:'#aecaf0',sh:'91,143,214',inkrgb:'43,68,104',paper:'246,250,255',hello:'185,210,243',bow1:'#a9c6ee',bow2:'#7ea8e3',bow3:'#b2cbee'}}
 };
+/* ---------- tema personalizado: a pessoa escolhe uma cor (ou usa a lupinha) e o app sugere paletas ---------- */
+function hslParaRgb(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)]}
+function hexParaHsl(hex){
+  const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return null;const n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2;let h=0,s=0;
+  if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}
+  return {h,s:Math.round(s*100),l:Math.round(l*100)};
+}
+const rgbHex=([r,g,b])=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+const hsl=(h,s,l)=>rgbHex(hslParaRgb(((h%360)+360)%360,Math.max(0,Math.min(100,s)),Math.max(0,Math.min(100,l))));
+/* monta um tema completo (todas as variáveis de cor do app) a partir de um tom e uma saturação */
+function temaDeCor(h,s){
+  h=((Math.round(h)%360)+360)%360;s=Math.max(18,Math.min(70,s));
+  const L=(h>45&&h<200)?35:44;   /* tons verdes e amarelos precisam ser mais escuros para o texto branco ler bem */
+  const rgb=(hh,ss,ll)=>hslParaRgb(hh,ss,ll).join(',');
+  let fh=h-8;if(fh>180)fh-=360;if(fh<-180)fh+=360;
+  return {accent:hsl(h,s,L),accent2:hsl(h,Math.min(65,s+8),92),line:hsl(h,Math.min(60,s+4),86),ink:hsl(h,Math.min(40,s),21),muted:hsl(h,Math.min(26,s),52),warn:'#c2456b',
+    pg1:hsl(h,60,97),pg2:hsl(h,52,92),pg3:hsl(h,50,88),sb1:hsl(h,50,89),sb2:hsl(h,58,94),m1:hsl(h,62,98),m2:hsl(h,56,95),m3:hsl(h,52,92),
+    tint:hsl(h,58,93),q1:hsl(h,55,85),sh:rgb(h,s,L),inkrgb:rgb(h,Math.min(40,s),21),paper:rgb(h,62,97),hello:rgb(h,52,83),
+    bow1:hsl(h,58,84),bow2:hsl(h,52,70),bow3:hsl(h,48,79),fhue:fh+'deg',fsat:String(+Math.max(.8,Math.min(1.3,s/55)).toFixed(2))};
+}
+/* cinco paletas sugeridas para a cor escolhida */
+function paletasSugeridas(base){
+  const {h,s}=base;
+  return [
+    {n:'Tom sobre tom',d:'A sua cor, em tons suaves',h:h,s:s},
+    {n:'Vizinha doce',d:'Um passo para o lado no círculo de cores',h:h-28,s:s},
+    {n:'Vizinha clara',d:'Outro passo, para o outro lado',h:h+28,s:s},
+    {n:'Contraste suave',d:'A cor oposta, delicada',h:h+180,s:Math.max(24,s-18)},
+    {n:'Aquarela',d:'A sua cor, bem clarinha e discreta',h:h,s:Math.max(20,s*0.55)}
+  ];
+}
+function temaPersonalizado(c){return {n:'Meu tema',v:temaDeCor(c.h,c.s)}}
+function renderLupa(){
+  const box=$('#lupa-box');if(!box)return;
+  const atual=config.custom||null;
+  const temEyedropper='EyeDropper' in window;
+  box.innerHTML=`<div class="hint" style="margin:18px 0 6px">Criar o meu tema</div>
+    <div class="row" style="align-items:center;gap:10px">
+      ${temEyedropper?'<button type="button" class="btn ghost lupa-btn" id="lupa-pick" title="Escolher uma cor na tela">🔍 Lupinha</button>':''}
+      <label class="lupa-cor">Escolher uma cor <input type="color" id="lupa-cor" value="${atual?hsl(atual.h,atual.s,50):'#c9708a'}"></label>
+    </div>
+    <div class="hint">${temEyedropper?'Com a lupinha você aponta para qualquer cor da tela (uma flor, uma roupa, uma foto). ':''}Escolha uma cor e eu sugiro paletas que combinam com ela.</div>
+    <div id="lupa-sug"></div>`;
+  const sugerir=hex=>{
+    const b=hexParaHsl(hex);if(!b)return;
+    const base={h:b.h,s:Math.max(22,Math.min(65,b.s))};
+    $('#lupa-sug').innerHTML='<div class="lupa-grade">'+paletasSugeridas(base).map((p,i)=>{
+      const v=temaDeCor(p.h,p.s),on=atual&&Math.round(atual.h)===((Math.round(p.h)%360)+360)%360&&Math.round(atual.s)===Math.round(Math.max(18,Math.min(70,p.s)));
+      return `<button type="button" class="lupa-pal ${on?'on':''}" data-i="${i}" title="${p.d}"><span class="lupa-faixa"><i style="background:${v.accent2}"></i><i style="background:${v.line}"></i><i style="background:${v.accent}"></i><i style="background:${v.ink}"></i></span><b>${p.n}</b><small>${p.d}</small></button>`}).join('')+'</div>';
+    $('#lupa-sug').onclick=e=>{const bt=e.target.closest('[data-i]');if(!bt)return;const p=paletasSugeridas(base)[+bt.dataset.i];
+      config.custom={h:((Math.round(p.h)%360)+360)%360,s:Math.round(Math.max(18,Math.min(70,p.s))),nome:p.n};config.tema='custom';save('config',config);aplicarTema();mimo('Seu tema novo está lindo ✨');renderLupa();sugerir(hex)};
+  };
+  $('#lupa-cor').oninput=e=>sugerir(e.target.value);
+  $('#lupa-cor').onchange=e=>sugerir(e.target.value);
+  const lp=$('#lupa-pick');
+  if(lp)lp.onclick=async()=>{try{const r=await new EyeDropper().open();$('#lupa-cor').value=r.sRGBHex;sugerir(r.sRGBHex)}catch(err){}};
+  if(atual)sugerir(hsl(atual.h,atual.s,50));
+}
 function aplicarTema(){
-  const t=TEMAS[config.tema]||TEMAS.rose,st=document.documentElement.style;
+  const t=(config.tema==='custom'&&config.custom)?temaPersonalizado(config.custom):(TEMAS[config.tema]||TEMAS.rose),st=document.documentElement.style;
   document.documentElement.dataset.enfeites=config.enfeites||'discretos';
   Object.entries(t.v).forEach(([k,v])=>st.setProperty('--'+k,v));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v.pg2;
-  $('#tema-lista').innerHTML=Object.entries(TEMAS).map(([id,x])=>`<button class="swatch ${id===(TEMAS[config.tema]?config.tema:'rose')?'on':''}" data-t="${id}" title="${x.n}"><i style="background:linear-gradient(135deg,${x.v.accent2} 0 50%,${x.v.accent} 50% 100%)"></i>${x.n}</button>`).join('');
+  const temasLista=Object.entries(TEMAS).concat(config.custom?[['custom',temaPersonalizado(config.custom)]]:[]),temaOn=(config.tema==='custom'&&config.custom)?'custom':(TEMAS[config.tema]?config.tema:'rose');
+  $('#tema-lista').innerHTML=temasLista.map(([id,x])=>`<button class="swatch ${id===temaOn?'on':''}" data-t="${id}" title="${x.n}"><i style="background:linear-gradient(135deg,${x.v.accent2} 0 50%,${x.v.accent} 50% 100%)"></i>${x.n}</button>`).join('');
   document.querySelectorAll('#tema-lista [data-t]').forEach(b=>b.onclick=()=>{config.tema=b.dataset.t;save('config',config);aplicarTema()});
+  renderLupa();
 }
 function aplicarFoto(){
   const f=load('foto_topo',null),img=$('#foto-topo'),prev=$('#foto-prev'),deco=document.querySelector('.hero svg.deco');
@@ -2377,8 +2505,9 @@ $('#cf-lim').oninput=e=>{config.limite=+e.target.value||0;save('config',config)}
 
 /* metas */
 function renderMetas(){
-  $('#m-list').innerHTML=metas.map(m=>`<div class="chk ${m.ok?'done':''}"><input type="checkbox" data-id="${m.id}" ${m.ok?'checked':''}><span style="flex:1">${esc(m.t)}</span><button class="x" data-id="${m.id}">✕</button></div>`).join('')||'<div class="hint">Nenhuma meta ainda. Que tal a primeira? 🎀</div>';
-  document.querySelectorAll('#m-list input').forEach(c=>c.onchange=()=>{metas.find(m=>m.id==c.dataset.id).ok=c.checked;save('metas',metas);renderMetas()});
+  const fe=metas.filter(m=>m.ok).length,pm=metas.length?Math.round(fe/metas.length*100):0;
+  $('#m-list').innerHTML=(metas.length?`<div class="m-prog"><div class="ini-m"><span>Progresso do mês</span><b>${fe} de ${metas.length}</b></div><div class="g-bar"><i style="width:${pm}%;background:${ppCor(pm)}"></i></div></div>`:'')+metas.map(m=>`<div class="chk ${m.ok?'done':''}"><input type="checkbox" data-id="${m.id}" ${m.ok?'checked':''}><span style="flex:1">${esc(m.t)}</span><button class="x" data-id="${m.id}">✕</button></div>`).join('')||'<div class="hint">Nenhuma meta ainda. Que tal a primeira? 🎀</div>';
+  document.querySelectorAll('#m-list input').forEach(c=>c.onchange=()=>{metas.find(m=>m.id==c.dataset.id).ok=c.checked;save('metas',metas);if(c.checked)mimo(metas.every(m=>m.ok)?'Todas as metas do mês concluídas! 🌸':null);renderMetas()});
   document.querySelectorAll('#m-list .x').forEach(b=>b.onclick=()=>{metas=metas.filter(m=>m.id!=b.dataset.id);save('metas',metas);renderMetas()});
 }
 function addMeta(){const v=$('#m-in').value.trim();if(!v)return;metas.push({id:Date.now(),t:v,ok:false});save('metas',metas);$('#m-in').value='';renderMetas()}
@@ -2416,9 +2545,7 @@ function renderInicio(){
   const capHtml=prox?`<div>Próximo cuidado:</div><div style="margin:8px 0"><span class="pill" style="font-size:15px">💧 ${esc(prox.c.n)}</span> <small>${prox.f<=0?'é hoje ♡':'em '+prox.f+' dias ♡'}</small></div><div class="dtl">${passos}</div>`:'<div class="hint">Adicione um cuidado capilar.</div>';
 
   const d=new Date(),y=d.getFullYear(),m=d.getMonth(),dow=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();
-  let cal='<table class="cal"><tr>'+['D','S','T','Q','Q','S','S'].map(x=>`<th>${x}</th>`).join('')+'</tr><tr>'+'<td></td>'.repeat(dow);
-  for(let i=1;i<=nd;i++){if((dow+i-1)%7===0&&i>1)cal+='</tr><tr>';cal+=`<td>${i===d.getDate()?`<span class="t">${i}</span>`:i}</td>`}
-  cal+='</tr></table>';
+  const cal=calendarioMarcado();
 
   const mes=HJ.slice(0,7),doMes=gastos.filter(g=>g.data.startsWith(mes)),tot=doMes.reduce((a,g)=>a+g.valor,0);
   const dias=Array.from({length:12},(_,i)=>addDias(HJ,i-11)).map(dt=>gastos.filter(g=>g.data===dt).reduce((a,g)=>a+g.valor,0));
@@ -2446,7 +2573,7 @@ function renderInicio(){
     <div class="card" data-w="remedio"><button class="lnk" data-go="remedios" data-g="saude">Registrar →</button><h2>💊 Último remédio</h2>${remHtml}</div>
     <div class="card" data-w="lista"><h2>✦ Na minha lista</h2>${listaHtml}</div>`;
   document.querySelectorAll('#inicio [data-go]').forEach(b=>b.onclick=()=>showSec(b.dataset.go,b.dataset.g));
-  document.querySelectorAll('#inicio [data-diet]').forEach(b=>b.onclick=()=>{dietaOk[HJ]=!dietaOk[HJ];save('dietaOk',dietaOk);renderInicio()});
+  document.querySelectorAll('#inicio [data-diet]').forEach(b=>b.onclick=()=>{dietaOk[HJ]=!dietaOk[HJ];save('dietaOk',dietaOk);if(dietaOk[HJ])mimo();renderInicio()});
 }
 
 /* ================= SAÚDE: ENXAQUECA / REMÉDIOS / LISTAS ================= */
@@ -2640,9 +2767,17 @@ const MODS={
  lcomp:{t:'Lista de compras',vista:'lista',add:'Novo item',cats:['Hortifruti','Mercearia','Laticínios e frios','Carnes','Padaria','Bebidas','Limpeza e higiene','Outros'],catR:'Setor',titulo:'nome',sub:['qtd','origem'],pills:['cat'],check:'comprado',ordem:'comprado',filtroBool:['A comprar','Comprados'],limpar:'comprado',vazio:'Itens para comprar. As receitas podem enviar ingredientes para cá.',
   campos:[NOME('Item'),DEF('qtd','Quantidade','texto'),DEF('cat','Setor','cat'),DEF('comprado','Já comprei','bool'),DEF('origem','Para qual receita','texto')],
   resumo:l=>l.filter(i=>!i.comprado).length+' para comprar'},
+ livros:{t:'Livros',vista:'lista',add:'Novo livro',titulo:'nome',sub:['autor'],pills:['status'],estrelas:'aval',filtroSel:{campo:'status',rot:'Situação'},vazio:'Livros que você quer ler, está lendo ou já leu, com a sua nota e as frases que marcaram.',
+  campos:[NOME('Título do livro'),DEF('autor','Autor(a)','texto'),DEF('status','Situação','sel',{op:['Quero ler','Lendo','Lido'],def:'Quero ler'}),DEF('aval','Minha avaliação','nota'),DEF('fim','Terminei em','data'),DEF('frases','Frases favoritas deste livro','area'),NOTA]},
+ frafav:{t:'Frases favoritas',vista:'lista',add:'Nova frase',titulo:'nome',sub:['autor'],vazio:'Frases de livros, músicas e pessoas que você quer guardar.',
+  campos:[NOME('A frase','Escreva a frase aqui'),DEF('autor','Quem disse / de qual livro','texto'),DEF('fav','Uma das minhas preferidas','bool'),NOTA]},
+ auto:{t:'Meu autocuidado',vista:'lista',add:'Novo cuidado',cats:['Consulta','Cuidado pessoal','Atividade','Lembrete'],catR:'Tipo',titulo:'nome',sub:['data','hora'],pills:['cat'],ordem:'data',vazio:'Consultas, cuidados com você, atividades que fazem bem e lembretes.',
+  campos:[NOME('O que é','Ex.: consulta com a dermato, banho de banheira, caminhada…'),DEF('cat','Tipo','cat'),DEF('data','Data','data'),DEF('hora','Horário','texto',{ph:'Ex.: 15:00'}),DEF('local','Onde / com quem','texto'),DEF('rep','Repete','sel',{op:['Não repete','Toda semana','A cada 15 dias','Todo mês','A cada 2 meses','A cada 3 meses'],def:'Não repete'}),DEF('antes','Lembrar quantos dias antes','num',{def:1}),NOTA]},
  prontas:{t:'Receitas prontas',virtual:1},
  gela:{t:'O que tenho na geladeira?',virtual:1},
  espelho:{t:'Espelho meu',virtual:1},
+ contagem:{t:'Contagem regressiva',virtual:1},
+ mural:{t:'Mural de memórias',virtual:1},
  insp:{t:'Meu mural',pesado:1,vista:'mural',foto:1,imgurl:1,rapido:1,catsEd:1,add:'Novo pin',cats:['Looks','Decoração','Cabelo','Viagens','Maquiagem','Lifestyle'],catR:'Painel',titulo:'nome',hearts:'fav',vazio:'Arraste fotos para cá, cole uma imagem (Ctrl+V) ou toque em "Novo pin".',
   campos:[DEF('nome','Título (opcional)','texto'),DEF('cat','Painel','cat'),DEF('fav','Favorito','bool'),DEF('link','De onde veio (link)','link'),DEF('nota','Anotações','area')]}
 };
@@ -2871,7 +3006,7 @@ function renderModuloLista(){
     const fav=ev.target.closest('[data-fav]');
     if(fav){ev.stopPropagation();const it=todos.find(x=>x.id===fav.dataset.fav);if(it){it[M.hearts]=!it[M.hearts];gravarItem(modAtual,it);renderModuloLista()}return}
     const chk=ev.target.closest('[data-chk]');
-    if(chk){const it=todos.find(x=>x.id===chk.dataset.chk);if(it){it[M.check]=chk.checked;gravarItem(modAtual,it);renderModuloLista()}return}
+    if(chk){const it=todos.find(x=>x.id===chk.dataset.chk);if(it){it[M.check]=chk.checked;gravarItem(modAtual,it);if(chk.checked)mimo();renderModuloLista()}return}
     const card=ev.target.closest('[data-id]');
     if(card){const it=todos.find(x=>x.id===card.dataset.id);if(it){if(M.leitura)verReceita(it,false);else abrirEditor(modAtual,it)}}
   };
@@ -2907,7 +3042,7 @@ function renderCalendario(box,todos){
   };
 }
 function marcarFeito(it){
-  it.hist=(it.hist||[]).concat([{d:HJ}]);
+  it.hist=(it.hist||[]).concat([{d:HJ}]);mimo();
   if(it.rep&&it.rep!=='Não repete'&&it.data){let n=avancar(it.data,it.rep);while(n<=HJ)n=avancar(n,it.rep);it.data=n}else it.feito=true;
 }
 
@@ -3014,7 +3149,7 @@ function renderEditor(){
     h+=`<div class="ed-foto">${f?`<img src="${esc(f)}" alt="">`:`<div class="ed-foto0">📷</div>`}<div class="row" style="justify-content:center"><label class="btn ghost" style="cursor:pointer">${f?'Trocar foto':'Adicionar foto'}<input type="file" id="ed-foto" accept="image/*" hidden></label>${edItem.img?'<button type="button" class="btn ghost" id="ed-foto-rm">Remover foto</button>':''}${M.fotoAuto?'<button type="button" class="btn ghost" id="ed-foto-auto">🔎 Buscar fotos do destino</button>':''}</div>${edItem.credito&&!edItem.img?`<div class="hint" style="margin:0 0 6px">${esc(edItem.credito)}</div>`:''}${M.imgurl?`<label class="ed-f"><span class="ed-l">…ou o endereço de uma imagem (https://…)</span><input type="url" data-f="imgurl" value="${esc(edItem.imgurl||'')}" placeholder="https://…"></label>`:''}</div>`;
   }
   h+=`<div class="ed-campos">${M.campos.map(c=>campoHtml(M,c)).join('')}</div>`;
-  if(edM==='bcal'&&!edNovo)h+=`<button type="button" class="btn ghost" id="ed-feito" style="margin-top:6px">Marcar como feito ✓</button>`;
+  if((edM==='bcal'||edM==='auto')&&!edNovo)h+=`<button type="button" class="btn ghost" id="ed-feito" style="margin-top:6px">Marcar como feito ✓</button>`;
   const link=urlSegura(edItem.link);
   if(link)h+=`<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Abrir link ↗</a>`;
   h+=`<div class="msg" id="ed-msg"></div><div class="row ed-bt"><button type="button" class="btn" id="ed-salvar">Salvar</button><button type="button" class="btn ghost" id="ed-cancelar">Cancelar</button>${edNovo?'':'<button type="button" class="btn ghost" id="ed-apagar" style="color:var(--warn)">Apagar</button>'}</div></div>`;
@@ -3486,7 +3621,97 @@ function ligarIdeiasVazias(box,m){
   };
   espFotosPratos(box);espFotosWiki(box);
 }
-function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho()}
+/* ---------- mensagens delicadas ao concluir algo ---------- */
+const MIMOS=['Que lindo! Mais um passinho seu ✨','Você é demais ♡','Feito com carinho. Parabéns!','Um dia de cada vez, e você está indo muito bem','Orgulho de você 🌸','Cada pequena conquista conta','Isso merece um café quentinho ☕','Mais uma coisa bonita no seu dia'];
+let mimoT=null;
+function mimo(txt){
+  const t=$('#toast');if(!t)return;
+  t.textContent=txt||MIMOS[Math.floor(Math.random()*MIMOS.length)];
+  t.classList.add('on');clearTimeout(mimoT);mimoT=setTimeout(()=>t.classList.remove('on'),2800);
+}
+/* ---------- contagem regressiva ---------- */
+let contagem=load('contagem',[]);
+const TIPOS_CONT=['Aniversário','Viagem','Evento','Formatura','Outro'];
+const CONT_EMO={'Aniversário':'🎂','Viagem':'✈️','Evento':'🎟️','Formatura':'🎓','Outro':'⭐','Presente':'🎁','Data especial':'💗'};
+function eventosFuturos(){
+  const L=[];
+  contagem.forEach(e=>{if(e.data)L.push({nome:e.nome,d:e.anual?proxAnual(e.data):e.data,tipo:e.tipo||'Evento',e,quem:'cont'})});
+  load('m_datas',[]).forEach(x=>{if(x.data)L.push({nome:x.nome,d:proxAnual(x.data),tipo:x.cat==='Aniversário'?'Aniversário':'Data especial',go:['mod:datas','organizacao'],quem:'datas'})});
+  load('m_viag',[]).forEach(x=>{if(x.ini&&x.status!=='Concluída')L.push({nome:x.nome,d:x.ini,tipo:'Viagem',go:['mod:viag','viagens'],quem:'viag'})});
+  load('m_pres',[]).forEach(x=>{if(x.quando&&x.status!=='Entregue')L.push({nome:x.nome+(x.pessoa?' para '+x.pessoa:''),d:x.quando,tipo:'Presente',go:['mod:pres','organizacao'],quem:'pres'})});
+  return L.map(x=>Object.assign(x,{n:diffD(HJ,x.d)})).filter(x=>x.n>=0).sort((a,b)=>a.n-b.n);
+}
+function marcasDoMes(y,m){
+  const mp={},mm=String(m+1).padStart(2,'0'),pre=y+'-'+mm+'-',dentro=s=>typeof s==='string'&&s.startsWith(pre);
+  const add=(dia,txt)=>{(mp[dia]=mp[dia]||[]).push(txt)};
+  load('m_datas',[]).forEach(x=>{if(x.data&&x.data.slice(5,7)===mm)add(+x.data.slice(8,10),'🎂 '+x.nome)});
+  load('m_viag',[]).forEach(x=>{if(!x.ini)return;const fim=x.fim||x.ini;for(let d=new Date(x.ini+'T12:00'),k=0;iso(d)<=fim&&k<90;d.setDate(d.getDate()+1),k++){const s=iso(d);if(dentro(s))add(+s.slice(8,10),'✈️ '+x.nome)}});
+  [['m_bcal','data','💅'],['m_docs','venc','📄'],['m_pres','quando','🎁'],['m_auto','data','🌿']].forEach(([k,f,e])=>load(k,[]).forEach(x=>{if(dentro(x[f]))add(+x[f].slice(8,10),e+' '+x.nome)}));
+  contagem.forEach(x=>{if(!x.data)return;const s=x.anual?(y+x.data.slice(4)):x.data;if(dentro(s))add(+s.slice(8,10),(CONT_EMO[x.tipo]||'⭐')+' '+x.nome)});
+  return mp;
+}
+function calendarioMarcado(){
+  const d=new Date(),y=d.getFullYear(),m=d.getMonth(),dow=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),mc=marcasDoMes(y,m);
+  let cal='<table class="cal"><tr>'+['D','S','T','Q','Q','S','S'].map(x=>`<th>${x}</th>`).join('')+'</tr><tr>'+'<td></td>'.repeat(dow);
+  for(let i=1;i<=nd;i++){if((dow+i-1)%7===0&&i>1)cal+='</tr><tr>';const ms=mc[i],t=ms?` title="${esc(ms.join(' · '))}"`:'';
+    cal+=`<td${t} class="${ms?'marc':''}">${i===d.getDate()?`<span class="t">${i}</span>`:i}${ms?'<i class="pt"></i>':''}</td>`}
+  return cal+'</tr></table>';
+}
+function modalCont(e){
+  const novo=!e;ppModal('<h2 class="ed-t">'+(novo?'Novo evento':'Editar evento')+'</h2><div class="ed-campos"><label class="ed-f"><span class="ed-l">O que vai acontecer</span><input id="ct-n" maxlength="60" placeholder="Ex.: Viagem para a praia"></label><label class="ed-f"><span class="ed-l">Data</span><input type="date" id="ct-d"></label><label class="ed-f"><span class="ed-l">Tipo</span><select id="ct-t">'+TIPOS_CONT.map(t=>'<option>'+t+'</option>').join('')+'</select></label><label class="ed-b"><input type="checkbox" id="ct-a"> Repete todo ano (aniversários, por exemplo)</label></div><div class="msg" id="ct-msg"></div><div class="row ed-bt"><button class="btn" id="ct-s">Salvar</button><button class="btn ghost" id="ct-c">Cancelar</button>'+(novo?'':'<button class="btn ghost" id="ct-x" style="color:var(--warn)">Apagar</button>')+'</div>');
+  if(e){$('#ct-n').value=e.nome;$('#ct-d').value=e.data||'';$('#ct-t').value=e.tipo||'Evento';$('#ct-a').checked=!!e.anual}
+  $('#ct-c').onclick=fecharEditor;
+  if(!novo)$('#ct-x').onclick=()=>{if(confirm('Apagar "'+e.nome+'"?')){contagem=contagem.filter(x=>x!==e);save('contagem',contagem);fecharEditor();renderContagem()}};
+  $('#ct-s').onclick=()=>{const n=$('#ct-n').value.trim(),d=$('#ct-d').value,m=$('#ct-msg');m.style.color='var(--warn)';
+    if(!n){m.textContent='Dê um nome para o evento.';return}if(!d){m.textContent='Escolha a data.';return}
+    const dados={nome:n,data:d,tipo:$('#ct-t').value,anual:$('#ct-a').checked};
+    if(novo)contagem.push(Object.assign({id:Date.now()},dados));else Object.assign(e,dados);
+    save('contagem',contagem);fecharEditor();renderContagem()};
+}
+function renderContagem(){
+  const el=$('#modulo'),L=eventosFuturos();
+  const cartao=(x,i)=>{
+    const emo=CONT_EMO[x.tipo]||'⭐',dl=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    return `<button type="button" class="ct-c ${i===0?'ct-prim':''}" data-i="${i}"><span class="ct-emo">${emo}</span><span class="ct-nome">${esc(x.nome)}</span><span class="ct-n">${x.n===0?'É hoje!':x.n}</span><span class="ct-un">${x.n===0?'♡':(x.n===1?'dia':'dias')}</span><small>${cap(dl)}</small></button>`};
+  el.innerHTML=`<div class="card mod-top"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Contagem regressiva</h2><div class="hint" style="margin:2px 0 0">Aniversários, viagens, eventos e datas importantes. As datas especiais, viagens e presentes que você já cadastrou aparecem aqui sozinhas.</div></div><button class="btn" id="ct-novo">+ Novo evento</button></div></div>
+   <div class="ct-grade">${L.length?L.map(cartao).join(''):'<div class="card hint" style="grid-column:1/-1;text-align:center">Nada para contar ainda. Cadastre um evento ou uma data especial.</div>'}</div>
+   <div class="card"><h2>Calendário do mês</h2><div style="text-align:center;font-family:var(--serif);margin-bottom:6px">${cap(new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</div>${calendarioMarcado()}<div class="hint">Os pontinhos marcam os dias com datas, viagens, cuidados e eventos. Toque num dia marcado para ver o que é.</div></div>`;
+  $('#ct-novo').onclick=()=>modalCont(null);
+  el.querySelector('.ct-grade').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const x=L[+b.dataset.i];if(x.quem==='cont')modalCont(x.e);else if(x.go)showSec(x.go[0],x.go[1])};
+  el.querySelectorAll('td.marc').forEach(td=>td.onclick=()=>alert(td.title));
+}
+/* ---------- mural de memórias (polaroides a partir do Diário de memórias) ---------- */
+async function renderMural(){
+  const el=$('#modulo');
+  el.innerHTML='<div class="card hint">Abrindo o mural…</div>';
+  await carregarItens('memo');
+  const l=itensDe('memo').slice().sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  const pol=(it,i)=>{const f=srcDe(it),dt=it.data?new Date(it.data+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'';
+    return `<button type="button" class="polx r${i%4}" data-id="${it.id}"><span class="polx-fita"></span>${f?`<span class="polx-f" style="background-image:url('${f.replace(/'/g,'%27')}')"></span>`:`<span class="polx-f polx-nota">${esc((it.nota||it.nome||'').slice(0,90))}</span>`}<b>${esc(it.nome||'Memória')}</b><small>${dt}${it.fav?' ♡':''}</small></button>`};
+  el.innerHTML=`<div class="card mod-top"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Mural de memórias</h2><div class="hint" style="margin:2px 0 0">Fotos, datas especiais e lembranças presas no seu mural. As memórias são as do Diário de memórias.</div></div><button class="btn" id="mu-novo">+ Nova memória</button></div></div>
+   <div class="mural-par">${l.length?l.map(pol).join(''):'<div class="card hint" style="grid-column:1/-1;text-align:center">O seu mural ainda está vazio. Adicione a primeira memória, com foto, data e uma frase sobre o dia.</div>'}</div>`;
+  $('#mu-novo').onclick=()=>{showSec('mod:memo','diario');abrirEditor('memo',null)};
+  el.querySelector('.mural-par').onclick=async ev=>{const b=ev.target.closest('[data-id]');if(!b)return;const it=l.find(x=>String(x.id)===b.dataset.id);if(it){showSec('mod:memo','diario');await carregarItens('memo');abrirEditor('memo',it)}};
+}
+/* ---------- início: próximos compromissos e resumo das metas ---------- */
+function proximosCompromissos(){
+  const out=[],ag=new Date(),hh=ag.getHours()+ag.getMinutes()/60,hj=ag.getDay(),num=s=>{const [a,b]=s.split(':').map(Number);return a+(b||0)/60};
+  for(let k=0;k<7;k++){const dia=(hj+k)%7;
+    agenda.filter(e=>e.dia===dia&&e.ini&&(k>0||num(e.ini)>=hh-0.25)).sort((a,b)=>a.ini.localeCompare(b.ini)).forEach(e=>out.push({k,ord:k+num(e.ini)/100,quando:(k===0?'Hoje':k===1?'Amanhã':DIAS[dia])+' · '+e.ini,txt:e.titulo,emo:'🗓️'}))}
+  eventosFuturos().filter(x=>x.n<=30).forEach(x=>out.push({k:x.n,ord:x.n,quando:x.n===0?'Hoje':x.n===1?'Amanhã':'Em '+x.n+' dias',txt:x.nome,emo:CONT_EMO[x.tipo]||'⭐'}));
+  return out.sort((a,b)=>a.ord-b.ord).slice(0,4);
+}
+function renderIniCards(){
+  const box=$('#ini-cards');if(!box)return;
+  const pc=proximosCompromissos(),feitas=metas.filter(m=>m.ok).length,tot=metas.length,pm=tot?Math.round(feitas/tot*100):0;
+  const cx=poup.slice().sort((a,b)=>ppGuardado(b)/b.meta-ppGuardado(a)/a.meta).slice(0,2);
+  box.innerHTML=`<div class="card ini-c"><h3>Próximos compromissos</h3>${pc.length?pc.map(x=>`<div class="ini-l"><span>${x.emo}</span><div><b>${esc(x.txt)}</b><small>${esc(x.quando)}</small></div></div>`).join(''):'<div class="hint" style="margin:0">Nada marcado por enquanto. Adicione na sua <button class="lnk" data-go="agenda" data-g="organizacao">Agenda semanal</button>.</div>'}</div>
+   <div class="card ini-c"><h3>Resumo das metas</h3>${tot?`<div class="ini-m"><span>Metas do mês</span><b>${feitas} de ${tot}</b></div><div class="g-bar"><i style="width:${pm}%;background:${ppCor(pm)}"></i></div>`:'<div class="hint" style="margin:0 0 6px">Nenhuma meta do mês ainda. <button class="lnk" data-go="metas" data-g="metas">Criar metas</button></div>'}${cx.map(c=>{const p=Math.min(100,Math.round(ppGuardado(c)/c.meta*100));return `<div class="ini-m" style="margin-top:10px"><span>${esc(c.nome)}</span><b>${p}%</b></div><div class="g-bar"><i style="width:${p}%;background:${ppCor(p)}"></i></div>`}).join('')}${(!tot&&!cx.length)?'':''}</div>`;
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showSec(b.dataset.go,b.dataset.g));
+}
+const _renderInicioOriginal=renderInicio;
+renderInicio=function(){_renderInicioOriginal();renderIniCards()};
+function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho();else if(m==='contagem')renderContagem();else if(m==='mural')renderMural()}
 
 /* ---------- lembretes (aparecem no Início) ---------- */
 function lembretes(){
@@ -3494,6 +3719,8 @@ function lembretes(){
   load('m_docs',[]).forEach(x=>{if(x.venc){const n=diffD(HJ,x.venc);if(n<=(+x.antes||30))add(x.venc,'📄 '+x.nome+(n<0?' venceu':' vence'),'mod:docs','organizacao')}});
   load('m_datas',[]).forEach(x=>{if(x.data){const d=proxAnual(x.data),n=diffD(HJ,d);if(n<=(+x.antes||14))add(d,'🎂 '+x.nome+(x.pessoa?' ('+x.pessoa+')':''),'mod:datas','organizacao')}});
   load('m_bcal',[]).forEach(x=>{if(x.data&&!x.feito){const n=diffD(HJ,x.data);if(n<=(+x.antes||1))add(x.data,'💅 '+x.nome+(x.hora?' às '+x.hora:''),'mod:bcal','beleza')}});
+  load('m_auto',[]).forEach(x=>{if(x.data&&!x.feito){const n=diffD(HJ,x.data);if(n<=(+x.antes||1))add(x.data,'🌿 '+x.nome+(x.hora?' às '+x.hora:''),'mod:auto','autocuidado')}});
+  contagem.forEach(x=>{if(!x.data)return;const d=x.anual?proxAnual(x.data):x.data,n=diffD(HJ,d);if(n>=0&&n<=7)add(d,(CONT_EMO[x.tipo]||'⭐')+' '+x.nome,'mod:contagem','organizacao')});
   load('m_viag',[]).forEach(x=>{if(x.ini&&x.status!=='Concluída'){const n=diffD(HJ,x.ini);if(n>=0&&n<=30)add(x.ini,'✈️ Viagem: '+x.nome,'mod:viag','viagens')}});
   load('m_pres',[]).forEach(x=>{if(x.quando&&x.status!=='Entregue'){const n=diffD(HJ,x.quando);if(n<=7)add(x.quando,'🎁 '+x.nome+' para '+x.pessoa,'mod:pres','organizacao')}});
   load('m_comp',[]).forEach(x=>{if(x.prazo&&x.status==='Entregue'){const n=diffD(HJ,x.prazo);if(n>=0&&n<=5)add(x.prazo,'📦 Prazo de troca: '+x.nome,'mod:comp','financeiro')}});
@@ -3563,7 +3790,7 @@ $('#cv-gerar').onclick=async()=>{
 olhinho($('#pw-nova'));
 /* sincronização: cartão em Configurações */
 if(sb&&lsGet('_nuvem')==='1'){
-  $('#priv').textContent='🔒 Seus dados ficam guardados na sua conta, protegidos pelo seu login, com uma cópia neste aparelho. Ninguém mais enxerga o que você anota dentro do app.';
+  $('#priv').textContent='🔒 Seus dados ficam guardados na sua conta, protegidos pelo login, com uma cópia neste aparelho. Dentro do app, só você vê o que anota; quem administra o servidor tem acesso técnico ao banco.';
   $('#nuvem-card').style.display='';
   $('#nuvem-info').textContent='Conectada como '+emailNuvem+'.';
   $('#nuvem-sync').onclick=async()=>{setStatus('☁️ Sincronizando…','var(--muted)');try{await nuvemFlush();if(await nuvemPull())location.reload()}catch(e){setStatus('⚠️ Sem conexão agora','var(--warn)')}};

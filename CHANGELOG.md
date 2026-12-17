@@ -1,5 +1,23 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [6.0.0] — 2026-12-17
+### Lupinha de cores e tema personalizado
+- Em **Configurações → Aparência → Criar o meu tema**: escolha uma cor e o app sugere **cinco paletas** que combinam (tom sobre tom, duas vizinhas, contraste suave e aquarela). No Chrome e no Edge do computador há também a **lupinha**, que aponta para qualquer cor da tela. A paleta escolhida vira o tema **"Meu tema"** e muda o app inteiro, inclusive a cena de fundo da tela inicial. Os seis temas que já existiam continuam.
+### Novas abas
+- **Cantinho da leitura** (Mais): **Livros** (quero ler, lendo, lido, com nota em estrelas, data e frases favoritas) e **Frases favoritas**.
+- **Contagem regressiva** (Rotina): quantos dias faltam para aniversários, viagens, presentes e eventos. As **datas especiais, viagens e presentes já cadastrados aparecem sozinhos**. Eventos próprios podem repetir todo ano. Inclui um **calendário do mês com pontinhos** nos dias marcados.
+- **Meu autocuidado** (Mais): consultas, cuidados pessoais, atividades e lembretes, com repetição, horário e botão "Marcar como feito". Entram nos lembretes da tela inicial.
+- **Mural de memórias** (Diário): as memórias do Diário viram **polaroides** com fita adesiva. Tocar em uma abre a memória. Sem duplicar dados.
+- **Cofrinho dos sonhos**: é a tela **Finanças → Caixinhas**, já existente; ganhou esse nome no título.
+### Tela inicial e melhorias
+- Início com **Próximos compromissos** (cronograma, datas e viagens) e **Resumo das metas** (metas do mês e caixinhas) com barras de progresso.
+- **Metas do mês** com barra de progresso; **calendário do Início** com marcações.
+- **Mensagens delicadas** ao concluir metas, itens de beleza, desejos, cuidados, dieta e metas das caixinhas.
+- **Animações suaves** ao trocar de tela, nas barras e nos botões (respeitam a opção "reduzir movimento" do aparelho). Fio dourado sob os títulos, textura de papel muito leve e fita adesiva nas caixinhas.
+### Privacidade e sincronização (revisão)
+- Textos de privacidade corrigidos para dizer a verdade: **dentro do app só você vê o que anota; quem administra o servidor tem, tecnicamente, acesso ao banco de dados**; só os recursos que usam a internet (fotos de destinos e receitas, leitura de PDF e imagens) saem do aparelho, e apenas o nome do lugar ou do prato é consultado.
+- Revisadas as chaves sincronizadas: as novas abas usam o mesmo armazenamento das atuais (m_livros, m_frafav, m_auto) e a chave contagem, e entram no backup e na sincronização. Nenhuma tabela do banco foi alterada.
+
 ## [5.0.0] — 2026-12-17
 ### Caixinhas de poupança
 - Nova tela **Finanças → Caixinhas**: crie metas (ex.: "Comprar um apê") com valor total, prazo opcional e quanto guardar por **mês** ou por **semana**. Toque em **Guardar** (ou **Retirar**) a cada valor.
