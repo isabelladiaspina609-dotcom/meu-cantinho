@@ -1,5 +1,10 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.4.2] — 2026-12-17
+### Mural: polaroides no tamanho original, só o recado diminui
+- Os **polaroides voltaram ao tamanho original** (123 x 166 e 135 x 205), mantendo o visual leve de vidro.
+- Só o **quadro do recado** ficou menor (132 x 80), logo abaixo dos polaroides, sem sobrepor.
+
 ## [4.4.1] — 2026-12-17
 ### Mural minimalista de verdade e saudação mais afastada das flores
 - Os quadrinhos do mural (molduras e recado) agora são **quadrados de vidro finos**, alinhados e sem inclinação, sem alfinete, sem sombra e com o coração bem discreto. O recado ficou menor, no mesmo estilo.
