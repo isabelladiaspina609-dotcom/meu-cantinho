@@ -1,5 +1,14 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [4.7.1] — 2026-12-17
+### Leitor do plano do nutricionista entende o formato real
+- Títulos com **emojis** (🌅 Desjejum, ☀️ ALMOÇO, 🍎 LANCHE DA TARDE…) e com **barra** ("ALMOÇO | 12:00 às 12:30").
+- **Horários de início e fim** mesmo com espaços soltos pelo PDF ("0 7 :00 às 0 7 : 3 0", "09 :00 às 09 30"). O cronograma mostra cada refeição com a duração real (ex.: 7h–7h30). "Horário livre" fica sem horário.
+- **Itens que se somam**: no plano, os itens de uma refeição formam um prato único (frango + feijão + arroz + legumes + folhas). **"— ou —"** separa as opções (ex.: Sanduíches ou Legumes com proteína ou Crepioca).
+- **"Alternativas"** viram "Pode trocar por" (ex.: "Feijão: Ervilha, Grão-de-Bico ou Lentilha; Arroz: Mandioquinha, Abóbora…").
+- Conserta falhas do PDF: "S anduiches", "Gr ã o - de - Bico", "C enoura", "15 0g".
+- Dois botões ao colar o texto: **Organizar como plano** (repete todo dia) e **Organizar como sugestões** (um prato por dia).
+
 ## [4.7.0] — 2026-12-17
 ### Editar compromisso, busca de verdade e Ajuda
 - **Editar compromisso** no cronograma: ao tocar num compromisso abre uma janela para mudar o nome, o dia, o início e o fim, ou apagar. O app confere o horário (fim depois do início).

@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="4.7.0">
+<meta name="app-version" content="4.7.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -883,11 +883,12 @@
   </div>
   <div class="card" id="ds-card">
     <h2>Sugestões do nutricionista</h2>
-    <div class="hint" style="margin:0 0 10px">Cole aqui o texto que o nutri mandou (plano ou lista de sugestões) e toque em <b>Organizar</b>. Eu separo por refeição e, se houver dia da semana no texto, já preencho a tabela. Depois posso <b>sugerir os pratos do dia</b>, <u>sempre usando só o que ele passou</u>.</div>
+    <div class="hint" style="margin:0 0 10px">Cole aqui o texto que o nutri mandou e toque em <b>Organizar como plano</b> (o plano original, que repete todo dia) ou em <b>Organizar como sugestões</b> (uma lista de ideias, um prato por dia). Eu separo por refeição e, se houver dia da semana no texto, já preencho a tabela. Depois posso <b>sugerir os pratos do dia</b>, <u>sempre usando só o que ele passou</u>.</div>
     <div class="row" style="align-items:center;margin-bottom:8px"><input type="file" id="ds-file" accept="application/pdf,.pdf"><span class="hint" style="margin:0">Envie o <b>PDF</b> do nutricionista: eu leio e já preencho a semana.</span></div>
     <textarea id="ds-cola" rows="6" placeholder="Exemplo:&#10;Café da manhã: pão integral com ovo; iogurte com frutas&#10;Almoço&#10;- arroz, feijão e frango grelhado&#10;- ou peixe assado com legumes&#10;Segunda-feira&#10;Jantar: sopa de legumes"></textarea>
     <div class="row" style="margin:8px 0">
-      <button class="btn" id="ds-org">Organizar</button>
+      <button class="btn" id="ds-plano">Organizar como plano</button>
+      <button class="btn ghost" id="ds-org">Organizar como sugestões</button>
       <button class="btn ghost" id="ds-hoje">💡 Sugerir os pratos de hoje</button>
       <button class="btn ghost" id="ds-sem">Preencher a semana (só os vazios)</button>
     </div>
@@ -1431,12 +1432,14 @@ let dietaSug=load('dieta_sug',null);
 if(!dietaSug||!Array.isArray(dietaSug.m))dietaSug={m:[[],[],[],[],[],[]]};
 dietaSug.m=REF.map((_,i)=>Array.isArray(dietaSug.m[i])?dietaSug.m[i]:[]);
 dietaSug.b=REF.map((_,i)=>Array.isArray(dietaSug.b)&&typeof dietaSug.b[i]==='string'?dietaSug.b[i]:'');   /* base do plano original: o que se repete todo dia */
+dietaSug.bs=REF.map((_,i)=>Array.isArray(dietaSug.bs)&&typeof dietaSug.bs[i]==='string'?dietaSug.bs[i]:'');   /* trocas permitidas do plano base */
+dietaSug.e=REF.map((_,i)=>Array.isArray(dietaSug.e)&&typeof dietaSug.e[i]==='string'?dietaSug.e[i]:'');   /* fim de cada refeição */
 dietaSug.h=REF.map((_,i)=>Array.isArray(dietaSug.h)&&typeof dietaSug.h[i]==='string'?dietaSug.h[i]:'');   /* horário de cada refeição, ex.: 07:30 */
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const escD=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 /* sugestão do dia: roda pela lista do nutri, sem repetir em dias seguidos; troca = outro item da mesma lista */
 function sugerir(dia,i){
-  const p=dietaSug.m[i];if(!p.length){const b=dietaSug.b[i];return b?{t:b,s:''}:null}   /* sem lista de sugestões: repete o plano todo dia */
+  const p=dietaSug.m[i];if(!p.length){const b=dietaSug.b[i];return b?{t:b,s:dietaSug.bs[i]||''}:null}   /* sem lista de sugestões: repete o plano todo dia */
   
   const sem=Math.floor(Date.now()/604800000),n=p.length,k=(ORDEM.indexOf(dia)+sem*3+i)%n;
   return {t:p[k],s:n>1?p[(k+1)%n]:''};
@@ -1467,41 +1470,74 @@ function renderHojeDieta(){
 const DIA_NOMES={domingo:0,dom:0,segunda:1,seg:1,terca:2,ter:2,quarta:3,qua:3,quinta:4,qui:4,sexta:5,sex:5,sabado:6,sab:6};
 const REF_PADROES=[[/^(merenda)\b/,3],[/^refeicao\s*1\b/,0],[/^refeicao\s*2\b/,1],[/^refeicao\s*3\b/,2],[/^refeicao\s*4\b/,3],[/^refeicao\s*5\b/,4],[/^refeicao\s*6\b/,5],[/^(pre.?treino|pos.?treino)\b/,3],[/^(cafe da manha|cafe|desjejum)\b/,0],[/^(lanche da manha|lanche matinal|colacao|lanche 1)\b/,1],[/^(almoco)\b/,2],[/^(lanche da tarde|lanche 2|lanche)\b/,3],[/^(jantar|janta)\b/,4],[/^(ceia)\b/,5]];
 const fmtHora=(hh,mm)=>{hh=+hh;mm=mm?+mm:0;return hh>23||mm>59?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
-const horaNoTexto=s=>{const m=String(s).match(/(?:^|[^\d])(\d{1,2})\s*(?:h|hs)\s*(\d{2})?(?!\d)/i)||String(s).match(/(?:^|[^\d])(\d{1,2}):(\d{2})(?!\d)/);return m?fmtHora(m[1],m[2]):''};
-function parseCardapio(texto){
-  const pool=REF.map(()=>[]),dias={},horas=REF.map(()=>'');let dia=null,ref=null,lidas=0;
-  const add=(txt,alt)=>{
-    const partes=txt.split(/\s+ou\s+/i).map(x=>x.replace(/^[\s,;.]+|[\s,;.]+$/g,'')).filter(Boolean);if(!partes.length)return;
-    lidas++;
-    if(dia==null){partes.forEach(p=>pool[ref].push(p));return}
-    const k=dia+'_'+ref,c=dias[k]=dias[k]||{t:'',s:''};
-    if(alt){c.s=(c.s?c.s+'; ':'')+partes.join('; ');return}
-    c.t=(c.t?c.t+'; ':'')+partes[0];if(partes.length>1)c.s=(c.s?c.s+'; ':'')+partes.slice(1).join('; ');
+/* junta números que o PDF separou ("0 7 :00" vira "07:00") e devolve os horários na ordem em que aparecem */
+function horasDoTexto(s){
+  const t=String(s).replace(/(\d|:)\s+(?=\d|:)/g,'$1');const r=[];
+  for(const m of t.matchAll(/(\d{1,2}):(\d{2})|\b(\d{1,2})h(\d{2})?\b|\b(\d{2})(\d{2})\b/gi)){
+    const v=m[1]!==undefined?fmtHora(m[1],m[2]):m[3]!==undefined?fmtHora(m[3],m[4]):fmtHora(m[5],m[6]);if(v)r.push(v);
+  }
+  return r;
+}
+/* conserta falhas comuns de PDF: "S anduiches", "Gr ã o - de - Bico", "15 0g" */
+function limpaArtefatos(s){
+  return s.replace(/\b([A-ZÀ-Ú])\s+([a-zà-ú]{2,})/g,'$1$2')
+    .replace(/([A-Za-zÀ-ú])\s+([ãõáéíóúâêôç])\s+([A-Za-zÀ-ú])/g,'$1$2$3')
+    .replace(/([A-Za-zÀ-ú])\s-\s([A-Za-zÀ-ú])/g,'$1-$2')
+    .replace(/(\d{2,})\s(\d{1,2}g)\b/g,'$1$2');
+}
+/* modo "plano": os itens de uma mesma refeição se somam (frango + feijão + arroz) e só "— ou —" separa opções.
+   modo "sug": cada item é uma sugestão independente. */
+function parseCardapio(texto,modo){
+  const horas=REF.map(()=>''),fins=REF.map(()=>''),G={};let dia=null,ref=null,cur=null,lidas=0;
+  const dk=()=>dia==null?'p':dia,gr=()=>(G[dk()]=G[dk()]||REF.map(()=>[]))[ref];
+  const novoGrupo=()=>{cur={c:[],a:[]};gr().push(cur);return cur};
+  const nomeCurto=s=>(s.match(/^[^,—(]+?(?=\s+ou\s|,|\s—|\(|$)/)||[s])[0].trim();
+  const addAlt=txt=>{if(!cur||!cur.c.length)return;const t=txt.replace(/^[\s:]+|[\s.]+$/g,'');if(t)cur.a.push(nomeCurto(cur.c[cur.c.length-1])+': '+t)};
+  const addItem=raw=>{
+    if(ref==null)return;
+    const partes=raw.split(/\s*[◆◇]\s*(?=alternativ)/i);
+    let main=partes[0].replace(/^op[cç][aãoõ]+e?s?\s*\d*\s*[:.)\-–—]*\s*/i,'').replace(/^[\s,;.]+|[\s,;.]+$/g,'');
+    if(/^(op[cç][aãoõ]+e?s?|alternativ[ao]s?)\s*\d*\s*:?\s*$/i.test(partes[0].trim()))main='';
+    const alt0=main.match(/^alternativ[ao]s?\s*:\s*(.*)$/i);
+    if(alt0){addAlt(alt0[1]);return}
+    if(main&&/[a-zà-ú]{2}/i.test(main)){
+      if(modo==='sug'||!cur)novoGrupo();
+      cur.c.push(main);lidas++;
+    }
+    partes.slice(1).forEach(p=>{const a=p.match(/^alternativ[ao]s?\s*:\s*(.*)$/i);if(a)addAlt(a[1])});
   };
-  String(texto||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(linha=>{
-    let limpa=linha.replace(/^(?:[\s\-–—•*·▪●○✓✔►>→]+|\d{1,2}[.)]\s+)+/,'').trim();if(!limpa)return;
+  String(texto||'').split(/\r?\n/).map(l=>limpaArtefatos(l.trim())).filter(Boolean).forEach(linha=>{
+    let limpa=linha.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^\d{1,2}[.)]\s+/,'').trim();if(!limpa)return;
     let horaLinha='';
-    const lead=limpa.match(/^(\d{1,2})\s*(?:h|:)\s*(\d{2})?\s*(?:hs|h)?\s*[-–—:]*\s*(.+)$/i);   /* "07:00 - Café da manhã" */
+    const lead=limpa.match(/^(\d{1,2})\s*(?:h|:)\s*(\d{2})?\s*(?:hs|h)?\s*[-–—:|]*\s*(.+)$/i);
     if(lead&&REF_PADROES.some(([re])=>re.test(nz(lead[3])))){horaLinha=fmtHora(lead[1],lead[2]);limpa=lead[3].trim()}
     const n=nz(limpa),soDia=n.replace(/-?feira/,'').replace(/[:.\s-]+$/,'');
-    if(/^(todos os dias|todo dia|diario|qualquer dia|sugestoes|opcoes)$/.test(soDia)){dia=null;ref=null;return}
-    if(Object.prototype.hasOwnProperty.call(DIA_NOMES,soDia)){dia=DIA_NOMES[soDia];ref=null;return}
+    if(/^(todos os dias|todo dia|diario|qualquer dia|sugestoes|opcoes)$/.test(soDia)){dia=null;ref=null;cur=null;return}
+    if(Object.prototype.hasOwnProperty.call(DIA_NOMES,soDia)){dia=DIA_NOMES[soDia];ref=null;cur=null;return}
     const mp=REF_PADROES.find(([re])=>re.test(n));
     if(mp){
-      ref=mp[1];
-      const th=horaLinha||horaNoTexto(limpa);if(th)horas[ref]=th;
-      const mm=n.match(mp[0]),resto=limpa.slice(mm?mm[0].length:0).replace(/^[\s:\-–—()]+/,'');
-      const semHora=resto.replace(/(?:às\s*)?(?:\b\d{1,2}\s*(?:h|hs)(?:\s*\d{2})?\b|\b\d{1,2}:\d{2}\b)/gi,' ').replace(/[()]/g,' ').replace(/\s+/g,' ').trim().replace(/^[\s:\-–—]+/,'');
-      const sh=semHora.replace(/^op[cç][aãoõ]+e?s?\s*\d*\s*[:.)\-–—]*\s*/i,'').trim();   /* tira "Opção 1:" mas guarda o prato que vem depois */
-      if(nz(sh).length>1)add(sh);
+      ref=mp[1];cur=null;
+      const mm=n.match(mp[0]),resto=limpa.slice(mm?mm[0].length:0);
+      const hs=horasDoTexto(resto);
+      if(horaLinha){horas[ref]=horaLinha;if(hs[0])fins[ref]=hs[0]}else{if(hs[0])horas[ref]=hs[0];if(hs[1])fins[ref]=hs[1]}
+      const semHora=resto.replace(/(\d|:)\s+(?=\d|:)/g,'$1').replace(/(^|\s)(?:às|as|até)(?=\s|\d|$)/gi,'$1 ').replace(/\s*(?:\b\d{1,2}:\d{2}\b|\b\d{1,2}h(?:\d{2})?\b|\b\d{4}\b)/gi,' ').replace(/[()|]/g,' ').replace(/\s+/g,' ').trim().replace(/^[\s:\-–—]+/,'');
+      if(nz(semHora).length>1&&!/^hor[a]rio\s+livre/.test(nz(semHora))&&!/^op(c|co)/.test(nz(semHora)))addItem(semHora);
       return;
     }
-    if(ref==null)return;                      /* texto solto, sem refeição: ignora */
-    const item=limpa.replace(/^op[cç][aãoõ]+e?s?\s*\d*\s*[:.)\-–—]*\s*/i,'').trim();   /* tira "Opção 1:" */
-    if(!item||!/[a-zà-ú]{2}/i.test(item))return;
-    add(/^ou\s/i.test(item)?item.replace(/^ou\s+/i,''):item,/^ou\s/i.test(item));
+    if(ref==null)return;
+    /* separador de opções: "— ou —", "ou" sozinho, ou "ou prato" */
+    const ou=limpa.match(/^ou\b[\s—–\-]*(.*)$/i);
+    if(ou){cur=null;const rest=ou[1].replace(/[—–\-\s]+$/,'');if(rest)addItem(rest);return}
+    if(/^op[cç][aãoõ]+e?s?\s*\d*\b/i.test(limpa))cur=null;
+    addItem(limpa);
   });
-  return {pool,dias,lidas,horas};
+  const pool=REF.map(()=>[]),trocas=REF.map(()=>[]),dias={},grp=g=>g.c.join(' + '),tro=g=>g.a.join('; ');
+  Object.entries(G).forEach(([k,porRef])=>porRef.forEach((gs,i)=>{
+    if(!gs.length)return;
+    if(k==='p'){pool[i]=gs.map(grp);trocas[i]=gs.map(tro)}
+    else dias[k+'_'+i]={t:gs.map(grp).join(' ou '),s:gs.map(tro).filter(Boolean).join('; ')};
+  }));
+  return {pool,trocas,dias,lidas,horas,fins};
 }
 function renderListasSug(){
   const hb=$('#ds-horas');
@@ -1516,13 +1552,13 @@ const msgSug=(t,erro)=>{const m=$('#ds-msg');m.style.color=erro?'var(--warn)':'v
    dia explícito no texto -> vai para aquele dia; várias opções por refeição -> giram pelos dias;
    uma só opção por refeição -> repete igual todos os dias */
 function aplicarTextoNutri(texto,modo){
-  const r=parseCardapio(texto);
+  const r=parseCardapio(texto,modo==='plano'?'plano':'sug');
   if(!r.lidas)return null;
   let novas=0,celulas=0,mantidas=0;
-  if(modo==='plano')r.pool.forEach((l,i)=>{if(l.length){dietaSug.b[i]=l.join(' ou ');novas++}});   /* plano original: vira o padrão de todos os dias */
+  if(modo==='plano')r.pool.forEach((l,i)=>{if(l.length){dietaSug.b[i]=l.join(' ou ');dietaSug.bs[i]=r.trocas[i].filter(Boolean).join('; ');novas++}});   /* plano original: vira o padrão de todos os dias */
   else r.pool.forEach((l,i)=>l.forEach(x=>{if(!dietaSug.m[i].some(y=>nz(y)===nz(x))){dietaSug.m[i].push(x);novas++}}));
   Object.entries(r.dias).forEach(([k,c])=>{const at=dieta[k]||{};if(at.t&&!at.auto){mantidas++;return}dieta[k]={t:c.t,s:c.s||at.s||''};celulas++});
-  let nHoras=0;(r.horas||[]).forEach((x,i)=>{if(x){dietaSug.h[i]=x;nHoras++}});
+  let nHoras=0;(r.horas||[]).forEach((x,i)=>{if(x){dietaSug.h[i]=x;dietaSug.e[i]=(r.fins&&r.fins[i])||'';nHoras++}});
   save('dieta_sug',dietaSug);save('dieta',dieta);
   const preench=preencherDias(ORDEM);
   const refeicoes=r.pool.filter(l=>l.length).length+new Set(Object.keys(r.dias).map(k=>k.split('_')[1])).size;
@@ -1544,6 +1580,11 @@ async function pdfTexto(file){
   }
   return out;
 }
+$('#ds-plano').onclick=()=>{
+  const x=aplicarTextoNutri($('#ds-cola').value,'plano');
+  if(!x){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
+  msgSug(resumoNutri(x,'Plano colado'));
+};
 $('#ds-org').onclick=()=>{
   const x=aplicarTextoNutri($('#ds-cola').value);
   if(!x){msgSug('Não encontrei nenhuma refeição no texto. Escreva o nome da refeição (Café da manhã, Almoço, Jantar…) e os pratos embaixo.',true);return}
@@ -1707,7 +1748,7 @@ function renderAgenda(){
   const view=window.__crView;
   const itensDia=d=>{
     const l=agenda.filter(e=>e.dia===d).map(e=>({id:e.id,t:e.titulo,ini:e.ini,fim:e.fim,c:cat(e.titulo),s:e.ini?num(e.ini):null,e:e.ini?(e.fim?num(e.fim):num(e.ini)+1):null}));
-    if(window.__crRef)REF.forEach((r,i)=>{const hh=dietaSug.h[i];if(hh){const s=num(hh),pr=(dieta[d+'_'+i]||{}).t||'';l.push({ref:i,t:curto[i],full:r,ini:hh,fim:null,c:'r',s,e:s+0.5,prato:pr})}});
+    if(window.__crRef)REF.forEach((r,i)=>{const hh=dietaSug.h[i];if(hh){const s=num(hh),pr=(dieta[d+'_'+i]||{}).t||'';const fe=dietaSug.e[i]&&num(dietaSug.e[i])>s?num(dietaSug.e[i]):s+0.5;l.push({ref:i,t:curto[i],full:r,ini:hh,fim:null,c:'r',s,e:fe,fimReal:!!dietaSug.e[i],prato:pr})}});
     return l;
   };
   const todos=ORDEM.map(d=>itensDia(d));
@@ -1719,8 +1760,8 @@ function renderAgenda(){
     it.forEach(x=>{if(x.s>=fim&&cur.length){cl.push(cur);cur=[];fim=-1}cur.push(x);fim=Math.max(fim,x.e)});if(cur.length)cl.push(cur);
     cl.forEach(c=>{const L=[];c.forEach(x=>{let i=L.findIndex(v=>v<=x.s);if(i<0){i=L.length;L.push(0)}L[i]=x.e;x.lane=i});c.forEach(x=>x.n=L.length)});return it};
   const bloco=x=>{const dados=x.ref!==undefined?'data-ref="'+x.ref+'"':'data-id="'+x.id+'"';
-    return '<div class="crev'+(x.ref!==undefined?' ref':'')+'" '+dados+' style="top:'+((x.s-H0)*RH)+'px;height:'+Math.max(22,(x.e-x.s)*RH-2)+'px;left:calc('+(x.lane/x.n*100)+'% + 2px);width:calc('+(100/x.n)+'% - 4px);'+estilo(x.c)+'"><b>'+esc2(x.t)+'</b><small>'+fm(x.s)+(x.ref===undefined?'–'+fm(x.e):'')+'</small></div>'};
-  const linha=x=>'<div class="crl" '+(x.ref!==undefined?'data-ref="'+x.ref+'"':'data-id="'+x.id+'"')+'><div class="crl-h">'+(x.ini?fm(x.s):'dia todo')+'</div><div class="crl-c" style="'+estilo(x.c)+'"><b>'+esc2(x.full||x.t)+'</b><small>'+(x.ini?fm(x.s)+(x.ref===undefined?' – '+fm(x.e):''):'O dia todo')+'</small>'+(x.prato?'<small>'+esc2(x.prato)+'</small>':'')+'</div></div>';
+    return '<div class="crev'+(x.ref!==undefined?' ref':'')+'" '+dados+' style="top:'+((x.s-H0)*RH)+'px;height:'+Math.max(22,(x.e-x.s)*RH-2)+'px;left:calc('+(x.lane/x.n*100)+'% + 2px);width:calc('+(100/x.n)+'% - 4px);'+estilo(x.c)+'"><b>'+esc2(x.t)+'</b><small>'+fm(x.s)+(x.ref===undefined||x.fimReal?'–'+fm(x.e):'')+'</small></div>'};
+  const linha=x=>'<div class="crl" '+(x.ref!==undefined?'data-ref="'+x.ref+'"':'data-id="'+x.id+'"')+'><div class="crl-h">'+(x.ini?fm(x.s):'dia todo')+'</div><div class="crl-c" style="'+estilo(x.c)+'"><b>'+esc2(x.full||x.t)+'</b><small>'+(x.ini?fm(x.s)+(x.ref===undefined||x.fimReal?' – '+fm(x.e):''):'O dia todo')+'</small>'+(x.prato?'<small>'+esc2(x.prato)+'</small>':'')+'</div></div>';
   const ordenar=l=>[...l].sort((a,b)=>(a.s===null?-1:a.s)-(b.s===null?-1:b.s));
   /* legenda e filtro das refeições */
   $('#cr-leg').innerHTML=Object.values(CAT).filter((c,i)=>i<4||dietaSug.h.some(Boolean)).map(c=>'<span class="chip" style="background:'+c[1]+';color:'+c[2]+';border-color:'+c[3]+'">'+c[0]+'</span>').join('')+(dietaSug.h.some(Boolean)?'<label class="cr-ref"><input type="checkbox" id="cr-ref" '+(window.__crRef?'checked':'')+'> Mostrar as refeições do nutricionista</label>':'<span class="hint" style="margin:0">As cores são escolhidas pela palavra (dentista, reunião, manicure…).</span>');
