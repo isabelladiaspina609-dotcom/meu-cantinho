@@ -6,7 +6,7 @@
 <title>Bella Vie</title>
 <meta name="description" content="A pastel pink personal planner with tabs: expense log that sorts entries into categories, weekly meal plan, weekly calendar, notes, daily routine checklists and a wishlist. Type short sentences and the page files them in the right place. Also known as a girly life organizer or personal assistant dashboard.">
 <meta name="theme-color" content="#f9d9e1">
-<meta name="app-version" content="6.1.0">
+<meta name="app-version" content="6.2.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella Vie">
@@ -846,6 +846,66 @@
   /* em telas baixas (notebooks) o mural diminui para não encostar na frase do dia */
   @media(min-width:1001px) and (max-height:820px){.mural{transform:scale(.82);transform-origin:top right}}
   @media(min-width:1001px) and (max-height:700px){.mural{transform:scale(.66);transform-origin:top right}}
+  /* ===== visão geral, relatório, favoritos, conquistas, fundos e impressão ===== */
+  .vg-dest{background:var(--accent2)!important}
+  .vg-dest h3{margin:0 0 8px;font-size:15px;font-family:var(--serif)}
+  .vg-d{padding:7px 0;border-top:0.5px solid rgba(0,0,0,.08);font-size:14px;line-height:1.5}.vg-dest h3+.vg-d{border-top:0}
+  .vg-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0 0 12px}
+  .vg-c{margin:0!important;display:flex;flex-direction:column;gap:6px}
+  .vg-t{display:flex;align-items:center;gap:8px}.vg-t h3{margin:0;font-size:15px;font-family:var(--serif)}
+  .vg-n{font-family:var(--serif);font-size:26px;line-height:1.15}
+  .vg-c small{color:var(--muted);font-size:12.5px}
+  .vg-c .lnk{align-self:flex-start;margin-top:auto}
+  .rl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 12px}
+  .rl-k{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .rl-k small{color:var(--muted);font-size:12.5px}.rl-k b{font-family:var(--serif);font-size:24px;font-weight:500}.rl-k span{font-size:12px;color:var(--muted);line-height:1.4}
+  .rl-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .rl-leg{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:3px 0}.rl-leg i{width:10px;height:10px;border-radius:50%;flex:none}.rl-leg span{flex:1}
+  .rl-m{padding:3px 0;font-size:14px;color:var(--muted)}.rl-m.ok{color:var(--ink)}
+  .rl-at{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:0.5px solid var(--line);font-size:14px}.rl-at:first-of-type{border-top:0}
+  .rl-print-titulo{display:none;font-family:var(--serif);font-size:20px;margin:0 0 10px}
+  .fv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .fv-i{display:flex;align-items:stretch;gap:4px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7)}
+  .fv-ir{flex:1;text-align:left;border:0;background:transparent;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+  .fv-ir b{font-weight:500;font-size:14.5px}.fv-ir small{color:var(--muted);font-size:12px}
+  .fv-i .x{align-self:center;margin-right:6px}
+  #pl-fav.on,#fav-btn-m.on{color:#d49a2a}
+  .cq-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .cq{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:16px 12px;border:1px dashed var(--line);border-radius:18px;background:rgba(255,255,255,.45);opacity:.7}
+  .cq.on{border-style:solid;border-color:var(--accent);background:var(--card);opacity:1;box-shadow:0 6px 16px rgba(var(--sh),.14)}
+  .cq-e{font-size:30px;filter:grayscale(1);opacity:.5}.cq.on .cq-e{filter:none;opacity:1}
+  .cq b{font-weight:500;font-size:14.5px;font-family:var(--serif)}.cq small{font-size:12px;color:var(--muted);line-height:1.35}
+  .confete{position:fixed;inset:0;pointer-events:none;z-index:130;overflow:hidden}
+  .confete span{position:absolute;top:-30px;animation:cair 2.6s ease-in forwards}
+  @keyframes cair{to{transform:translateY(105vh) rotate(360deg);opacity:.9}}
+  .fav-btn-m{margin-left:0!important}
+  /* fundos prontos */
+  html[data-fundo=liso] .fundo-cena,html[data-fundo=poa] .fundo-cena,html[data-fundo=listras] .fundo-cena,html[data-fundo=flores] .fundo-cena{display:block!important;filter:none!important}
+  html[data-fundo=liso] .fundo-cena{background:#fbf4ea!important}
+  html[data-fundo=poa] .fundo-cena{background:radial-gradient(rgba(201,140,150,.28) 1.6px,transparent 2px) 0 0/24px 24px,transparent!important}
+  html[data-fundo=listras] .fundo-cena{background:repeating-linear-gradient(90deg,rgba(201,140,150,.14) 0 14px,transparent 14px 28px)!important}
+  html[data-fundo=flores] .fundo-cena{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23e7b9c2' opacity='.55'><circle cx='20' cy='20' r='4'/><circle cx='20' cy='11' r='4'/><circle cx='20' cy='29' r='4'/><circle cx='11' cy='20' r='4'/><circle cx='29' cy='20' r='4'/></g><circle cx='20' cy='20' r='3.2' fill='%23f6dfa8'/><g fill='%23d9b3a0' opacity='.45'><circle cx='68' cy='66' r='3'/><circle cx='68' cy='59' r='3'/><circle cx='68' cy='73' r='3'/><circle cx='61' cy='66' r='3'/><circle cx='75' cy='66' r='3'/></g><circle cx='68' cy='66' r='2.4' fill='%23f6dfa8'/></svg>") 0 0/90px 90px,transparent!important}
+  @media print{
+    body.imprimindo .side,body.imprimindo .appbar,body.imprimindo .hero,body.imprimindo #subnav,body.imprimindo .toast,body.imprimindo .fundo-cena,body.imprimindo .rl-no-print,body.imprimindo .busca-btn,body.imprimindo .confete{display:none!important}
+    body.imprimindo{background:#fff!important;color:#000}
+    body.imprimindo::before,body.imprimindo::after{display:none!important}
+    body.imprimindo .app{display:block!important}body.imprimindo main{padding:0!important}
+    body.imprimindo .card,body.imprimindo .rl-k{box-shadow:none!important;border:1px solid #ddd!important;background:#fff!important;break-inside:avoid}
+    body.imprimindo .rl-print-titulo{display:block}
+  }
+
+  /* ===== menu lateral mais limpo: lista compacta no Mais, sem quebra de linha ===== */
+  .side{scrollbar-width:thin;scrollbar-color:rgba(var(--sh),.28) transparent}
+  .side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:rgba(var(--sh),.28);border-radius:6px}
+  .side .nv,.side .nv-mais{white-space:nowrap}
+  .side.mais-on .mais-box{margin:2px 0 8px 22px!important;padding-left:8px;border-left:1.5px solid rgba(var(--sh),.2)}
+  @media(min-width:1001px){
+    .side .mais-box .nv{font-family:inherit!important;font-size:14.5px!important;height:38px!important;padding:0 10px!important;gap:12px!important;border-radius:12px!important;overflow:hidden}
+    .side .mais-box .nv svg.ic{width:20px!important;height:20px!important;stroke-width:1.5!important}
+    .side .mais-box .nv.on,html[data-enfeites] .side .mais-box .nv.on{height:38px!important;background:rgba(255,255,255,.6)!important;border:0!important;box-shadow:none!important;font-weight:600}
+    .side.mais-on button.nv[data-g=config],.side.mais-on button.nv[data-g=ajuda],.side.mais-on button.nv#nv-admin{height:38px}
+  }
+  @media(max-width:1000px){.side .mais-box .nv{font-size:15px!important;min-height:42px!important}}
 </style>
 </head>
 <body data-tela="inicio">
@@ -892,10 +952,11 @@
   <button id="menu-btn" aria-label="Abrir menu">☰</button>
   <b id="ab-titulo">Bella Vie ♡</b>
   <button type="button" id="busca-btn" class="busca-btn" aria-label="Pesquisar">🔍</button>
+  <button type="button" id="fav-btn-m" class="busca-btn fav-btn-m" aria-label="Favoritar esta página">☆</button>
 </div>
 <header class="hero keep-heart">
   <form class="busca-topo" id="busca-topo" autocomplete="off"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="bt-in" placeholder="Pesquisar no Bella Vie… ♡" aria-label="Pesquisar no Bella Vie"><button type="submit" aria-label="Buscar">➜</button><div class="busca-res" id="busca-res" hidden></div></form>
-  <div class="pilula keep-heart" id="pilula"><div class="pl-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg><div><small id="pl-dia"></small><b id="pl-h"></b></div></div><button type="button" id="pl-sino" aria-label="Ver lembretes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
+  <div class="pilula keep-heart" id="pilula"><div class="pl-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01"/></svg><div><small id="pl-dia"></small><b id="pl-h"></b></div></div><button type="button" id="pl-fav" aria-label="Favoritar esta página" title="Favoritar esta página">☆</button><button type="button" id="pl-sino" aria-label="Ver lembretes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><b id="pl-n" hidden></b></button><button type="button" id="pl-perfil" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
   <div class="mural" id="mural" aria-hidden="true"></div>
   <img id="foto-topo" class="foto-topo" alt="Minha foto">
   <div class="date" id="hoje"></div>
@@ -1087,6 +1148,8 @@
   <details><summary>Cronograma semanal</summary><p>Em <b>Rotina → Agenda semanal</b> fica a sua rotina, que <b>se repete toda semana</b>. Escreva <i>seg 11h-12 almoço</i> para adicionar. Toque em um compromisso para <b>editar ou apagar</b>. Use as visões <b>Semana</b>, <b>Dia</b> e <b>Lista</b>. As cores são escolhidas pela palavra (dentista, reunião, manicure…).</p></details>
   <details><summary>Plano do nutricionista</summary><p style="margin:8px 0 2px">O plano semanal tem duas visões: <b>Dia</b> (um cartão por refeição, com o prato completo e o que pode trocar) e <b>Semana</b> (um resumo). Toque em uma refeição para editar.</p><p>Em <b>Mais → Alimentação</b>, envie o <b>PDF do plano</b> em "Plano original": o app lê o texto, preenche a tabela e anota os horários das refeições. Onde o nutri escreveu <b>“A ou B”</b>, o app escolhe <b>uma opção por dia</b> (variando ao longo da semana) e mostra em <b>“Pode trocar por”</b> o prato completo dos próximos dias, para você trocar quando quiser. Se você enviar também uma <b>lista de sugestões</b> (PDF, foto ou texto colado), ela passa a mandar: uma sugestão por dia. O que você escreve à mão nunca é apagado. Pode ser <b>PDF, foto ou print</b>: fotos e PDFs feitos de imagem são lidos com um leitor de texto que roda no seu aparelho (na primeira vez baixa cerca de 6 MB) e a imagem não sai do seu aparelho. Como a leitura de imagem pode errar uma letra, confira a tabela.</p></details>
   <details><summary>Receitas, geladeira e Espelho meu</summary><p>Em <b>Receitas</b> ficam o seu livro, as receitas prontas, a lista de compras e <b>O que tenho na geladeira?</b>, que sugere pratos com o que você tem em casa. Em <b>Mais → Espelho meu</b>, diga o que você quer (um look, um passeio, um presente, uma viagem) e receba ideias para adicionar.</p></details>
+  <details><summary>Visão geral, relatório e conquistas</summary><p>Em <b>Início</b> ficam quatro telas novas. A <b>Visão geral</b> reúne gastos, metas, caixinhas, compromissos e datas, com destaques do dia. O <b>Relatório mensal</b> mostra gastos por dia e por categoria, metas e atividades de cada mês; use as setas para ver meses anteriores e exporte os gastos em CSV ou salve o relatório em PDF. As <b>Conquistas</b> se desbloqueiam sozinhas, com uma pequena comemoração.</p></details>
+  <details><summary>Favoritos</summary><p>Toque na ☆ no topo para guardar a página em que você está. Dentro de um registro (um livro, uma viagem, uma memória…), use <b>Favoritar</b>. Tudo fica em <b>Início → Favoritos</b>.</p></details>
   <details><summary>Pesquisar</summary><p>A caixa no topo procura nos seus gastos, compromissos, notas, desejos, receitas e em todos os cadastros. No celular, toque na lupa ao lado do nome da tela.</p></details>
   <details><summary>Tela inicial, mural e fundo</summary><p>O mural mostra o seu recado e, se você quiser, polaroides com as suas fotos. A foto de fundo aparece só no Início. Em <b>Configurações → Aparência → Tela inicial</b> dá para escolher a versão <b>Completa</b>, com todos os cartões.</p></details>
   <details><summary>Conta, sincronização e backup</summary><p>Com a sua conta, os dados ficam guardados na nuvem e aparecem em qualquer aparelho. Em <b>Configurações</b> há o botão <b>Baixar backup</b>, uma cópia sua em arquivo, e o <b>Restaurar backup</b>.</p></details>
@@ -1212,6 +1275,9 @@
   <div class="hint" style="margin:0 0 10px">Tema de cores</div>
   <div id="tema-lista" class="swatches"></div>
   <div id="lupa-box"></div>
+  <label class="ed-f" style="margin-top:16px"><span class="ed-l">Estilo do fundo</span><select id="cf-fundo"><option value="cena">Cena da tela inicial (ou a minha foto)</option><option value="liso">Papel creme liso</option><option value="poa">Bolinhas delicadas</option><option value="listras">Listras suaves</option><option value="flores">Florzinhas</option></select></label>
+  <label style="display:block;margin-top:16px">Minhas frases do dia <small style="color:var(--muted)">(uma por linha)</small><textarea id="cf-frases" rows="4" style="width:100%;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:12px" placeholder="Escreva aqui as frases que você quer ver na tela inicial"></textarea></label>
+  <label class="ed-b" style="margin-top:6px"><input type="checkbox" id="cf-fraseapp"> Misturar com as frases do app</label>
   <label class="ed-f" style="margin-top:16px"><span class="ed-l">Enfeites</span><select id="cf-enf"><option value="discretos">Discretos (elegante)</option><option value="romanticos">Românticos (laços, corações e emojis)</option></select></label>
   <label style="display:block;margin-top:16px">Frase do topo <input id="cf-frase" maxlength="80" style="width:100%;margin-top:4px" placeholder="Um dia de cada vez. Cuide de você!"></label>
   <div class="hint" style="margin:16px 0 6px">Foto do topo</div>
@@ -1276,8 +1342,10 @@
   <div class="row">
     <button class="btn ghost" id="bk-exp">Baixar backup</button>
     <label class="btn ghost" style="cursor:pointer">Restaurar backup<input type="file" id="bk-imp" accept=".json" hidden></label>
+    <button class="btn ghost" id="bk-csv">Exportar gastos (CSV)</button>
   </div>
-  <div class="hint">Seus dados ficam neste aparelho e, com a sincronização ligada, também na sua conta. Use o backup como segurança extra ou para guardar uma cópia sua.</div>
+  <div class="hint">Seus dados ficam neste aparelho e, com a sincronização ligada, também na sua conta. Use o backup como segurança extra ou para guardar uma cópia sua. O arquivo CSV dos gastos abre no Excel. O relatório do mês pode ser salvo em PDF na aba Relatório mensal.</div>
+  <div class="hint" id="bk-ultimo"></div>
 </div>
 
 </section>
@@ -1460,7 +1528,7 @@ async function initStorage(){
   }
 }
 const LEVES=['perfq','bcal','docs','datas','pres','viag','comp','fmet','fcur','fint','fcar','fcon','dwmpl','dwmid','peq','cartas','lcomp','livros','frafav','auto'];
-const KEYS=['gastos','poupanca','contagem','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','mural_f3','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
+const KEYS=['gastos','poupanca','contagem','historico','favoritos','conquistas','dieta','dieta_img','dieta_sug','agenda','ciclos','rotina','feitos','agua','notas','desejos','config','metas','capilar','dietaOk','saude','remedios','filmes','locais','ciclosFim','foto_topo','mural_f1','mural_f2','mural_f3','foto_fundo','modcfg','geladeira',...LEVES.map(i=>'m_'+i)];
 
 function startApp(){
 const $=s=>document.querySelector(s);
@@ -1479,7 +1547,7 @@ $('#hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day
 
 /* navegação: menu lateral + abas internas */
 const GROUPS={
-  inicio:[['inicio','Início']],
+  inicio:[['inicio','Início'],['mod:visao','Visão geral'],['mod:relatorio','Relatório mensal'],['mod:conquistas','Conquistas'],['mod:favoritos','Favoritos']],
   espelho:[['mod:espelho','Espelho meu']],
   beleza:[['beleza','Rotina de beleza'],['capilar','Cronograma capilar'],['mod:bcal','Calendário de beleza'],['ciclo','Ciclo']],
   estilo:[['mod:closet','Closet'],['mod:looks','Looks'],['mod:bwish','Wishlist de beleza'],['mod:perf','Meus perfumes'],['mod:perfq','Quero experimentar']],
@@ -1510,6 +1578,7 @@ function showSec(id,g){
   $('#ab-titulo').textContent=g==='inicio'||!btnG?'Bella Vie ♡':btnG.lastChild.textContent.trim();
   menu(false);
   const subs=GROUPS[g];
+  window.__tela={id,g,titulo:((subs||[]).find(x=>x[0]===id)||[])[1]||(btnG?btnG.innerText.trim():id)};atualizarEstrela();agendarConquistas();
   $('#subnav').innerHTML=subs.length>1?subs.map(([sid,l])=>`<button data-s="${sid}" class="${sid===id?'on':''}">${l}</button>`).join(''):'';
   document.querySelectorAll('#subnav button').forEach(b=>b.onclick=()=>showSec(b.dataset.s,g));
   if(id==='inicio')renderInicio();
@@ -2311,8 +2380,8 @@ $('#bk-exp').onclick=async()=>{
   const o={};KEYS.concat(chavesItens()).forEach(k=>{const v=load(k,undefined);if(v!==undefined)o[k]=v});
   const blob=new Blob([JSON.stringify(o)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='meu-cantinho-backup-'+iso(new Date())+'.json';
-  document.body.appendChild(a);a.click();a.remove();
+  a.download='bella-vie-backup-'+iso(new Date())+'.json';
+  document.body.appendChild(a);a.click();a.remove();config.ultimoBackup=HJ;save('config',config);mostrarUltimoBackup();
 };
 $('#bk-imp').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
@@ -2337,6 +2406,7 @@ let dietaOk=load('dietaOk',{});
 const FRASE_PADRAO='Que seja um dia leve, produtivo e cheio de coisas boas!';
 const TEMAS={
   rose:{n:'Rosé',v:{fhue:'0deg',fsat:'1',accent:'#a85f6b',accent2:'#f3e3e1',line:'#ead3d0',ink:'#4b2e33',muted:'#9a7b7f',warn:'#a63d4f',gold:'#b99a6b',pg1:'#fcf8f5',pg2:'#f6ece8',pg3:'#efe1dc',sb1:'#ebd5d1',sb2:'#f5e8e4',m1:'#fdfaf8',m2:'#f8efec',m3:'#f2e5e1',tint:'#f6e9e6',q1:'#e8c9c6',sh:'168,95,107',inkrgb:'75,46,51',paper:'253,248,245',hello:'240,214,210',bow1:'#e7c4c4',bow2:'#cf9a9f',bow3:'#dbb6b6'}},
+  vintage:{n:'Vintage',v:{fhue:'-6deg',fsat:'.62',accent:'#a56f6e',accent2:'#f5eadc',line:'#e7d6c2',ink:'#4a3b36',muted:'#9b8579',warn:'#a63d4f',gold:'#b8975f',pg1:'#fbf6ee',pg2:'#f4eadb',pg3:'#ecdfcb',sb1:'#efe2d0',sb2:'#f8f0e4',m1:'#fdf9f3',m2:'#f7eee1',m3:'#f1e5d3',tint:'#f4e8d9',q1:'#e9d6c2',sh:'165,111,110',inkrgb:'74,59,54',paper:'251,246,238',hello:'233,214,193',bow1:'#e4c0bf',bow2:'#c99392',bow3:'#d9b2b1'}},
   rosa:{n:'Menininha',v:{fhue:'-10deg',fsat:'1.3',accent:'#d9738f',accent2:'#fbd5de',line:'#f3c2cf',ink:'#6a2c43',muted:'#b0788c',warn:'#c2456b',pg1:'#fdf0f2',pg2:'#f9d9e1',pg3:'#f7cfda',sb1:'#f6c4cf',sb2:'#f9dae1',m1:'#fff7f9',m2:'#fdecf0',m3:'#fbe4ea',tint:'#fde9ee',q1:'#f6b9c8',sh:'217,115,143',inkrgb:'106,44,67',paper:'255,246,248',hello:'250,205,217',bow1:'#f4aabd',bow2:'#e98aa4',bow3:'#e9a3b6'}},
   lilas:{n:'Lilás',v:{fhue:'-92deg',fsat:'1.05',accent:'#9b72cf',accent2:'#ebe0fa',line:'#d9c8f0',ink:'#3f2d5c',muted:'#8d7aab',warn:'#c2456b',pg1:'#f8f3fd',pg2:'#eadcf8',pg3:'#e2d0f3',sb1:'#dcc8f2',sb2:'#ebe0fa',m1:'#fbf8fe',m2:'#f3ecfb',m3:'#ece1f8',tint:'#f1e8fb',q1:'#d9c3f0',sh:'155,114,207',inkrgb:'63,45,92',paper:'250,246,254',hello:'220,200,245',bow1:'#cbb0ea',bow2:'#b18ddb',bow3:'#cdb6ea'}},
   pessego:{n:'Pêssego',v:{fhue:'22deg',fsat:'1.1',accent:'#e8875a',accent2:'#fde2d3',line:'#f6cdb8',ink:'#6a3a2a',muted:'#b58470',warn:'#c2456b',pg1:'#fff5ef',pg2:'#fde3d3',pg3:'#fad6c2',sb1:'#f9cdb5',sb2:'#fde3d3',m1:'#fff9f5',m2:'#feeee3',m3:'#fce5d6',tint:'#fdeadf',q1:'#f7bfa3',sh:'232,135,90',inkrgb:'106,58,42',paper:'255,247,242',hello:'250,208,186',bow1:'#f6b595',bow2:'#ee9467',bow3:'#f2b99d'}},
@@ -2421,11 +2491,12 @@ function aplicarFoto(){
 /* ---- mural do Início (polaroides + post-it), foto de fundo, relógio, sino e frase do dia ---- */
 const RECADO_PADRAO='Sonhe\nPlaneje\nConquiste ♡';
 const FRASES_DIA=['Você já conquistou tanto, e ainda vai conquistar muito mais.','Um passo de cada vez já é caminhar.','Descansar também faz parte do plano.','Cuidar de você não é luxo, é base.','Hoje basta fazer o seu melhor possível.','Você não precisa ter tudo resolvido para seguir em frente.','Pequenos hábitos constroem grandes mudanças.','Seja gentil com você, como seria com uma amiga.','Respire fundo: um dia de cada vez.','O que você planta com carinho floresce.','Você é capaz de mais do que imagina.','Celebre o que já deu certo.','Organizar o dia é um jeito de se cuidar.','Beba água, alongue o corpo, sorria um pouco.','Seus sonhos merecem um lugar na agenda.','Progresso não precisa ser perfeito.','Escolha hoje algo que te faça bem.','Nem toda pressa leva a algum lugar bom.','Você merece a calma que oferece aos outros.','Comece pequeno, mas comece.','Seu ritmo é o ritmo certo.','Dias leves também são conquistas.','Confie no seu caminho.','Faça algo bonito para você hoje.','O cuidado de hoje é a leveza de amanhã.','Está tudo bem recomeçar quantas vezes precisar.','Valorize a mulher que você está se tornando.','Um café quentinho e um respiro valem ouro.','Sua história está sendo escrita, e é linda.','Que o seu dia seja leve, produtivo e cheio de coisas boas.'];
-let frIdx=Math.floor(Math.random()*FRASES_DIA.length);   /* cada vez que abre, começa por uma frase diferente */
+const fraseLista=()=>{const own=(config.frases||[]).filter(Boolean);return own.length?(config.fraseApp===false?own:own.concat(FRASES_DIA)):FRASES_DIA};
+let frIdx=Math.floor(Math.random()*fraseLista().length);   /* cada vez que abre, começa por uma frase diferente */
 setInterval(()=>{   /* a frase muda sozinha a cada 2 minutos, só enquanto a tela inicial está aberta */
   if(document.hidden||document.body.dataset.tela!=='inicio')return;
   const el=$('#fd-txt');if(!el)return;el.classList.add('troca');
-  setTimeout(()=>{frIdx=(frIdx+1)%FRASES_DIA.length;el.textContent=FRASES_DIA[frIdx];el.classList.remove('troca')},400);
+  setTimeout(()=>{const FL=fraseLista();frIdx=(frIdx+1)%FL.length;el.textContent=FL[frIdx];el.classList.remove('troca')},400);
 },120000);
 function aplicarMural(){
   const mu=config.mural||{},modo=mu.modo||'recado',recado=(mu.recado!==undefined?mu.recado:RECADO_PADRAO).trim();
@@ -2441,9 +2512,11 @@ function aplicarMural(){
   $('#cf-ini').value=config.inicio==='completa'?'completa':'limpa';
   const fto=load('foto_topo',null),ph=$('#fd-ph');
   ph.style.backgroundImage=fto?`url("${fto}")`:'';ph.textContent=fto?'':'♡';
-  $('#fd-txt').textContent=FRASES_DIA[frIdx];
+  const FL=fraseLista();$('#fd-txt').textContent=FL[frIdx%FL.length];
 }
 function aplicarFundo(){
+  const est=config.fundo||'cena';document.documentElement.dataset.fundo=est;
+  if(est!=='cena'){document.body.classList.remove('com-fundo','fundo-padrao');return}
   const f=load('foto_fundo',null)||(window.__fundoPadrao||null);
   if(!load('foto_fundo',null)&&window.__fundoPadrao){document.body.classList.add('com-fundo','fundo-padrao');document.body.style.setProperty('--fundo-img','url("fundo-padrao.jpg")');return}
   document.body.classList.toggle('com-fundo',!!f);
@@ -2478,7 +2551,11 @@ $('#pl-perfil').onclick=()=>showSec('config','config');
 /* busca de verdade: gastos, cronograma, notas, desejos, receitas e todos os cadastros */
 function buscarTudo(q){
   const t=norm(q.trim());if(t.length<2)return [];
-  const ok=s=>norm(String(s||'')).includes(t),R=[],add=(tipo,titulo,sub,ir)=>R.push({tipo,titulo:titulo||'(sem título)',sub:sub||'',ir});
+  const toks=t.split(/\s+/).filter(Boolean),ok=s=>{const nn=norm(String(s||''));return toks.every(k=>nn.includes(k))},R=[],add=(tipo,titulo,sub,ir)=>R.push({tipo,titulo:titulo||'(sem título)',sub:sub||'',ir,sc:norm(String(titulo||'')).includes(t)?2:1});
+  Object.entries(GROUPS).forEach(([g,subs])=>subs.forEach(([id,lab])=>{if(ok(lab))add('Página',lab,'',()=>showSec(id,g))}));
+  metas.filter(x=>ok(x.t)).slice(0,3).forEach(x=>add('Metas',x.t,x.ok?'concluída':'em andamento',()=>showSec('metas','metas')));
+  contagem.filter(x=>ok(x.nome)).slice(0,3).forEach(x=>add('Contagem regressiva',x.nome,fmt(x.data),()=>showSec('mod:contagem','organizacao')));
+  Object.entries(dieta).filter(([k,c])=>c&&ok(c.t)).slice(0,2).forEach(([k,c])=>{const [dd,ii]=k.split('_');add('Plano alimentar',c.t.slice(0,70),DIAS[dd]+' · '+REF[ii],()=>showSec('dieta','alimentacao'))});
   poup.filter(c=>ok(c.nome)).slice(0,3).forEach(c=>add('Caixinhas',c.nome,brl(ppGuardado(c))+' de '+brl(c.meta),()=>showSec('poupanca','financeiro')));
   gastos.filter(g=>ok(g.desc)||ok(g.cat)).slice(0,3).forEach(g=>add('Gastos',g.desc,brl(g.valor)+' · '+g.cat,()=>showSec('gastos','financeiro')));
   agenda.filter(e=>ok(e.titulo)).slice(0,3).forEach(e=>add('Cronograma',e.titulo,DIAS[e.dia]+(e.ini?' · '+e.ini:''),()=>{window.__crDia=e.dia;showSec('agenda','organizacao')}));
@@ -2493,7 +2570,7 @@ function buscarTudo(q){
       add(M.t,it[M.titulo]||it.nome,'',()=>{showSec('mod:'+m,g);buscaTxt=q;const b=$('#mo-busca');if(b)b.value=q;renderModuloLista()});
     }});
   PRONTAS.filter(r=>ok(r.nome)||r.ingr.some(i=>ok(i.t))).slice(0,3).forEach(r=>add('Receitas prontas',r.nome,r.tempo+' min',()=>verReceita(r,true)));
-  return R.slice(0,14);
+  return R.sort((a,b)=>b.sc-a.sc).slice(0,16);
 }
 let buscaRes=[];
 function mostrarBusca(){
@@ -2863,6 +2940,10 @@ const MODS={
  gela:{t:'O que tenho na geladeira?',virtual:1},
  espelho:{t:'Espelho meu',virtual:1},
  contagem:{t:'Contagem regressiva',virtual:1},
+ visao:{t:'Visão geral',virtual:1},
+ relatorio:{t:'Relatório mensal',virtual:1},
+ conquistas:{t:'Conquistas',virtual:1},
+ favoritos:{t:'Favoritos',virtual:1},
  mural:{t:'Mural de memórias',virtual:1},
  insp:{t:'Meu mural',pesado:1,vista:'mural',foto:1,imgurl:1,rapido:1,catsEd:1,add:'Novo pin',cats:['Looks','Decoração','Cabelo','Viagens','Maquiagem','Lifestyle'],catR:'Painel',titulo:'nome',hearts:'fav',vazio:'Arraste fotos para cá, cole uma imagem (Ctrl+V) ou toque em "Novo pin".',
   campos:[DEF('nome','Título (opcional)','texto'),DEF('cat','Painel','cat'),DEF('fav','Favorito','bool'),DEF('link','De onde veio (link)','link'),DEF('nota','Anotações','area')]}
@@ -3235,6 +3316,7 @@ function renderEditor(){
     h+=`<div class="ed-foto">${f?`<img src="${esc(f)}" alt="">`:`<div class="ed-foto0">📷</div>`}<div class="row" style="justify-content:center"><label class="btn ghost" style="cursor:pointer">${f?'Trocar foto':'Adicionar foto'}<input type="file" id="ed-foto" accept="image/*" hidden></label>${edItem.img?'<button type="button" class="btn ghost" id="ed-foto-rm">Remover foto</button>':''}${M.fotoAuto?'<button type="button" class="btn ghost" id="ed-foto-auto">🔎 Buscar fotos do destino</button>':''}</div>${edItem.credito&&!edItem.img?`<div class="hint" style="margin:0 0 6px">${esc(edItem.credito)}</div>`:''}${M.imgurl?`<label class="ed-f"><span class="ed-l">…ou o endereço de uma imagem (https://…)</span><input type="url" data-f="imgurl" value="${esc(edItem.imgurl||'')}" placeholder="https://…"></label>`:''}</div>`;
   }
   h+=`<div class="ed-campos">${M.campos.map(c=>campoHtml(M,c)).join('')}</div>`;
+  if(!edNovo&&MODS[edM]&&!MODS[edM].virtual)h+=`<button type="button" class="btn ghost" id="ed-fav" style="margin-top:6px">${ehFav('r:'+edM+':'+edItem.id)?'★ Nos favoritos':'☆ Favoritar'}</button>`;
   if((edM==='bcal'||edM==='auto')&&!edNovo)h+=`<button type="button" class="btn ghost" id="ed-feito" style="margin-top:6px">Marcar como feito ✓</button>`;
   const link=urlSegura(edItem.link);
   if(link)h+=`<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Abrir link ↗</a>`;
@@ -3278,6 +3360,7 @@ function bindEditor(){
   };
   if(fi)fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{edItem.img=await imagemParaJpeg(f,M.pesado?FOTO_MAX:360,M.pesado?.62:.55);delete edItem.credito;renderEditor()}catch{$('#ed-msg').textContent='Não consegui abrir essa imagem. Tente outra (JPG ou PNG).'}};
   const fr=$('#ed-foto-rm');if(fr)fr.onclick=()=>{delete edItem.img;renderEditor()};
+  const ff=$('#ed-fav');if(ff)ff.onclick=()=>{const M2=MODS[edM],k='r:'+edM+':'+edItem.id;alternarFav({k,tipo:'r',mod:edM,rid:edItem.id,titulo:edItem[M2.titulo||'nome']||edItem.nome||'Registro'});ff.textContent=ehFav(k)?'★ Nos favoritos':'☆ Favoritar';if(ehFav(k))mimo('Guardado nos favoritos ★')};
   const fe=$('#ed-feito');if(fe)fe.onclick=()=>{marcarFeito(edItem);gravarItem(edM,edItem);fecharEditor();renderModuloLista()};
   $('#ed-x').onclick=fecharEditor;$('#ed-cancelar').onclick=fecharEditor;
   $('#ed-salvar').onclick=salvarEditor;
@@ -3711,6 +3794,7 @@ function ligarIdeiasVazias(box,m){
 const MIMOS=['Que lindo! Mais um passinho seu ✨','Você é demais ♡','Feito com carinho. Parabéns!','Um dia de cada vez, e você está indo muito bem','Orgulho de você 🌸','Cada pequena conquista conta','Isso merece um café quentinho ☕','Mais uma coisa bonita no seu dia'];
 let mimoT=null;
 function mimo(txt){
+  agendarConquistas();
   const t=$('#toast');if(!t)return;
   t.textContent=txt||MIMOS[Math.floor(Math.random()*MIMOS.length)];
   t.classList.add('on');clearTimeout(mimoT);mimoT=setTimeout(()=>t.classList.remove('on'),2800);
@@ -3797,7 +3881,198 @@ function renderIniCards(){
 }
 const _renderInicioOriginal=renderInicio;
 renderInicio=function(){_renderInicioOriginal();renderIniCards()};
-function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho();else if(m==='contagem')renderContagem();else if(m==='mural')renderMural()}
+/* ---------- visão geral, relatório mensal, histórico, favoritos e conquistas ---------- */
+const mesAtual=()=>HJ.slice(0,7);
+const nomeMes=m=>{const [y,mm]=m.split('-');return cap(new Date(+y,mm-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))};
+const addMes=(m,d)=>{const [y,mm]=m.split('-').map(Number),dt=new Date(y,mm-1+d,1);return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')};
+let historico=load('historico',{}),favoritos=load('favoritos',[]),conquistas=load('conquistas',null),relMes=mesAtual();
+/* guarda um retrato das metas de cada mês, para consultar depois (as metas não têm data) */
+function snapshotMetas(){
+  const m=mesAtual(),h=historico[m]||{},f=metas.filter(x=>x.ok).length,t=metas.length;
+  if(!t&&!h.metas)return;
+  if(!h.metas||h.metas.f!==f||h.metas.t!==t){historico[m]=Object.assign(h,{metas:{f,t,itens:metas.map(x=>({t:x.t,ok:!!x.ok}))}});save('historico',historico)}
+}
+/* tudo o que o app sabe de um mês */
+function dadosDoMes(m){
+  const g=gastos.filter(x=>x.data.startsWith(m)),total=g.reduce((a,x)=>a+x.valor,0),porCat={};
+  g.forEach(x=>porCat[x.cat]=(porCat[x.cat]||0)+x.valor);
+  const [y,mm]=m.split('-').map(Number),nd=new Date(y,mm,0).getDate(),porDia=Array(nd).fill(0);
+  g.forEach(x=>porDia[+x.data.slice(8,10)-1]+=x.valor);
+  const totalAnt=gastos.filter(x=>x.data.startsWith(addMes(m,-1))).reduce((a,x)=>a+x.valor,0);
+  const dias=o=>Object.keys(o||{}).filter(k=>k.startsWith(m)),totRot=(rotina.manha||[]).length+(rotina.noite||[]).length;
+  const diasBeleza=dias(feitos).filter(k=>totRot&&Object.values(feitos[k]||{}).filter(Boolean).length>=totRot).length;
+  const dAgua=dias(agua).filter(k=>agua[k]>0),mediaAgua=dAgua.length?dAgua.reduce((a,k)=>a+agua[k],0)/dAgua.length:0;
+  const diasDieta=dias(dietaOk).filter(k=>dietaOk[k]).length,diasSaude=dias(saude.dias).length;
+  const remed=(remedios.log||[]).filter(e=>Object.values(e||{}).some(v=>typeof v==='string'&&v.startsWith(m))).length;
+  const caixinhas=poup.map(c=>({nome:c.nome,v:c.dep.filter(d=>d.d.startsWith(m)).reduce((a,d)=>a+d.v,0)})).filter(x=>x.v!==0);
+  const livros=load('m_livros',[]).filter(b=>b.status==='Lido'&&(b.fim||'').startsWith(m)).map(b=>b.nome);
+  const cuidados=load('m_auto',[]).reduce((a,x)=>a+(x.hist||[]).filter(h=>h.d&&h.d.startsWith(m)).length,0);
+  const metasM=(historico[m]&&historico[m].metas)||(m===mesAtual()?{f:metas.filter(x=>x.ok).length,t:metas.length,itens:metas.map(x=>({t:x.t,ok:!!x.ok}))}:null);
+  const maior=g.slice().sort((a,b)=>b.valor-a.valor)[0]||null;
+  return {m,g,total,porCat,porDia,nd,totalAnt,diasBeleza,mediaAgua,diasAgua:dAgua.length,diasDieta,diasSaude,remed,caixinhas,livros,cuidados,metasM,maior};
+}
+function mesesComDados(){
+  const s=new Set([mesAtual()]);
+  gastos.forEach(x=>s.add(x.data.slice(0,7)));Object.keys(historico).forEach(k=>s.add(k));
+  [feitos,agua,dietaOk,saude.dias].forEach(o=>Object.keys(o||{}).forEach(k=>{if(/^\d{4}-\d\d/.test(k))s.add(k.slice(0,7))}));
+  poup.forEach(c=>c.dep.forEach(d=>s.add(d.d.slice(0,7))));
+  return [...s].sort().reverse();
+}
+function donutSvg(entries,total,tam){
+  const r=40,c=2*Math.PI*r;let off=0,arcos='';
+  entries.forEach(([k,v],i)=>{const len=total?v/total*c:0;arcos+='<circle cx="55" cy="55" r="'+r+'" fill="none" stroke="'+GCOR[i%GCOR.length]+'" stroke-width="16" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 55 55)"/>';off+=len});
+  return '<svg viewBox="0 0 110 110" width="'+tam+'" height="'+tam+'" role="img" aria-label="Gastos por categoria"><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="16"/>'+arcos+'</svg>';
+}
+function barrasDias(porDia){
+  const mx=Math.max(...porDia,1),w=620,h=130,bw=w/porDia.length;
+  return '<svg viewBox="0 0 '+w+' '+(h+22)+'" width="100%" role="img" aria-label="Gastos por dia">'+porDia.map((v,i)=>{const bh=v/mx*h;return '<rect x="'+(i*bw+2)+'" y="'+(h-bh)+'" width="'+(bw-4)+'" height="'+Math.max(bh,v?3:0)+'" rx="3" fill="'+(v?'var(--accent)':'rgba(0,0,0,.06)')+'" opacity="'+(v?'.85':'1')+'"><title>Dia '+(i+1)+': '+brl(v)+'</title></rect>'+((i+1)%5===0||i===0?'<text x="'+(i*bw+bw/2)+'" y="'+(h+16)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">'+(i+1)+'</text>':'')}).join('')+'</svg>';
+}
+const dif=(a,b)=>b?Math.round((a-b)/b*100):null;
+/* ---------- visão geral ---------- */
+function renderVisao(){
+  const el=$('#modulo'),m=mesAtual(),d=dadosDoMes(m),limite=+config.limite||0,dia=+HJ.slice(8,10),proj=dia?d.total/dia*d.nd:0,pct=limite?d.total/limite*100:0;
+  const dest=[];
+  if(limite&&pct>=100)dest.push('⚠️ Você passou do limite do mês em '+brl(d.total-limite)+'.');
+  else if(limite&&proj>limite)dest.push('📈 No ritmo atual o mês fecha em '+brl(proj)+', acima do limite de '+brl(limite)+'. Dá para segurar um pouquinho.');
+  else if(limite)dest.push('💚 Seus gastos estão dentro do limite: '+Math.round(pct)+'% usado, e o mês fecha perto de '+brl(proj)+'.');
+  const ev=eventosFuturos()[0];if(ev&&ev.n<=14)dest.push((CONT_EMO[ev.tipo]||'⭐')+' '+(ev.n===0?'Hoje é':'Faltam '+ev.n+(ev.n===1?' dia':' dias')+' para')+' '+ev.nome+'.');
+  const cx=poup.filter(c=>ppGuardado(c)<c.meta).sort((a,b)=>ppGuardado(b)/b.meta-ppGuardado(a)/a.meta)[0];
+  if(cx){const p=Math.round(ppGuardado(cx)/cx.meta*100);dest.push('🐷 '+(p>=75?'Quase lá! ':'')+'Faltam '+brl(cx.meta-ppGuardado(cx))+' para “'+cx.nome+'” ('+p+'%).')}
+  const aut=load('m_auto',[]).filter(x=>x.data&&!x.feito&&x.data>=HJ).sort((a,b)=>a.data.localeCompare(b.data))[0];
+  if(aut)dest.push('🌿 Próximo cuidado: '+aut.nome+' em '+fmt(aut.data)+(aut.hora?' às '+aut.hora:'')+'.');
+  if(metas.length&&metas.some(x=>!x.ok)){const f=metas.filter(x=>!x.ok).length;dest.push('🎯 '+(f===1?'Falta 1 meta':'Faltam '+f+' metas')+' do mês.')};
+  const ub=config.ultimoBackup;if(!ub||diffD(ub,HJ)>30)dest.push('💾 '+(ub?'Faz '+diffD(ub,HJ)+' dias que você não baixa um backup.':'Você ainda não baixou um backup.')+' Em Configurações você guarda uma cópia sua.');
+  const pc=proximosCompromissos()[0];if(pc)dest.push('🗓️ Próximo compromisso: '+pc.txt+' ('+pc.quando+').');
+  const lendo=load('m_livros',[]).find(b=>b.status==='Lendo');
+  const mf=metas.filter(x=>x.ok).length,pm=metas.length?Math.round(mf/metas.length*100):0;
+  const hojeCop=agua[HJ]||0;
+  const card=(emo,t,corpo,go,g)=>`<div class="card vg-c"><div class="vg-t"><span>${emo}</span><h3>${t}</h3></div>${corpo}${go?`<button class="lnk" data-go="${go}" data-g="${g}">Abrir →</button>`:''}</div>`;
+  const barra=(p,cor)=>`<div class="g-bar"><i style="width:${Math.min(100,p)}%;background:${cor}"></i></div>`;
+  const corG=limite?(pct>=100?'#e5546f':pct>=70?'#e3b02c':'#3a9d7c'):'var(--accent)';
+  el.innerHTML=`<div class="card mod-top"><h2 style="margin:0">Visão geral</h2><div class="hint" style="margin:2px 0 0">Um olhar sobre tudo: dinheiro, metas, rotina, cuidados e datas. Atualizado com o que você anotou.</div></div>
+   <div class="card vg-dest"><h3>Destaques de hoje</h3>${dest.length?dest.slice(0,5).map(x=>'<div class="vg-d">'+esc(x)+'</div>').join(''):'<div class="hint" style="margin:0">Tudo tranquilo por aqui. Anote seus gastos, metas e compromissos e eu monto os destaques.</div>'}</div>
+   <div class="vg-grade">
+    ${card('💰','Gastos do mês',`<div class="vg-n">${brl(d.total)}</div>${limite?barra(pct,corG)+'<small>'+Math.round(pct)+'% do limite de '+brl(limite)+'</small>':'<small>Defina um limite em Configurações para acompanhar.</small>'}`,'gastos','financeiro')}
+    ${card('🎯','Metas do mês',metas.length?`<div class="vg-n">${mf} de ${metas.length}</div>${barra(pm,ppCor(pm))}`:'<small>Nenhuma meta ainda.</small>','metas','metas')}
+    ${card('🐷','Cofrinho dos sonhos',poup.length?poup.slice(0,3).map(c=>{const p=Math.min(100,Math.round(ppGuardado(c)/c.meta*100));return `<div class="ini-m"><span>${esc(c.nome)}</span><b>${p}%</b></div>${barra(p,ppCor(p))}`}).join(''):'<small>Crie uma caixinha para um sonho.</small>','poupanca','financeiro')}
+    ${card('🗓️','Próximos compromissos',proximosCompromissos().slice(0,3).map(x=>`<div class="ini-l"><span>${x.emo}</span><div><b>${esc(x.txt)}</b><small>${esc(x.quando)}</small></div></div>`).join('')||'<small>Nada marcado.</small>','agenda','organizacao')}
+    ${card('🌿','Autocuidado',load('m_auto',[]).filter(x=>x.data&&!x.feito&&x.data>=HJ).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,3).map(x=>`<div class="ini-l"><span>🌿</span><div><b>${esc(x.nome)}</b><small>${fmt(x.data)}${x.hora?' · '+esc(x.hora):''}</small></div></div>`).join('')||'<small>Nenhum cuidado marcado.</small>','mod:auto','autocuidado')}
+    ${card('💧','Hoje',`<div class="ini-m"><span>Copos de água</span><b>${hojeCop} de 8</b></div>${barra(hojeCop/8*100,hojeCop>=8?'#3a9d7c':hojeCop>=4?'#e3b02c':'#e98aa4')}<div class="ini-m" style="margin-top:8px"><span>Seguiu a dieta</span><b>${dietaOk[HJ]?'sim ♡':'ainda não'}</b></div>`,'inicio','inicio')}
+    ${card('📚','Leitura',lendo?`<div class="ini-l"><span>📖</span><div><b>${esc(lendo.nome)}</b><small>Lendo agora${lendo.autor?' · '+esc(lendo.autor):''}</small></div></div>`:'<small>Nenhum livro em andamento.</small>','mod:livros','leitura')}
+    ${card('📅','Datas',eventosFuturos().slice(0,3).map(x=>`<div class="ini-l"><span>${CONT_EMO[x.tipo]||'⭐'}</span><div><b>${esc(x.nome)}</b><small>${x.n===0?'Hoje!':x.n===1?'Amanhã':'Em '+x.n+' dias'}</small></div></div>`).join('')||'<small>Nenhuma data por vir.</small>','mod:contagem','organizacao')}
+   </div>
+   <div class="row" style="margin-top:6px"><button class="btn" id="vg-rel">Ver o relatório do mês</button><button class="btn ghost" id="vg-conq">Minhas conquistas</button></div>`;
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showSec(b.dataset.go,b.dataset.g));
+  $('#vg-rel').onclick=()=>showSec('mod:relatorio','inicio');$('#vg-conq').onclick=()=>showSec('mod:conquistas','inicio');
+}
+/* ---------- relatório mensal e histórico ---------- */
+function exportarCsv(mes){
+  const l=gastos.filter(g=>!mes||g.data.startsWith(mes)).slice().sort((a,b)=>a.data.localeCompare(b.data));
+  const cel=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const csv='\ufeffData;Descrição;Categoria;Valor\n'+l.map(g=>[g.data.split('-').reverse().join('/'),cel(g.desc),cel(g.cat),String(g.valor).replace('.',',')].join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bella-vie-gastos'+(mes?'-'+mes:'')+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+function renderRelatorio(){
+  const el=$('#modulo'),d=dadosDoMes(relMes),meses=mesesComDados(),limite=+config.limite||0,vs=dif(d.total,d.totalAnt);
+  const cats=Object.entries(d.porCat).sort((a,b)=>b[1]-a[1]),media=d.total/(relMes===mesAtual()?+HJ.slice(8,10):d.nd);
+  const kpi=(r,v,s)=>`<div class="rl-k"><small>${r}</small><b>${v}</b>${s?'<span>'+s+'</span>':''}</div>`;
+  const ativ=[['Rotina de beleza completa',d.diasBeleza+(d.diasBeleza===1?' dia':' dias')],['Média de copos de água',d.diasAgua?d.mediaAgua.toFixed(1).replace('.',',')+' por dia':'sem registro'],['Dias seguindo a dieta',d.diasDieta+(d.diasDieta===1?' dia':' dias')],['Dias com registro de saúde',d.diasSaude+(d.diasSaude===1?' dia':' dias')],['Remédios registrados',String(d.remed)],['Cuidados de autocuidado feitos',String(d.cuidados)],['Livros concluídos',d.livros.length?d.livros.map(esc).join(', '):'nenhum']];
+  el.innerHTML=`<div class="card mod-top rl-no-print"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><div class="row" style="align-items:center;gap:8px"><button class="btn ghost" id="rl-ant" aria-label="Mês anterior">‹</button><h2 style="margin:0">Relatório de ${nomeMes(relMes)}</h2><button class="btn ghost" id="rl-prox" aria-label="Próximo mês">›</button></div><div class="row" style="gap:6px"><button class="btn ghost" id="rl-csv">Exportar gastos (CSV)</button><button class="btn" id="rl-pdf">Imprimir / salvar PDF</button></div></div>
+    <div class="chips" id="rl-meses" style="margin-top:10px">${meses.map(x=>`<button class="chip ${x===relMes?'on':''}" data-m="${x}">${nomeMes(x).replace(' de ',' ')}</button>`).join('')}</div></div>
+   <div class="rl-print-titulo">Bella Vie · Relatório de ${nomeMes(relMes)}</div>
+   <div class="rl-kpis">${kpi('Total gasto',brl(d.total),vs===null?'sem mês anterior para comparar':(vs>0?'▲ '+vs+'% a mais que no mês passado':vs<0?'▼ '+Math.abs(vs)+'% a menos que no mês passado':'igual ao mês passado'))}${kpi('Lançamentos',String(d.g.length),d.maior?'maior: '+esc(d.maior.desc)+' ('+brl(d.maior.valor)+')':'')}${kpi('Média por dia',brl(media),limite?'limite do mês: '+brl(limite):'')}${kpi('Guardado nas caixinhas',brl(d.caixinhas.reduce((a,x)=>a+x.v,0)),d.caixinhas.map(x=>esc(x.nome)+' '+brl(x.v)).join(' · '))}</div>
+   <div class="grid2"><div class="card"><h2>Gastos por dia</h2>${d.total?barrasDias(d.porDia):'<div class="hint">Nenhum gasto neste mês.</div>'}</div>
+   <div class="card"><h2>Por categoria</h2>${cats.length?`<div class="rl-donut">${donutSvg(cats,d.total,130)}<div>${cats.map(([c,v],i)=>`<div class="rl-leg"><i style="background:${GCOR[i%GCOR.length]}"></i><span>${GEMO[c]||'✦'} ${esc(c)}</span><b>${brl(v)}</b></div>`).join('')}</div></div>`:'<div class="hint">Nada para mostrar.</div>'}</div></div>
+   <div class="grid2"><div class="card"><h2>Metas do mês</h2>${d.metasM&&d.metasM.t?`<div class="ini-m"><span>Concluídas</span><b>${d.metasM.f} de ${d.metasM.t}</b></div><div class="g-bar"><i style="width:${Math.round(d.metasM.f/d.metasM.t*100)}%;background:${ppCor(Math.round(d.metasM.f/d.metasM.t*100))}"></i></div>${(d.metasM.itens||[]).map(x=>`<div class="rl-m ${x.ok?'ok':''}">${x.ok?'✓':'○'} ${esc(x.t)}</div>`).join('')}`:'<div class="hint">Não há registro de metas neste mês. Daqui para frente o app guarda um retrato das metas de cada mês.</div>'}</div>
+   <div class="card"><h2>Atividades</h2>${ativ.map(([a,b])=>`<div class="rl-at"><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>`;
+  $('#rl-ant').onclick=()=>{relMes=addMes(relMes,-1);renderRelatorio()};
+  $('#rl-prox').onclick=()=>{if(relMes<mesAtual()){relMes=addMes(relMes,1);renderRelatorio()}};
+  $('#rl-meses').onclick=e=>{const b=e.target.closest('[data-m]');if(b){relMes=b.dataset.m;renderRelatorio()}};
+  $('#rl-csv').onclick=()=>exportarCsv(relMes);
+  $('#rl-pdf').onclick=()=>{document.body.classList.add('imprimindo');setTimeout(()=>{window.print()},60)};
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('imprimindo'));
+/* ---------- favoritos ---------- */
+const ehFav=k=>favoritos.some(f=>f.k===k);
+function alternarFav(f){const i=favoritos.findIndex(x=>x.k===f.k);if(i>=0)favoritos.splice(i,1);else favoritos.push(f);save('favoritos',favoritos);atualizarEstrela()}
+function telaAtual(){return window.__tela||{id:'inicio',g:'inicio',titulo:'Início'}}
+function atualizarEstrela(){
+  const t=telaAtual(),on=ehFav('p:'+t.id);
+  document.querySelectorAll('#pl-fav,#fav-btn-m').forEach(b=>{b.textContent=on?'★':'☆';b.title=on?'Tirar dos favoritos':'Favoritar esta página';b.classList.toggle('on',on)});
+}
+function favoritarPagina(){const t=telaAtual();alternarFav({k:'p:'+t.id,tipo:'p',id:t.id,g:t.g,titulo:t.titulo});if(ehFav('p:'+t.id))mimo('Página guardada nos favoritos ★')}
+function renderFavoritos(){
+  const el=$('#modulo'),pg=favoritos.filter(f=>f.tipo==='p'),rg=favoritos.filter(f=>f.tipo==='r');
+  const nomeGrupo=g=>{const b=[...document.querySelectorAll('.side .nv')].find(x=>x.dataset.g===g);return b?b.innerText.trim():''};
+  el.innerHTML=`<div class="card mod-top"><h2 style="margin:0">Favoritos</h2><div class="hint" style="margin:2px 0 0">Páginas e registros que você quer ter à mão. Use a ☆ no topo para guardar uma página, e “Favoritar” dentro de um registro.</div></div>
+   <div class="card"><h2>Páginas</h2>${pg.length?'<div class="fv-grade">'+pg.map(f=>`<div class="fv-i"><button type="button" class="fv-ir" data-k="${esc(f.k)}"><b>${esc(f.titulo)}</b><small>${esc(nomeGrupo(f.g))}</small></button><button type="button" class="x" data-rm="${esc(f.k)}" title="Tirar dos favoritos">✕</button></div>`).join('')+'</div>':'<div class="hint">Nenhuma página favorita ainda. Toque na ☆ no topo de qualquer tela.</div>'}</div>
+   <div class="card"><h2>Registros</h2>${rg.length?'<div class="fv-grade">'+rg.map(f=>`<div class="fv-i"><button type="button" class="fv-ir" data-k="${esc(f.k)}"><b>${esc(f.titulo||'Registro')}</b><small>${esc((MODS[f.mod]||{}).t||'')}</small></button><button type="button" class="x" data-rm="${esc(f.k)}" title="Tirar dos favoritos">✕</button></div>`).join('')+'</div>':'<div class="hint">Nenhum registro favorito ainda. Abra um registro (um livro, uma viagem, uma memória…) e toque em “Favoritar”.</div>'}</div>`;
+  el.onclick=async e=>{
+    const rm=e.target.closest('[data-rm]');if(rm){favoritos=favoritos.filter(f=>f.k!==rm.dataset.rm);save('favoritos',favoritos);atualizarEstrela();renderFavoritos();return}
+    const b=e.target.closest('[data-k]');if(!b)return;const f=favoritos.find(x=>x.k===b.dataset.k);if(!f)return;
+    if(f.tipo==='p'){showSec(f.id,f.g);return}
+    const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]==='mod:'+f.mod));
+    showSec('mod:'+f.mod,g);await carregarItens(f.mod);const it=itensDe(f.mod).find(x=>String(x.id)===String(f.rid));
+    if(it)abrirEditor(f.mod,it);else alert('Esse registro não existe mais.');
+  };
+}
+/* ---------- conquistas ---------- */
+const CONQ=[
+ ['gasto1','💸','Primeiro gasto anotado','Anote um gasto em Finanças.',()=>gastos.length>=1],
+ ['gasto30','🧾','30 gastos anotados','Continue anotando: 30 lançamentos.',()=>gastos.length>=30],
+ ['limite','💚','Dentro do limite','Feche um mês com os gastos dentro do limite.',()=>{const l=+config.limite||0;return l>0&&mesesComDados().some(m=>m<mesAtual()&&dadosDoMes(m).total>0&&dadosDoMes(m).total<=l)}],
+ ['cx1','🐷','Primeira caixinha','Crie uma caixinha de poupança.',()=>poup.length>=1],
+ ['cxmeta','🏆','Meta de caixinha alcançada','Chegue ao valor de uma caixinha.',()=>poup.some(c=>ppGuardado(c)>=c.meta&&c.meta>0)],
+ ['mil','✨','R$ 1.000 guardados','Some R$ 1.000 em todas as caixinhas.',()=>poup.reduce((a,c)=>a+ppGuardado(c),0)>=1000],
+ ['meta1','🎯','Primeira meta concluída','Conclua uma meta do mês.',()=>metas.some(x=>x.ok)],
+ ['metas','🌸','Todas as metas do mês','Conclua todas as metas do mês.',()=>metas.length>0&&metas.every(x=>x.ok)],
+ ['belezaDia','💄','Rotina de beleza completa','Marque todos os passos da rotina em um dia.',()=>dadosDoMes(mesAtual()).diasBeleza>0||mesesComDados().some(m=>dadosDoMes(m).diasBeleza>0)],
+ ['agua7','💧','Sete dias de água','Beba 8 copos ou mais em 7 dias.',()=>Object.values(agua).filter(v=>v>=8).length>=7],
+ ['dieta7','🥗','Sete dias de dieta','Siga a dieta em 7 dias.',()=>Object.values(dietaOk).filter(Boolean).length>=7],
+ ['livro1','📖','Primeiro livro lido','Conclua um livro.',()=>load('m_livros',[]).some(b=>b.status==='Lido')],
+ ['livro5','📚','Cinco livros lidos','Conclua cinco livros.',()=>load('m_livros',[]).filter(b=>b.status==='Lido').length>=5],
+ ['cuidado','🌿','Primeiro autocuidado feito','Marque um cuidado como feito.',()=>load('m_auto',[]).some(x=>x.feito||(x.hist||[]).length)],
+ ['agenda','🗓️','Cronograma montado','Cadastre três compromissos no cronograma.',()=>agenda.length>=3],
+ ['plano','🍎','Plano do nutri no app','Cadastre o plano alimentar.',()=>dietaSug.b.some(l=>l.length)||dietaSug.m.some(l=>l.length)],
+ ['contagem','⏳','Contando os dias','Crie um evento na contagem regressiva.',()=>contagem.length>=1],
+ ['nota','📝','Diário começado','Escreva uma nota.',()=>notas.length>=1],
+ ['tema','🎨','Cantinho com a sua cara','Crie o seu próprio tema de cores.',()=>!!config.custom],
+ ['fav','★','Favoritos','Guarde uma página ou registro nos favoritos.',()=>favoritos.length>=1]
+];
+let confeteT=null;
+function confete(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('div');c.className='confete';const em=['🌸','✨','💗','🎀','🌷'];
+  for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.7+'s';s.style.fontSize=(14+Math.random()*14)+'px';c.appendChild(s)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3400);
+}
+function verificarConquistas(){
+  const primeira=conquistas===null;if(primeira)conquistas={};
+  let novas=[];
+  CONQ.forEach(([id,emo,t,d,fn])=>{if(conquistas[id]!==undefined)return;let ok=false;try{ok=!!fn()}catch(e){}if(ok){conquistas[id]=primeira?'':HJ;if(!primeira)novas.push([emo,t])}});
+  if(primeira||novas.length)save('conquistas',conquistas);
+  if(novas.length){confete();mimo('🏆 Conquista: '+novas.map(n=>n[0]+' '+n[1]).join(' · '))}
+}
+let conqT=null;
+function agendarConquistas(){clearTimeout(conqT);conqT=setTimeout(()=>{try{snapshotMetas();verificarConquistas()}catch(e){}},700)}
+function renderConquistas(){
+  const el=$('#modulo');verificarConquistas();
+  const n=CONQ.filter(c=>conquistas&&conquistas[c[0]]!==undefined).length,p=Math.round(n/CONQ.length*100);
+  el.innerHTML=`<div class="card mod-top"><div class="row" style="align-items:center;gap:16px;flex-wrap:wrap">${anelSvg(p,ppCor(p),84,n,'de '+CONQ.length)}<div><h2 style="margin:0">Conquistas</h2><div class="hint" style="margin:2px 0 0">Pequenas comemorações pelo que você já fez. Elas se desbloqueiam sozinhas, conforme você usa o Bella Vie.</div></div></div></div>
+   <div class="cq-grade">${CONQ.map(([id,emo,t,d])=>{const on=conquistas&&conquistas[id]!==undefined,dt=on&&conquistas[id]?'em '+fmt(conquistas[id]):on?'desde o início':'';return `<div class="cq ${on?'on':''}"><span class="cq-e">${emo}</span><b>${t}</b><small>${on?dt:d}</small></div>`}).join('')}</div>`;
+}
+
+$('#pl-fav').onclick=favoritarPagina;$('#fav-btn-m').onclick=favoritarPagina;
+function mostrarUltimoBackup(){const e=$('#bk-ultimo');if(e)e.textContent=config.ultimoBackup?'Último backup: '+fmt(config.ultimoBackup)+' ('+(diffD(config.ultimoBackup,HJ)===0?'hoje':'há '+diffD(config.ultimoBackup,HJ)+' dias')+').':'Você ainda não baixou um backup.'}
+mostrarUltimoBackup();
+$('#bk-csv').onclick=()=>exportarCsv(null);
+$('#cf-fundo').value=config.fundo||'cena';
+$('#cf-fundo').onchange=e=>{config.fundo=e.target.value;save('config',config);aplicarFundo()};
+$('#cf-frases').value=(config.frases||[]).join('\n');$('#cf-fraseapp').checked=config.fraseApp!==false;
+$('#cf-frases').oninput=e=>{config.frases=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);save('config',config);aplicarMural()};
+$('#cf-fraseapp').onchange=e=>{config.fraseApp=e.target.checked;save('config',config);aplicarMural()};
+setTimeout(agendarConquistas,1500);
+function renderVirtual(m){if(m==='gela')renderGeladeira();else if(m==='prontas')renderProntas();else if(m==='espelho')renderEspelho();else if(m==='contagem')renderContagem();else if(m==='visao')renderVisao();else if(m==='relatorio')renderRelatorio();else if(m==='conquistas')renderConquistas();else if(m==='favoritos')renderFavoritos();else if(m==='mural')renderMural()}
 
 /* ---------- lembretes (aparecem no Início) ---------- */
 function lembretes(){

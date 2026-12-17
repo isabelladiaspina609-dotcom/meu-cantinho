@@ -1,5 +1,18 @@
 # Changelog — Meu Cantinho (assistente pessoal)
 
+## [6.2.0] — 2026-12-17
+### Novidades (tudo em Início, sem mudar nenhuma aba que já existia)
+- **Visão geral**: cartões com gastos do mês, metas, caixinhas, compromissos, autocuidado, água e dieta do dia, leitura e datas, mais **destaques** do dia (limite, meta quase lá, backup atrasado).
+- **Relatório mensal**: total, comparação com o mês anterior, gastos por dia e por categoria (gráficos), metas e atividades do mês. **Histórico**: setas e atalhos para meses anteriores. Exporta os gastos em **CSV** e o relatório em **PDF** (impressão).
+- **Favoritos**: ☆ no topo guarda a página; **Favoritar** dentro de qualquer registro. Tudo reunido em Início → Favoritos e sincronizado.
+- **Conquistas**: 20 conquistas que se desbloqueiam sozinhas, com confete e mensagem. Quem já usa o app não recebe comemorações retroativas.
+- **Busca inteligente**: agora acha várias palavras juntas (em qualquer ordem) e também páginas, metas, datas e o plano alimentar.
+- **Personalização**: tema **Vintage** (creme e rosa antigo), cinco estilos de fundo (cena, creme liso, bolinhas, listras, florzinhas) e **suas próprias frases** do dia, com opção de misturar com as do app.
+- **Backup**: o app lembra a data do último backup e avisa quando faz mais de 30 dias. O arquivo agora se chama bella-vie-backup.
+### Menu mais limpo
+- O grupo **Mais** virou uma lista compacta, sem quebra de linha, com a página ativa discreta e barra de rolagem fina.
+- Nenhuma aba, nome ou dado foi alterado; o armazenamento e o banco continuam iguais (três chaves novas na mesma tabela).
+
 ## [6.1.0] — 2026-12-17
 ### Plano semanal legível
 - A tabela de caixinhas pequenas foi substituída por **duas visões**: **Dia** (um cartão por refeição, com horário, o prato em lista e **Pode trocar por** em linhas separadas) e **Semana** (resumo em tabela, cada refeição em até quatro linhas). A edição abre numa **janela** com espaço de verdade. O que você escreveu à mão e todos os dados continuam iguais.
